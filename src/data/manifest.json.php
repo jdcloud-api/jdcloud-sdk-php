@@ -53,10 +53,6 @@ return [
         'namespace' => 'Gcs',
         'versions' => [ 'latest' => 'v1', ],
     ],
-    'quota' => [
-        'namespace' => 'Quota',
-        'versions' => [ 'latest' => 'v2', ],
-    ],
     'bri' => [
         'namespace' => 'Bri',
         'versions' => [ 'latest' => 'v1', ],

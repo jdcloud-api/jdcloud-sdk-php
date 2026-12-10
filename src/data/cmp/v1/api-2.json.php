@@ -476,6 +476,7 @@ return [
                 'eventType' => [ 'type' => 'string', 'locationName' => 'eventType', ],
                 'order' => [ 'type' => 'string', 'locationName' => 'order', ],
                 'sort' => [ 'type' => 'string', 'locationName' => 'sort', ],
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
                 'filters' => [ 'type' => 'list', 'member' => [ 'shape' => 'Filter', ], ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
             ],
@@ -520,6 +521,7 @@ return [
             'members' => [
                 'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
                 'targetState' => [ 'type' => 'string', 'locationName' => 'targetState', ],
+                'mode' => [ 'type' => 'string', 'locationName' => 'mode', ],
                 'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
                 'reproductionCommand' => [ 'type' => 'string', 'locationName' => 'reproductionCommand', ],

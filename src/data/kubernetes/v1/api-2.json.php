@@ -527,6 +527,7 @@ return [
                 'chargeUnit' => [ 'type' => 'string', 'locationName' => 'chargeUnit', ],
                 'chargeDuration' => [ 'type' => 'integer', 'locationName' => 'chargeDuration', ],
                 'autoRenew' => [ 'type' => 'boolean', 'locationName' => 'autoRenew', ],
+                'isCommitment' => [ 'type' => 'boolean', 'locationName' => 'isCommitment', ],
             ],
         ],
         'Summary' => [
@@ -1119,6 +1120,15 @@ return [
                 'clusterAddons' => [ 'type' => 'list', 'member' => [ 'shape' => 'ClusterAddon', ], ],
             ],
         ],
+        'MonitorClusterInstance' => [
+            'type' => 'structure',
+            'members' => [
+                'instanceId' => [ 'type' => 'string', 'locationName' => 'instanceId', ],
+                'instanceName' => [ 'type' => 'string', 'locationName' => 'instanceName', ],
+                'instanceStatus' => [ 'type' => 'string', 'locationName' => 'instanceStatus', ],
+                'enableSecondMonitor' => [ 'type' => 'boolean', 'locationName' => 'enableSecondMonitor', ],
+            ],
+        ],
         'NodeChargeConfig' => [
             'type' => 'structure',
             'members' => [
@@ -1126,6 +1136,9 @@ return [
                 'chargeUnit' => [ 'type' => 'string', 'locationName' => 'chargeUnit', ],
                 'chargeDuration' => [ 'type' => 'integer', 'locationName' => 'chargeDuration', ],
                 'autoRenew' => [ 'type' => 'boolean', 'locationName' => 'autoRenew', ],
+                'isCommitment' => [ 'type' => 'boolean', 'locationName' => 'isCommitment', ],
+                'chargeStatus' => [ 'type' => 'string', 'locationName' => 'chargeStatus', ],
+                'chargeExpiredTime' => [ 'type' => 'string', 'locationName' => 'chargeExpiredTime', ],
             ],
         ],
         'NodeCondition' => [
@@ -1958,6 +1971,7 @@ return [
                 'hpcClusterId' => [ 'type' => 'string', 'locationName' => 'hpcClusterId', ],
                 'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
                 'tags' => [ 'type' => 'list', 'member' => [ 'shape' => 'Tag', ], ],
+                'nodeGroupNetwork' =>  [ 'shape' => 'NodeGroupNetworkSpec', ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
             ],
         ],
@@ -2026,11 +2040,14 @@ return [
         'ResetNodeResultShape' => [
             'type' => 'structure',
             'members' => [
+                'operationId' => [ 'type' => 'string', 'locationName' => 'operationId', ],
+                'recoverClientToken' => [ 'type' => 'string', 'locationName' => 'recoverClientToken', ],
             ],
         ],
         'ResetNodeResponseShape' => [
             'type' => 'structure',
             'members' => [
+                'result' =>  [ 'shape' => 'ResetNodeResultShape', ],
                 'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
             ],
         ],
