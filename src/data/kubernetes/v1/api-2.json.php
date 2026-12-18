@@ -2057,6 +2057,7 @@ return [
                 'imageId' => [ 'type' => 'string', 'locationName' => 'imageId', ],
                 'autoStop' => [ 'type' => 'boolean', 'locationName' => 'autoStop', ],
                 'recover' => [ 'type' => 'boolean', 'locationName' => 'recover', ],
+                'keyNames' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
                 'password' => [ 'type' => 'string', 'locationName' => 'password', ],
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
                 'reproductionCommand' => [ 'type' => 'string', 'locationName' => 'reproductionCommand', ],
