@@ -110,6 +110,15 @@ return [
             'input' => [ 'shape' => 'CreateInstancesRequestShape', ],
             'output' => [ 'shape' => 'CreateInstancesResponseShape', ],
         ],
+        'DescribeInstanceTaskProgresses' => [
+            'name' => 'DescribeInstanceTaskProgresses',
+            'http' => [
+                'method' => 'POST',
+                'requestUri' => '/v1/regions/{regionId}/baremetals:describeTaskProgresses',
+            ],
+            'input' => [ 'shape' => 'DescribeInstanceTaskProgressesRequestShape', ],
+            'output' => [ 'shape' => 'DescribeInstanceTaskProgressesResponseShape', ],
+        ],
         'DescribeInstance' => [
             'name' => 'DescribeInstance',
             'http' => [
@@ -307,6 +316,15 @@ return [
             ],
             'input' => [ 'shape' => 'DescribeCommunicationRangeRequestShape', ],
             'output' => [ 'shape' => 'DescribeCommunicationRangeResponseShape', ],
+        ],
+        'CreateSecondaryCidr' => [
+            'name' => 'CreateSecondaryCidr',
+            'http' => [
+                'method' => 'POST',
+                'requestUri' => '/v1/regions/{regionId}/network/{instanceId}:createSecondaryCidr',
+            ],
+            'input' => [ 'shape' => 'CreateSecondaryCidrRequestShape', ],
+            'output' => [ 'shape' => 'CreateSecondaryCidrResponseShape', ],
         ],
         'DescribePackages' => [
             'name' => 'DescribePackages',
@@ -709,7 +727,9 @@ return [
                 'macAddress' => [ 'type' => 'string', 'locationName' => 'macAddress', ],
                 'vpcId' => [ 'type' => 'string', 'locationName' => 'vpcId', ],
                 'subnetId' => [ 'type' => 'string', 'locationName' => 'subnetId', ],
+                'secondaryCidrs' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
                 'secondaryIpMaskLen' => [ 'type' => 'integer', 'locationName' => 'secondaryIpMaskLen', ],
+                'gateway' => [ 'type' => 'string', 'locationName' => 'gateway', ],
                 'primaryIp' =>  [ 'shape' => 'NetworkInterfacePrivateIp', ],
             ],
         ],
@@ -767,6 +787,7 @@ return [
                 'subnetId' => [ 'type' => 'string', 'locationName' => 'subnetId', ],
                 'primaryIpAddress' => [ 'type' => 'string', 'locationName' => 'primaryIpAddress', ],
                 'secondaryIpMaskLen' => [ 'type' => 'integer', 'locationName' => 'secondaryIpMaskLen', ],
+                'secondaryIpMaskCount' => [ 'type' => 'integer', 'locationName' => 'secondaryIpMaskCount', ],
             ],
         ],
         'InstanceChargeSpec' => [
@@ -815,6 +836,23 @@ return [
                 'value' => [ 'type' => 'string', 'locationName' => 'value', ],
             ],
         ],
+        'InstanceTaskProgress' => [
+            'type' => 'structure',
+            'members' => [
+                'instanceId' => [ 'type' => 'string', 'locationName' => 'instanceId', ],
+                'lookupStatus' => [ 'type' => 'string', 'locationName' => 'lookupStatus', ],
+                'instanceStatus' => [ 'type' => 'string', 'locationName' => 'instanceStatus', ],
+                'operationStatus' => [ 'type' => 'string', 'locationName' => 'operationStatus', ],
+                'currentStage' =>  [ 'shape' => 'CurrentStage', ],
+            ],
+        ],
+        'CurrentStage' => [
+            'type' => 'structure',
+            'members' => [
+                'stage' => [ 'type' => 'string', 'locationName' => 'stage', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+            ],
+        ],
         'InstanceTypeState' => [
             'type' => 'structure',
             'members' => [
@@ -844,8 +882,19 @@ return [
                 'forbiddenElasticIp' => [ 'type' => 'boolean', 'locationName' => 'forbiddenElasticIp', ],
                 'state' => [ 'type' => 'list', 'member' => [ 'shape' => 'InstanceTypeState', ], ],
                 'rdma' =>  [ 'shape' => 'Rdma', ],
+                'rdmaInfos' => [ 'type' => 'list', 'member' => [ 'shape' => 'RdmaInfo', ], ],
                 'generation' => [ 'type' => 'integer', 'locationName' => 'generation', ],
                 'localDisks' => [ 'type' => 'list', 'member' => [ 'shape' => 'LocalDisk', ], ],
+            ],
+        ],
+        'RdmaInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'scene' => [ 'type' => 'string', 'locationName' => 'scene', ],
+                'encapType' => [ 'type' => 'string', 'locationName' => 'encapType', ],
+                'count' => [ 'type' => 'integer', 'locationName' => 'count', ],
+                'isBond' => [ 'type' => 'integer', 'locationName' => 'isBond', ],
+                'bandwidthGbps' => [ 'type' => 'integer', 'locationName' => 'bandwidthGbps', ],
             ],
         ],
         'Keypair' => [
@@ -873,6 +922,7 @@ return [
                 'privateIpAddress' => [ 'type' => 'string', 'locationName' => 'privateIpAddress', ],
                 'vpcId' => [ 'type' => 'string', 'locationName' => 'vpcId', ],
                 'instanceType' => [ 'type' => 'string', 'locationName' => 'instanceType', ],
+                'cidrMask' => [ 'type' => 'integer', 'locationName' => 'cidrMask', ],
             ],
         ],
         'ClusterLayer' => [
@@ -1375,6 +1425,13 @@ return [
             'members' => [
             ],
         ],
+        'DescribeInstanceTaskProgressesResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'result' =>  [ 'shape' => 'DescribeInstanceTaskProgressesResultShape', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
         'StartInstanceRequestShape' => [
             'type' => 'structure',
             'members' => [
@@ -1449,6 +1506,13 @@ return [
             'members' => [
             ],
         ],
+        'DescribeInstanceTaskProgressesRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'instanceIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+            ],
+        ],
         'DescribeInstanceResultShape' => [
             'type' => 'structure',
             'members' => [
@@ -1474,6 +1538,7 @@ return [
                 'userdata' => [ 'type' => 'list', 'member' => [ 'shape' => 'Userdata', ], ],
                 'clearDataDisks' => [ 'type' => 'boolean', 'locationName' => 'clearDataDisks', ],
                 'secondaryIpMaskLen' => [ 'type' => 'integer', 'locationName' => 'secondaryIpMaskLen', ],
+                'secondaryIpMaskCount' => [ 'type' => 'integer', 'locationName' => 'secondaryIpMaskCount', ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
                 'instanceId' => [ 'type' => 'string', 'locationName' => 'instanceId', ],
             ],
@@ -1521,6 +1586,12 @@ return [
             'type' => 'structure',
             'members' => [
                 'instanceIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'DescribeInstanceTaskProgressesResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'taskProgresses' => [ 'type' => 'list', 'member' => [ 'shape' => 'InstanceTaskProgress', ], ],
             ],
         ],
         'ImportKeypairResultShape' => [
@@ -1664,6 +1735,16 @@ return [
                 'relationship' => [ 'type' => 'string', 'locationName' => 'relationship', ],
             ],
         ],
+        'CreateSecondaryCidrRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'networkInterfaceId' => [ 'type' => 'string', 'locationName' => 'networkInterfaceId', ],
+                'secondaryIpMaskCount' => [ 'type' => 'integer', 'locationName' => 'secondaryIpMaskCount', ],
+                'secondaryIpMaskLen' => [ 'type' => 'integer', 'locationName' => 'secondaryIpMaskLen', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'instanceId' => [ 'type' => 'string', 'locationName' => 'instanceId', ],
+            ],
+        ],
         'DescribeNetworkTopologyRequestShape' => [
             'type' => 'structure',
             'members' => [
@@ -1697,6 +1778,11 @@ return [
                 'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
             ],
         ],
+        'CreateSecondaryCidrResultShape' => [
+            'type' => 'structure',
+            'members' => [
+            ],
+        ],
         'DescribeNetworkRelationshipResponseShape' => [
             'type' => 'structure',
             'members' => [
@@ -1708,6 +1794,12 @@ return [
             'type' => 'structure',
             'members' => [
                 'result' =>  [ 'shape' => 'DescribeNetworkTopologyResultShape', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'CreateSecondaryCidrResponseShape' => [
+            'type' => 'structure',
+            'members' => [
                 'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
             ],
         ],

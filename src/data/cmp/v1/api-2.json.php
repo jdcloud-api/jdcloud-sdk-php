@@ -175,6 +175,7 @@ return [
                 'deviceType' => [ 'type' => 'string', 'locationName' => 'deviceType', ],
                 'deviceId' => [ 'type' => 'string', 'locationName' => 'deviceId', ],
                 'discardLocalDataDisk' => [ 'type' => 'boolean', 'locationName' => 'discardLocalDataDisk', ],
+                'discardLocalSystemDisk' => [ 'type' => 'boolean', 'locationName' => 'discardLocalSystemDisk', ],
                 'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
                 'eventTime' => [ 'type' => 'string', 'locationName' => 'eventTime', ],
                 'deadlineTime' => [ 'type' => 'string', 'locationName' => 'deadlineTime', ],
@@ -271,6 +272,10 @@ return [
         'AuthorizeEventRequestShape' => [
             'type' => 'structure',
             'members' => [
+                'targetState' => [ 'type' => 'string', 'locationName' => 'targetState', ],
+                'mode' => [ 'type' => 'string', 'locationName' => 'mode', ],
+                'discardLocalDataDisk' => [ 'type' => 'boolean', 'locationName' => 'discardLocalDataDisk', ],
+                'discardLocalSystemDisk' => [ 'type' => 'boolean', 'locationName' => 'discardLocalSystemDisk', ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
                 'eventId' => [ 'type' => 'string', 'locationName' => 'eventId', ],
             ],
@@ -527,6 +532,7 @@ return [
                 'reproductionCommand' => [ 'type' => 'string', 'locationName' => 'reproductionCommand', ],
                 'commandOutput' => [ 'type' => 'string', 'locationName' => 'commandOutput', ],
                 'discardLocalDataDisk' => [ 'type' => 'boolean', 'locationName' => 'discardLocalDataDisk', ],
+                'discardLocalSystemDisk' => [ 'type' => 'boolean', 'locationName' => 'discardLocalSystemDisk', ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
             ],
         ],
