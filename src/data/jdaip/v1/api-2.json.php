@@ -11,6 +11,33 @@ return [
 //        'serviceId' => 'jdaip',
     ],
     'operations' => [
+        'DescribeQuickStartTemplates' => [
+            'name' => 'DescribeQuickStartTemplates',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/api-regions/{regionId}/quickStartTemplates',
+            ],
+            'input' => [ 'shape' => 'DescribeQuickStartTemplatesRequestShape', ],
+            'output' => [ 'shape' => 'DescribeQuickStartTemplatesResponseShape', ],
+        ],
+        'GetQuickStartTemplate' => [
+            'name' => 'GetQuickStartTemplate',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/api-regions/{regionId}/quickStartTemplates/{templateId}',
+            ],
+            'input' => [ 'shape' => 'GetQuickStartTemplateRequestShape', ],
+            'output' => [ 'shape' => 'GetQuickStartTemplateResponseShape', ],
+        ],
+        'GetQuickStartCatalog' => [
+            'name' => 'GetQuickStartCatalog',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/api-regions/{regionId}/quickStartCatalog',
+            ],
+            'input' => [ 'shape' => 'GetQuickStartCatalogRequestShape', ],
+            'output' => [ 'shape' => 'GetQuickStartCatalogResponseShape', ],
+        ],
         'AdminDescribeAccountMembers' => [
             'name' => 'AdminDescribeAccountMembers',
             'http' => [
@@ -253,6 +280,15 @@ return [
             ],
             'input' => [ 'shape' => 'DeleteProfilingTaskRequestShape', ],
             'output' => [ 'shape' => 'DeleteProfilingTaskResponseShape', ],
+        ],
+        'CreateAiAnalysis' => [
+            'name' => 'CreateAiAnalysis',
+            'http' => [
+                'method' => 'POST',
+                'requestUri' => '/v1/train/{regionId}/workspaces/{workspaceId}/jobs/{jobId}/profilingTasks/{profilingId}:aiAnalysis',
+            ],
+            'input' => [ 'shape' => 'CreateAiAnalysisRequestShape', ],
+            'output' => [ 'shape' => 'CreateAiAnalysisResponseShape', ],
         ],
         'DescribeProfilingInstancePids' => [
             'name' => 'DescribeProfilingInstancePids',
@@ -659,6 +695,15 @@ return [
             'input' => [ 'shape' => 'StopInferenceRequestShape', ],
             'output' => [ 'shape' => 'StopInferenceResponseShape', ],
         ],
+        'ScaleInference' => [
+            'name' => 'ScaleInference',
+            'http' => [
+                'method' => 'POST',
+                'requestUri' => '/v1/infer-regions/{regionId}/workspace/{workspaceId}/inferences/{inferenceId}/scale',
+            ],
+            'input' => [ 'shape' => 'ScaleInferenceRequestShape', ],
+            'output' => [ 'shape' => 'ScaleInferenceResponseShape', ],
+        ],
         'DescribeInferenceEvents' => [
             'name' => 'DescribeInferenceEvents',
             'http' => [
@@ -793,6 +838,60 @@ return [
             ],
             'input' => [ 'shape' => 'AdminDescribeDedicatedGatewaysRequestShape', ],
             'output' => [ 'shape' => 'AdminDescribeDedicatedGatewaysResponseShape', ],
+        ],
+        'DescribeNodePoolCreationDiagnosis' => [
+            'name' => 'DescribeNodePoolCreationDiagnosis',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/regions/{regionId}/nodepool/{nodePoolId}/creation:diagnosis',
+            ],
+            'input' => [ 'shape' => 'DescribeNodePoolCreationDiagnosisRequestShape', ],
+            'output' => [ 'shape' => 'DescribeNodePoolCreationDiagnosisResponseShape', ],
+        ],
+        'DescribeNodeCreationDiagnosis' => [
+            'name' => 'DescribeNodeCreationDiagnosis',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/regions/{regionId}/node/{nodeId}/creation:diagnosis',
+            ],
+            'input' => [ 'shape' => 'DescribeNodeCreationDiagnosisRequestShape', ],
+            'output' => [ 'shape' => 'DescribeNodeCreationDiagnosisResponseShape', ],
+        ],
+        'DescribeNodeRuntimeDiagnosis' => [
+            'name' => 'DescribeNodeRuntimeDiagnosis',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/regions/{regionId}/node/{nodeId}/runtime:diagnosis',
+            ],
+            'input' => [ 'shape' => 'DescribeNodeRuntimeDiagnosisRequestShape', ],
+            'output' => [ 'shape' => 'DescribeNodeRuntimeDiagnosisResponseShape', ],
+        ],
+        'DescribePodSchedulingDiagnosis' => [
+            'name' => 'DescribePodSchedulingDiagnosis',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/regions/{regionId}/pod/{podId}/scheduling:diagnosis',
+            ],
+            'input' => [ 'shape' => 'DescribePodSchedulingDiagnosisRequestShape', ],
+            'output' => [ 'shape' => 'DescribePodSchedulingDiagnosisResponseShape', ],
+        ],
+        'DescribePodRuntimeDiagnosis' => [
+            'name' => 'DescribePodRuntimeDiagnosis',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/regions/{regionId}/pod/{podId}/runtime:diagnosis',
+            ],
+            'input' => [ 'shape' => 'DescribePodRuntimeDiagnosisRequestShape', ],
+            'output' => [ 'shape' => 'DescribePodRuntimeDiagnosisResponseShape', ],
+        ],
+        'DescribeResourceAffiliations' => [
+            'name' => 'DescribeResourceAffiliations',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/regions/{regionId}/resource:affiliations',
+            ],
+            'input' => [ 'shape' => 'DescribeResourceAffiliationsRequestShape', ],
+            'output' => [ 'shape' => 'DescribeResourceAffiliationsResponseShape', ],
         ],
         'DescribeNodes' => [
             'name' => 'DescribeNodes',
@@ -1217,6 +1316,114 @@ return [
             'input' => [ 'shape' => 'AdminDescribeNotebookCountRequestShape', ],
             'output' => [ 'shape' => 'AdminDescribeNotebookCountResponseShape', ],
         ],
+        'DescribeOfflineInferences' => [
+            'name' => 'DescribeOfflineInferences',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/offline-infer/{regionId}/workspace/{workspaceId}/offlineInference',
+            ],
+            'input' => [ 'shape' => 'DescribeOfflineInferencesRequestShape', ],
+            'output' => [ 'shape' => 'DescribeOfflineInferencesResponseShape', ],
+        ],
+        'CreateOfflineInference' => [
+            'name' => 'CreateOfflineInference',
+            'http' => [
+                'method' => 'POST',
+                'requestUri' => '/v1/offline-infer/{regionId}/workspace/{workspaceId}/offlineInference',
+            ],
+            'input' => [ 'shape' => 'CreateOfflineInferenceRequestShape', ],
+            'output' => [ 'shape' => 'CreateOfflineInferenceResponseShape', ],
+        ],
+        'DescribeOfflineInference' => [
+            'name' => 'DescribeOfflineInference',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/offline-infer/{regionId}/workspace/{workspaceId}/offlineInference/{resourceId}',
+            ],
+            'input' => [ 'shape' => 'DescribeOfflineInferenceRequestShape', ],
+            'output' => [ 'shape' => 'DescribeOfflineInferenceResponseShape', ],
+        ],
+        'UpdateOfflineInference' => [
+            'name' => 'UpdateOfflineInference',
+            'http' => [
+                'method' => 'PUT',
+                'requestUri' => '/v1/offline-infer/{regionId}/workspace/{workspaceId}/offlineInference/{resourceId}',
+            ],
+            'input' => [ 'shape' => 'UpdateOfflineInferenceRequestShape', ],
+            'output' => [ 'shape' => 'UpdateOfflineInferenceResponseShape', ],
+        ],
+        'DeleteOfflineInference' => [
+            'name' => 'DeleteOfflineInference',
+            'http' => [
+                'method' => 'DELETE',
+                'requestUri' => '/v1/offline-infer/{regionId}/workspace/{workspaceId}/offlineInference/{resourceId}',
+            ],
+            'input' => [ 'shape' => 'DeleteOfflineInferenceRequestShape', ],
+            'output' => [ 'shape' => 'DeleteOfflineInferenceResponseShape', ],
+        ],
+        'UpdateOfflineInferenceResource' => [
+            'name' => 'UpdateOfflineInferenceResource',
+            'http' => [
+                'method' => 'PUT',
+                'requestUri' => '/v1/offline-infer/{regionId}/workspace/{workspaceId}/offlineInference/{resourceId}:resource',
+            ],
+            'input' => [ 'shape' => 'UpdateOfflineInferenceResourceRequestShape', ],
+            'output' => [ 'shape' => 'UpdateOfflineInferenceResourceResponseShape', ],
+        ],
+        'StartOfflineInference' => [
+            'name' => 'StartOfflineInference',
+            'http' => [
+                'method' => 'POST',
+                'requestUri' => '/v1/offline-infer/{regionId}/workspace/{workspaceId}/offlineInference/{resourceId}:start',
+            ],
+            'input' => [ 'shape' => 'StartOfflineInferenceRequestShape', ],
+            'output' => [ 'shape' => 'StartOfflineInferenceResponseShape', ],
+        ],
+        'StopOfflineInference' => [
+            'name' => 'StopOfflineInference',
+            'http' => [
+                'method' => 'POST',
+                'requestUri' => '/v1/offline-infer/{regionId}/workspace/{workspaceId}/offlineInference/{resourceId}:stop',
+            ],
+            'input' => [ 'shape' => 'StopOfflineInferenceRequestShape', ],
+            'output' => [ 'shape' => 'StopOfflineInferenceResponseShape', ],
+        ],
+        'GetOfflineInferenceEvents' => [
+            'name' => 'GetOfflineInferenceEvents',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/offline-infer/{regionId}/workspace/{workspaceId}/offlineInference/{resourceId}:events',
+            ],
+            'input' => [ 'shape' => 'GetOfflineInferenceEventsRequestShape', ],
+            'output' => [ 'shape' => 'GetOfflineInferenceEventsResponseShape', ],
+        ],
+        'GetOfflineInferencePods' => [
+            'name' => 'GetOfflineInferencePods',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/offline-infer/{regionId}/workspace/{workspaceId}/offlineInference/{resourceId}:pods',
+            ],
+            'input' => [ 'shape' => 'GetOfflineInferencePodsRequestShape', ],
+            'output' => [ 'shape' => 'GetOfflineInferencePodsResponseShape', ],
+        ],
+        'GetOfflineInferenceLogs' => [
+            'name' => 'GetOfflineInferenceLogs',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/offline-infer/{regionId}/workspace/{workspaceId}/offlineInference/{resourceId}/pod/{podName}:logs',
+            ],
+            'input' => [ 'shape' => 'GetOfflineInferenceLogsRequestShape', ],
+            'output' => [ 'shape' => 'GetOfflineInferenceLogsResponseShape', ],
+        ],
+        'AdminDescribeOfflineInferences' => [
+            'name' => 'AdminDescribeOfflineInferences',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/offline-infer/{regionId}/api/{apiType}/offlineInference',
+            ],
+            'input' => [ 'shape' => 'AdminDescribeOfflineInferencesRequestShape', ],
+            'output' => [ 'shape' => 'AdminDescribeOfflineInferencesResponseShape', ],
+        ],
         'DescribeFlavors' => [
             'name' => 'DescribeFlavors',
             'http' => [
@@ -1226,6 +1433,24 @@ return [
             'input' => [ 'shape' => 'DescribeFlavorsRequestShape', ],
             'output' => [ 'shape' => 'DescribeFlavorsResponseShape', ],
         ],
+        'DescribePublicFlavorsByQueuePre' => [
+            'name' => 'DescribePublicFlavorsByQueuePre',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/public-pool/{regionId}/publicFlavorsByQueuePre',
+            ],
+            'input' => [ 'shape' => 'DescribePublicFlavorsByQueuePreRequestShape', ],
+            'output' => [ 'shape' => 'DescribePublicFlavorsByQueuePreResponseShape', ],
+        ],
+        'DescribePublicFlavorsByQueue' => [
+            'name' => 'DescribePublicFlavorsByQueue',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/public-pool/{regionId}/publicFlavorsByQueue',
+            ],
+            'input' => [ 'shape' => 'DescribePublicFlavorsByQueueRequestShape', ],
+            'output' => [ 'shape' => 'DescribePublicFlavorsByQueueResponseShape', ],
+        ],
         'DescribeFlavorDetails' => [
             'name' => 'DescribeFlavorDetails',
             'http' => [
@@ -1234,6 +1459,24 @@ return [
             ],
             'input' => [ 'shape' => 'DescribeFlavorDetailsRequestShape', ],
             'output' => [ 'shape' => 'DescribeFlavorDetailsResponseShape', ],
+        ],
+        'DescribeFlavorBillingItems' => [
+            'name' => 'DescribeFlavorBillingItems',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/public-pool/{regionId}/flavors/{flavorId}/billingItems',
+            ],
+            'input' => [ 'shape' => 'DescribeFlavorBillingItemsRequestShape', ],
+            'output' => [ 'shape' => 'DescribeFlavorBillingItemsResponseShape', ],
+        ],
+        'DescribeResourcePack' => [
+            'name' => 'DescribeResourcePack',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/public-pool/{regionId}/resourcePacks:describe',
+            ],
+            'input' => [ 'shape' => 'DescribeResourcePackRequestShape', ],
+            'output' => [ 'shape' => 'DescribeResourcePackResponseShape', ],
         ],
         'DescribeCodeRepoConfigs' => [
             'name' => 'DescribeCodeRepoConfigs',
@@ -1336,6 +1579,96 @@ return [
         ],
     ],
     'shapes' => [
+        'QuickStartTemplateDetail' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'summary' => [ 'type' => 'string', 'locationName' => 'summary', ],
+                'logoUrl' => [ 'type' => 'string', 'locationName' => 'logoUrl', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'apiAction' => [ 'type' => 'string', 'locationName' => 'apiAction', ],
+                'fixedParams' => [ 'type' => 'string', 'locationName' => 'fixedParams', ],
+                'customParams' => [ 'type' => 'string', 'locationName' => 'customParams', ],
+                'templateId' => [ 'type' => 'string', 'locationName' => 'templateId', ],
+                'configVersion' => [ 'type' => 'long', 'locationName' => 'configVersion', ],
+                'taskType' =>  [ 'shape' => 'QuickStartOptionDisplay', ],
+                'framework' =>  [ 'shape' => 'QuickStartOptionDisplay', ],
+                'models' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+                'gpuTypes' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+                'recommendTagOptions' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+                'otherTagOptions' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+            ],
+        ],
+        'QuickStartTaskTypeBrief' => [
+            'type' => 'structure',
+            'members' => [
+                'optionId' => [ 'type' => 'string', 'locationName' => 'optionId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+            ],
+        ],
+        'QuickStartOptionDisplay' => [
+            'type' => 'structure',
+            'members' => [
+                'optionId' => [ 'type' => 'string', 'locationName' => 'optionId', ],
+                'optionType' => [ 'type' => 'string', 'locationName' => 'optionType', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'enabled' => [ 'type' => 'boolean', 'locationName' => 'enabled', ],
+                'modelSeries' => [ 'type' => 'string', 'locationName' => 'modelSeries', ],
+            ],
+        ],
+        'QuickStartCatalog' => [
+            'type' => 'structure',
+            'members' => [
+                'options' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOption', ], ],
+                'shortcutTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartShortcutTag', ], ],
+            ],
+        ],
+        'QuickStartFrameworkDisplay' => [
+            'type' => 'structure',
+            'members' => [
+                'optionId' => [ 'type' => 'string', 'locationName' => 'optionId', ],
+                'optionType' => [ 'type' => 'string', 'locationName' => 'optionType', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'enabled' => [ 'type' => 'boolean', 'locationName' => 'enabled', ],
+                'modelSeries' => [ 'type' => 'string', 'locationName' => 'modelSeries', ],
+            ],
+        ],
+        'QuickStartOption' => [
+            'type' => 'structure',
+            'members' => [
+                'optionId' => [ 'type' => 'string', 'locationName' => 'optionId', ],
+                'optionType' => [ 'type' => 'string', 'locationName' => 'optionType', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'enabled' => [ 'type' => 'boolean', 'locationName' => 'enabled', ],
+                'modelSeries' => [ 'type' => 'string', 'locationName' => 'modelSeries', ],
+            ],
+        ],
+        'QuickStartShortcutTag' => [
+            'type' => 'structure',
+            'members' => [
+                'optionId' => [ 'type' => 'string', 'locationName' => 'optionId', ],
+                'optionType' => [ 'type' => 'string', 'locationName' => 'optionType', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'enabled' => [ 'type' => 'boolean', 'locationName' => 'enabled', ],
+            ],
+        ],
+        'QuickStartTemplateBrief' => [
+            'type' => 'structure',
+            'members' => [
+                'templateId' => [ 'type' => 'string', 'locationName' => 'templateId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'taskType' =>  [ 'shape' => 'QuickStartTaskTypeBrief', ],
+                'summary' => [ 'type' => 'string', 'locationName' => 'summary', ],
+                'logoUrl' => [ 'type' => 'string', 'locationName' => 'logoUrl', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'models' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+                'framework' =>  [ 'shape' => 'QuickStartFrameworkDisplay', ],
+                'gpuTypes' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+                'recommendTagOptions' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+                'otherTagOptions' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+            ],
+        ],
         'UpdateMemberPolicy' => [
             'type' => 'structure',
             'members' => [
@@ -1480,6 +1813,14 @@ return [
                 'failed' => [ 'type' => 'integer', 'locationName' => 'failed', ],
             ],
         ],
+        'ProductBinding' => [
+            'type' => 'structure',
+            'members' => [
+                'productId' => [ 'type' => 'string', 'locationName' => 'productId', ],
+                'productName' => [ 'type' => 'string', 'locationName' => 'productName', ],
+                'bgbu' => [ 'type' => 'string', 'locationName' => 'bgbu', ],
+            ],
+        ],
         'AdminJobListInfo' => [
             'type' => 'structure',
             'members' => [
@@ -1537,6 +1878,42 @@ return [
                 'roles' => [ 'type' => 'list', 'member' => [ 'shape' => 'RoleResourceInfoForJob', ], ],
             ],
         ],
+        'AdminDssJobInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'jobId' => [ 'type' => 'string', 'locationName' => 'jobId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'state' => [ 'type' => 'string', 'locationName' => 'state', ],
+                'jobType' => [ 'type' => 'string', 'locationName' => 'jobType', ],
+                'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
+                'ownerUser' => [ 'type' => 'string', 'locationName' => 'ownerUser', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'createUserPin' => [ 'type' => 'string', 'locationName' => 'createUserPin', ],
+                'createUser' => [ 'type' => 'string', 'locationName' => 'createUser', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'models' => [ 'type' => 'list', 'member' => [ 'shape' => 'AdminDssJobModelInfo', ], ],
+                'dssDatasets' => [ 'type' => 'list', 'member' => [ 'shape' => 'AdminDssJobDssDatasetInfo', ], ],
+            ],
+        ],
+        'AdminDssJobModelInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'modelId' => [ 'type' => 'string', 'locationName' => 'modelId', ],
+                'modelName' => [ 'type' => 'string', 'locationName' => 'modelName', ],
+                'modelVersion' => [ 'type' => 'string', 'locationName' => 'modelVersion', ],
+                'storageType' => [ 'type' => 'string', 'locationName' => 'storageType', ],
+                'source' => [ 'type' => 'string', 'locationName' => 'source', ],
+            ],
+        ],
+        'AdminDssJobDssDatasetInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'dssId' => [ 'type' => 'string', 'locationName' => 'dssId', ],
+                'dssVersion' => [ 'type' => 'string', 'locationName' => 'dssVersion', ],
+            ],
+        ],
         'JobTag' => [
             'type' => 'structure',
             'members' => [
@@ -1552,11 +1929,59 @@ return [
                 'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
                 'flavorInfo' => [ 'type' => 'object', 'locationName' => 'flavorInfo', ],
                 'gpuDeviceModel' => [ 'type' => 'string', 'locationName' => 'gpuDeviceModel', ],
-                'vcudaCore' => [ 'type' => 'double', 'locationName' => 'vcudaCore', ],
+                'vcudaCore' => [ 'type' => 'string', 'locationName' => 'vcudaCore', ],
                 'cpuMilli' => [ 'type' => 'integer', 'locationName' => 'cpuMilli', ],
                 'memoryMiB' => [ 'type' => 'integer', 'locationName' => 'memoryMiB', ],
                 'logicAzCode' => [ 'type' => 'string', 'locationName' => 'logicAzCode', ],
                 'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'privileged' => [ 'type' => 'boolean', 'locationName' => 'privileged', ],
+            ],
+        ],
+        'StressJobListInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'jobId' => [ 'type' => 'string', 'locationName' => 'jobId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'workspaceName' => [ 'type' => 'string', 'locationName' => 'workspaceName', ],
+                'state' => [ 'type' => 'string', 'locationName' => 'state', ],
+                'failureType' => [ 'type' => 'string', 'locationName' => 'failureType', ],
+                'failureReason' => [ 'type' => 'string', 'locationName' => 'failureReason', ],
+                'restartCount' => [ 'type' => 'integer', 'locationName' => 'restartCount', ],
+                'jobType' => [ 'type' => 'string', 'locationName' => 'jobType', ],
+                'privileged' => [ 'type' => 'boolean', 'locationName' => 'privileged', ],
+                'secJob' => [ 'type' => 'boolean', 'locationName' => 'secJob', ],
+                'supportExportModel' => [ 'type' => 'boolean', 'locationName' => 'supportExportModel', ],
+                'runningTimeInSec' => [ 'type' => 'integer', 'locationName' => 'runningTimeInSec', ],
+                'charge' =>  [ 'shape' => 'Charge', ],
+                'replica' => [ 'type' => 'integer', 'locationName' => 'replica', ],
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'queueType' => [ 'type' => 'string', 'locationName' => 'queueType', ],
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'flavorInfo' => [ 'type' => 'object', 'locationName' => 'flavorInfo', ],
+                'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
+                'gpuDeviceModel' => [ 'type' => 'string', 'locationName' => 'gpuDeviceModel', ],
+                'vcudaCore' => [ 'type' => 'string', 'locationName' => 'vcudaCore', ],
+                'cpuMilli' => [ 'type' => 'integer', 'locationName' => 'cpuMilli', ],
+                'memoryMiB' => [ 'type' => 'integer', 'locationName' => 'memoryMiB', ],
+                'roleResource' =>  [ 'shape' => 'StressRoleResourceInfoForJobList', ],
+                'internetEgress' =>  [ 'shape' => 'InternetEgressForJob', ],
+                'instanceInfo' =>  [ 'shape' => 'InstanceInfoForJobList', ],
+                'resourceState' => [ 'type' => 'string', 'locationName' => 'resourceState', ],
+                'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
+                'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
+                'resourceGroupName' => [ 'type' => 'string', 'locationName' => 'resourceGroupName', ],
+                'product' =>  [ 'shape' => 'ProductBinding', ],
+                'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'JobTag', ], ],
+                'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
+                'ownerUser' => [ 'type' => 'string', 'locationName' => 'ownerUser', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'createUser' => [ 'type' => 'string', 'locationName' => 'createUser', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'startTime' => [ 'type' => 'string', 'locationName' => 'startTime', ],
+                'completionTime' => [ 'type' => 'string', 'locationName' => 'completionTime', ],
             ],
         ],
         'InstanceListInfoForJob' => [
@@ -1624,6 +2049,7 @@ return [
                 'id' => [ 'type' => 'string', 'locationName' => 'id', ],
                 'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
                 'sourcePath' => [ 'type' => 'string', 'locationName' => 'sourcePath', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
                 'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
             ],
         ],
@@ -1696,6 +2122,8 @@ return [
                 'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'JobTag', ], ],
                 'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
                 'profilingEnable' => [ 'type' => 'boolean', 'locationName' => 'profilingEnable', ],
+                'userNotifyConfig' => [ 'type' => 'list', 'member' => [ 'shape' => 'CreateJobUserNotifyConfig', ], ],
+                'product' =>  [ 'shape' => 'ProductBinding', ],
             ],
         ],
         'JobListInfoForJob' => [
@@ -1732,6 +2160,7 @@ return [
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
                 'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
                 'resourceGroupName' => [ 'type' => 'string', 'locationName' => 'resourceGroupName', ],
+                'product' =>  [ 'shape' => 'ProductBinding', ],
                 'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'JobTag', ], ],
                 'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
                 'ownerUser' => [ 'type' => 'string', 'locationName' => 'ownerUser', ],
@@ -1740,6 +2169,15 @@ return [
                 'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
                 'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
                 'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'startTime' => [ 'type' => 'string', 'locationName' => 'startTime', ],
+                'completionTime' => [ 'type' => 'string', 'locationName' => 'completionTime', ],
+            ],
+        ],
+        'CreateJobUserNotifyConfig' => [
+            'type' => 'structure',
+            'members' => [
+                'event' => [ 'type' => 'string', 'locationName' => 'event', ],
+                'channels' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
         'CustomLogConfig' => [
@@ -1752,10 +2190,14 @@ return [
             'type' => 'structure',
             'members' => [
                 'instanceName' => [ 'type' => 'string', 'locationName' => 'instanceName', ],
+                'ip' => [ 'type' => 'string', 'locationName' => 'ip', ],
+                'nodeIp' => [ 'type' => 'string', 'locationName' => 'nodeIp', ],
                 'nodeName' => [ 'type' => 'string', 'locationName' => 'nodeName', ],
                 'pids' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
                 'collectStatus' => [ 'type' => 'string', 'locationName' => 'collectStatus', ],
                 'collectMsg' => [ 'type' => 'string', 'locationName' => 'collectMsg', ],
+                'analysisStatus' => [ 'type' => 'string', 'locationName' => 'analysisStatus', ],
+                'visualizationStatus' => [ 'type' => 'string', 'locationName' => 'visualizationStatus', ],
                 'finishTime' => [ 'type' => 'string', 'locationName' => 'finishTime', ],
                 'downloadTimes' => [ 'type' => 'integer', 'locationName' => 'downloadTimes', ],
             ],
@@ -1766,6 +2208,7 @@ return [
                 'id' => [ 'type' => 'string', 'locationName' => 'id', ],
                 'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
                 'sourcePath' => [ 'type' => 'string', 'locationName' => 'sourcePath', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
                 'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
             ],
         ],
@@ -1865,6 +2308,12 @@ return [
                 'metrics' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
                 'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
                 'finishTime' => [ 'type' => 'string', 'locationName' => 'finishTime', ],
+                'clusterVisualizationUrl' => [ 'type' => 'string', 'locationName' => 'clusterVisualizationUrl', ],
+                'aiDiagnosisStatus' => [ 'type' => 'string', 'locationName' => 'aiDiagnosisStatus', ],
+                'aiDiagnosis' => [ 'type' => 'object', 'locationName' => 'aiDiagnosis', ],
+                'aiDiagnosisModel' => [ 'type' => 'string', 'locationName' => 'aiDiagnosisModel', ],
+                'aiDiagnosisTime' => [ 'type' => 'string', 'locationName' => 'aiDiagnosisTime', ],
+                'aiAnalysisTimes' => [ 'type' => 'integer', 'locationName' => 'aiAnalysisTimes', ],
             ],
         ],
         'PodResourceMetadataForJob' => [
@@ -1887,6 +2336,13 @@ return [
                 'pseudo' => [ 'type' => 'string', 'locationName' => 'pseudo', ],
                 'sourcePath' => [ 'type' => 'string', 'locationName' => 'sourcePath', ],
                 'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
+            ],
+        ],
+        'DescribeJobUserNotifyConfig' => [
+            'type' => 'structure',
+            'members' => [
+                'event' => [ 'type' => 'string', 'locationName' => 'event', ],
+                'channels' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
         'StandardLogConfig' => [
@@ -2009,6 +2465,25 @@ return [
                 'createUser' => [ 'type' => 'string', 'locationName' => 'createUser', ],
             ],
         ],
+        'JobExportInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'jobType' => [ 'type' => 'boolean', 'locationName' => 'jobType', ],
+                'state' => [ 'type' => 'boolean', 'locationName' => 'state', ],
+                'queueType' => [ 'type' => 'boolean', 'locationName' => 'queueType', ],
+                'flavorInfo' => [ 'type' => 'boolean', 'locationName' => 'flavorInfo', ],
+                'queueId' => [ 'type' => 'boolean', 'locationName' => 'queueId', ],
+                'idleResourceEnable' => [ 'type' => 'boolean', 'locationName' => 'idleResourceEnable', ],
+                'totalInstances' => [ 'type' => 'boolean', 'locationName' => 'totalInstances', ],
+                'runningTimeInSec' => [ 'type' => 'boolean', 'locationName' => 'runningTimeInSec', ],
+                'restartCount' => [ 'type' => 'boolean', 'locationName' => 'restartCount', ],
+                'permission' => [ 'type' => 'boolean', 'locationName' => 'permission', ],
+                'ownerUserPin' => [ 'type' => 'boolean', 'locationName' => 'ownerUserPin', ],
+                'createTime' => [ 'type' => 'boolean', 'locationName' => 'createTime', ],
+                'startTime' => [ 'type' => 'boolean', 'locationName' => 'startTime', ],
+                'completionTime' => [ 'type' => 'boolean', 'locationName' => 'completionTime', ],
+            ],
+        ],
         'CodeResultForJob' => [
             'type' => 'structure',
             'members' => [
@@ -2032,6 +2507,22 @@ return [
             'members' => [
                 'size' => [ 'type' => 'integer', 'locationName' => 'size', ],
                 'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
+            ],
+        ],
+        'StressRoleResourceInfoForJob' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'count' => [ 'type' => 'integer', 'locationName' => 'count', ],
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'flavorInfo' => [ 'type' => 'object', 'locationName' => 'flavorInfo', ],
+                'gpuDeviceModel' => [ 'type' => 'string', 'locationName' => 'gpuDeviceModel', ],
+                'vcudaCore' => [ 'type' => 'string', 'locationName' => 'vcudaCore', ],
+                'cpuMilli' => [ 'type' => 'integer', 'locationName' => 'cpuMilli', ],
+                'memoryMiB' => [ 'type' => 'integer', 'locationName' => 'memoryMiB', ],
+                'logicAzCode' => [ 'type' => 'string', 'locationName' => 'logicAzCode', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'privileged' => [ 'type' => 'boolean', 'locationName' => 'privileged', ],
             ],
         ],
         'CfsParamForJob' => [
@@ -2155,9 +2646,18 @@ return [
                 'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
                 'flavorInfo' => [ 'type' => 'object', 'locationName' => 'flavorInfo', ],
                 'gpuDeviceModel' => [ 'type' => 'string', 'locationName' => 'gpuDeviceModel', ],
-                'vcudaCore' => [ 'type' => 'double', 'locationName' => 'vcudaCore', ],
+                'vcudaCore' => [ 'type' => 'string', 'locationName' => 'vcudaCore', ],
                 'cpuMilli' => [ 'type' => 'integer', 'locationName' => 'cpuMilli', ],
                 'memoryMiB' => [ 'type' => 'integer', 'locationName' => 'memoryMiB', ],
+            ],
+        ],
+        'StressRoleResourceInfoForJobList' => [
+            'type' => 'structure',
+            'members' => [
+                'queueType' => [ 'type' => 'string', 'locationName' => 'queueType', ],
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'rdmaSwitch' => [ 'type' => 'string', 'locationName' => 'rdmaSwitch', ],
+                'roles' => [ 'type' => 'list', 'member' => [ 'shape' => 'StressRoleResourceInfoForJob', ], ],
             ],
         ],
         'JobDetailInfoForJob' => [
@@ -2204,6 +2704,7 @@ return [
                 'nodeAffinities' =>  [ 'shape' => 'JobNodeAffinity', ],
                 'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
                 'resourceGroupName' => [ 'type' => 'string', 'locationName' => 'resourceGroupName', ],
+                'product' =>  [ 'shape' => 'ProductBinding', ],
                 'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'JobTag', ], ],
                 'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
                 'profilingEnable' => [ 'type' => 'boolean', 'locationName' => 'profilingEnable', ],
@@ -2214,6 +2715,9 @@ return [
                 'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
                 'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
                 'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'startTime' => [ 'type' => 'string', 'locationName' => 'startTime', ],
+                'completionTime' => [ 'type' => 'string', 'locationName' => 'completionTime', ],
+                'userNotifyConfig' => [ 'type' => 'list', 'member' => [ 'shape' => 'DescribeJobUserNotifyConfig', ], ],
             ],
         ],
         'SecureOssDetailForJob' => [
@@ -2249,6 +2753,8 @@ return [
                 'resourceGroupName' => [ 'type' => 'string', 'locationName' => 'resourceGroupName', ],
                 'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'RunTag', ], ],
                 'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
+                'ownerUser' => [ 'type' => 'string', 'locationName' => 'ownerUser', ],
                 'createUser' => [ 'type' => 'string', 'locationName' => 'createUser', ],
                 'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
                 'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
@@ -2267,6 +2773,14 @@ return [
             'members' => [
                 'name' => [ 'type' => 'string', 'locationName' => 'name', ],
                 'value' => [ 'type' => 'integer', 'locationName' => 'value', ],
+            ],
+        ],
+        'ProductBindingForExperiment' => [
+            'type' => 'structure',
+            'members' => [
+                'productId' => [ 'type' => 'string', 'locationName' => 'productId', ],
+                'productName' => [ 'type' => 'string', 'locationName' => 'productName', ],
+                'bgbu' => [ 'type' => 'string', 'locationName' => 'bgbu', ],
             ],
         ],
         'FinetuningParamForDistill' => [
@@ -2325,6 +2839,7 @@ return [
             'members' => [
                 'id' => [ 'type' => 'string', 'locationName' => 'id', ],
                 'sourcePath' => [ 'type' => 'string', 'locationName' => 'sourcePath', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
             ],
         ],
         'RunConfigExtraParamForDistill' => [
@@ -2384,6 +2899,7 @@ return [
                 'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
                 'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
                 'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'product' =>  [ 'shape' => 'ProductBindingForExperiment', ],
             ],
         ],
         'AffinitityForExperiment' => [
@@ -2473,6 +2989,7 @@ return [
                 'nodeAffinities' => [ 'type' => 'list', 'member' => [ 'shape' => 'NodeAffinityForExperiment', ], ],
                 'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'RunTag', ], ],
                 'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
+                'product' =>  [ 'shape' => 'ProductBindingForExperiment', ],
             ],
         ],
         'RunDetailInfoForExperiment' => [
@@ -2501,6 +3018,7 @@ return [
                 'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
                 'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
                 'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'product' =>  [ 'shape' => 'ProductBindingForExperiment', ],
             ],
         ],
         'RunTagFilter' => [
@@ -2530,6 +3048,7 @@ return [
                 'id' => [ 'type' => 'string', 'locationName' => 'id', ],
                 'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
                 'sourcePath' => [ 'type' => 'string', 'locationName' => 'sourcePath', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
             ],
         ],
         'ResourceParamForExperiment' => [
@@ -2542,6 +3061,201 @@ return [
                 'vcudaCore' => [ 'type' => 'double', 'locationName' => 'vcudaCore', ],
                 'cpuMilli' => [ 'type' => 'integer', 'locationName' => 'cpuMilli', ],
                 'memoryMiB' => [ 'type' => 'integer', 'locationName' => 'memoryMiB', ],
+            ],
+        ],
+        'AidcPoolPendingSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'orderType' => [ 'type' => 'string', 'locationName' => 'orderType', ],
+                'spec' =>  [ 'shape' => 'AidcPoolSpec', ],
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+                'pushTime' => [ 'type' => 'string', 'locationName' => 'pushTime', ],
+            ],
+        ],
+        'AidcPoolInstanceSN' => [
+            'type' => 'structure',
+            'members' => [
+                'id' => [ 'type' => 'long', 'locationName' => 'id', ],
+                'instanceId' => [ 'type' => 'string', 'locationName' => 'instanceId', ],
+                'sn' => [ 'type' => 'string', 'locationName' => 'sn', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+            ],
+        ],
+        'CreateAidcPoolInstanceSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'spec' =>  [ 'shape' => 'AidcPoolSpec', ],
+                'tagsOth' => [ 'type' => 'string', 'locationName' => 'tagsOth', ],
+                'sns' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+            ],
+        ],
+        'AidcPoolInstanceListItem' => [
+            'type' => 'structure',
+            'members' => [
+                'instanceId' => [ 'type' => 'string', 'locationName' => 'instanceId', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'region' => [ 'type' => 'string', 'locationName' => 'region', ],
+                'billingItem' => [ 'type' => 'string', 'locationName' => 'billingItem', ],
+                'config' => [ 'type' => 'string', 'locationName' => 'config', ],
+                'quantity' => [ 'type' => 'integer', 'locationName' => 'quantity', ],
+                'billingType' => [ 'type' => 'string', 'locationName' => 'billingType', ],
+                'durationUnit' => [ 'type' => 'string', 'locationName' => 'durationUnit', ],
+                'durationValue' => [ 'type' => 'integer', 'locationName' => 'durationValue', ],
+                'autoRenew' => [ 'type' => 'boolean', 'locationName' => 'autoRenew', ],
+                'tagsOth' => [ 'type' => 'string', 'locationName' => 'tagsOth', ],
+                'remark' => [ 'type' => 'string', 'locationName' => 'remark', ],
+                'lifecycle' => [ 'type' => 'string', 'locationName' => 'lifecycle', ],
+                'pendingRequestNo' => [ 'type' => 'string', 'locationName' => 'pendingRequestNo', ],
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+                'effectiveOrderNo' => [ 'type' => 'string', 'locationName' => 'effectiveOrderNo', ],
+                'outstandingOrderNos' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'effectiveSpec' =>  [ 'shape' => 'AidcPoolSpec', ],
+                'currentSpec' =>  [ 'shape' => 'AidcPoolSpec', ],
+                'pendingSpec' =>  [ 'shape' => 'AidcPoolPendingSpec', ],
+                'snCount' => [ 'type' => 'integer', 'locationName' => 'snCount', ],
+                'version' => [ 'type' => 'long', 'locationName' => 'version', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'displayStatus' => [ 'type' => 'string', 'locationName' => 'displayStatus', ],
+                'pendingOrder' =>  [ 'shape' => 'AidcPoolOrderSummary', ],
+            ],
+        ],
+        'AidcPoolRemarkSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'remark' => [ 'type' => 'string', 'locationName' => 'remark', ],
+            ],
+        ],
+        'AidcPoolOrderSummary' => [
+            'type' => 'structure',
+            'members' => [
+                'requestNo' => [ 'type' => 'string', 'locationName' => 'requestNo', ],
+                'orderType' => [ 'type' => 'string', 'locationName' => 'orderType', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'buyId' => [ 'type' => 'string', 'locationName' => 'buyId', ],
+                'platformOrderNo' => [ 'type' => 'string', 'locationName' => 'platformOrderNo', ],
+            ],
+        ],
+        'AidcPoolInstance' => [
+            'type' => 'structure',
+            'members' => [
+                'instanceId' => [ 'type' => 'string', 'locationName' => 'instanceId', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'region' => [ 'type' => 'string', 'locationName' => 'region', ],
+                'billingItem' => [ 'type' => 'string', 'locationName' => 'billingItem', ],
+                'config' => [ 'type' => 'string', 'locationName' => 'config', ],
+                'quantity' => [ 'type' => 'integer', 'locationName' => 'quantity', ],
+                'billingType' => [ 'type' => 'string', 'locationName' => 'billingType', ],
+                'durationUnit' => [ 'type' => 'string', 'locationName' => 'durationUnit', ],
+                'durationValue' => [ 'type' => 'integer', 'locationName' => 'durationValue', ],
+                'autoRenew' => [ 'type' => 'boolean', 'locationName' => 'autoRenew', ],
+                'tagsOth' => [ 'type' => 'string', 'locationName' => 'tagsOth', ],
+                'remark' => [ 'type' => 'string', 'locationName' => 'remark', ],
+                'lifecycle' => [ 'type' => 'string', 'locationName' => 'lifecycle', ],
+                'pendingRequestNo' => [ 'type' => 'string', 'locationName' => 'pendingRequestNo', ],
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+                'effectiveOrderNo' => [ 'type' => 'string', 'locationName' => 'effectiveOrderNo', ],
+                'outstandingOrderNos' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'effectiveSpec' =>  [ 'shape' => 'AidcPoolSpec', ],
+                'currentSpec' =>  [ 'shape' => 'AidcPoolSpec', ],
+                'pendingSpec' =>  [ 'shape' => 'AidcPoolPendingSpec', ],
+                'snCount' => [ 'type' => 'integer', 'locationName' => 'snCount', ],
+                'version' => [ 'type' => 'long', 'locationName' => 'version', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'displayStatus' => [ 'type' => 'string', 'locationName' => 'displayStatus', ],
+                'pendingOrder' =>  [ 'shape' => 'AidcPoolOrder', ],
+            ],
+        ],
+        'AidcPoolSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'billingItem' => [ 'type' => 'string', 'locationName' => 'billingItem', ],
+                'config' => [ 'type' => 'string', 'locationName' => 'config', ],
+                'quantity' => [ 'type' => 'integer', 'locationName' => 'quantity', ],
+                'billingType' => [ 'type' => 'string', 'locationName' => 'billingType', ],
+                'durationUnit' => [ 'type' => 'string', 'locationName' => 'durationUnit', ],
+                'durationValue' => [ 'type' => 'integer', 'locationName' => 'durationValue', ],
+                'autoRenew' => [ 'type' => 'boolean', 'locationName' => 'autoRenew', ],
+            ],
+        ],
+        'AidcPoolOrder' => [
+            'type' => 'structure',
+            'members' => [
+                'requestNo' => [ 'type' => 'string', 'locationName' => 'requestNo', ],
+                'buyId' => [ 'type' => 'string', 'locationName' => 'buyId', ],
+                'platformOrderNo' => [ 'type' => 'string', 'locationName' => 'platformOrderNo', ],
+                'instanceId' => [ 'type' => 'string', 'locationName' => 'instanceId', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'orderType' => [ 'type' => 'string', 'locationName' => 'orderType', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'billingItem' => [ 'type' => 'string', 'locationName' => 'billingItem', ],
+                'config' => [ 'type' => 'string', 'locationName' => 'config', ],
+                'quantity' => [ 'type' => 'integer', 'locationName' => 'quantity', ],
+                'billingType' => [ 'type' => 'string', 'locationName' => 'billingType', ],
+                'durationUnit' => [ 'type' => 'string', 'locationName' => 'durationUnit', ],
+                'durationValue' => [ 'type' => 'integer', 'locationName' => 'durationValue', ],
+                'autoRenew' => [ 'type' => 'boolean', 'locationName' => 'autoRenew', ],
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+                'pushTime' => [ 'type' => 'string', 'locationName' => 'pushTime', ],
+                'confirmTime' => [ 'type' => 'string', 'locationName' => 'confirmTime', ],
+                'expireTime' => [ 'type' => 'string', 'locationName' => 'expireTime', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+            ],
+        ],
+        'UnsubscribeAidcPoolInstancePushSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+            ],
+        ],
+        'UnsubscribeAidcPoolInstanceSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'expectedClientToken' => [ 'type' => 'string', 'locationName' => 'expectedClientToken', ],
+            ],
+        ],
+        'AidcPoolTagsOthSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'value' => [ 'type' => 'string', 'locationName' => 'value', ],
+            ],
+        ],
+        'CancelAidcPoolInstancePushSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'expectedClientToken' => [ 'type' => 'string', 'locationName' => 'expectedClientToken', ],
+            ],
+        ],
+        'AidcPoolSnsSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'sns' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'ChangeAidcPoolInstanceSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'orderType' => [ 'type' => 'string', 'locationName' => 'orderType', ],
+                'spec' =>  [ 'shape' => 'AidcPoolSpec', ],
+                'expectedClientToken' => [ 'type' => 'string', 'locationName' => 'expectedClientToken', ],
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+            ],
+        ],
+        'CreateAidcPoolOrderSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'expectedClientToken' => [ 'type' => 'string', 'locationName' => 'expectedClientToken', ],
+                'billingItem' => [ 'type' => 'string', 'locationName' => 'billingItem', ],
+                'config' => [ 'type' => 'string', 'locationName' => 'config', ],
+                'quantity' => [ 'type' => 'integer', 'locationName' => 'quantity', ],
+                'billingType' => [ 'type' => 'string', 'locationName' => 'billingType', ],
+                'durationUnit' => [ 'type' => 'string', 'locationName' => 'durationUnit', ],
+                'durationValue' => [ 'type' => 'integer', 'locationName' => 'durationValue', ],
+                'autoRenew' => [ 'type' => 'boolean', 'locationName' => 'autoRenew', ],
             ],
         ],
         'SubmissionHistoryForDescribeAnnotationTasks' => [
@@ -2871,6 +3585,13 @@ return [
                 'license' => [ 'type' => 'string', 'locationName' => 'license', ],
             ],
         ],
+        'DssDatasetMapping' => [
+            'type' => 'structure',
+            'members' => [
+                'datasetId' => [ 'type' => 'string', 'locationName' => 'datasetId', ],
+                'dssDatasetId' => [ 'type' => 'string', 'locationName' => 'dssDatasetId', ],
+            ],
+        ],
         'TechDatasetVersionInfo' => [
             'type' => 'structure',
             'members' => [
@@ -2962,6 +3683,7 @@ return [
                 'markStatus' => [ 'type' => 'string', 'locationName' => 'markStatus', ],
                 'markFile' => [ 'type' => 'string', 'locationName' => 'markFile', ],
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
             ],
         ],
         'UpdateDatasetParam' => [
@@ -3095,6 +3817,7 @@ return [
                 'ownerUser' => [ 'type' => 'string', 'locationName' => 'ownerUser', ],
                 'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
             ],
         ],
         'DatasetVersionKey' => [
@@ -3571,6 +4294,7 @@ return [
                 'datasets' => [ 'type' => 'list', 'member' => [ 'shape' => 'EsDatasetSpec', ], ],
                 'lbSpec' =>  [ 'shape' => 'EsLbSpec', ],
                 'nodeAffinities' => [ 'type' => 'list', 'member' => [ 'shape' => 'EsNodeAffinity', ], ],
+                'product' =>  [ 'shape' => 'ProductBindingForSimulation', ],
             ],
         ],
         'SimulationDetail' => [
@@ -3605,6 +4329,7 @@ return [
                 'lb' =>  [ 'shape' => 'EsLbSpec', ],
                 'storages' => [ 'type' => 'list', 'member' => [ 'shape' => 'EsStorageSpec', ], ],
                 'datasets' => [ 'type' => 'list', 'member' => [ 'shape' => 'EsDatasetSpec', ], ],
+                'product' =>  [ 'shape' => 'ProductBindingForSimulation', ],
             ],
         ],
         'EsDatasetSpec' => [
@@ -3617,6 +4342,7 @@ return [
                 'datasetVersion' => [ 'type' => 'string', 'locationName' => 'datasetVersion', ],
                 'datasetUrl' => [ 'type' => 'string', 'locationName' => 'datasetUrl', ],
                 'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
                 'host' => [ 'type' => 'string', 'locationName' => 'host', ],
                 'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
                 'readonly' => [ 'type' => 'boolean', 'locationName' => 'readonly', ],
@@ -3629,6 +4355,14 @@ return [
                 'values' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
+        'ProductBindingForSimulation' => [
+            'type' => 'structure',
+            'members' => [
+                'productId' => [ 'type' => 'string', 'locationName' => 'productId', ],
+                'productName' => [ 'type' => 'string', 'locationName' => 'productName', ],
+                'bgbu' => [ 'type' => 'string', 'locationName' => 'bgbu', ],
+            ],
+        ],
         'EsStorageSpec' => [
             'type' => 'structure',
             'members' => [
@@ -3637,6 +4371,7 @@ return [
                 'storagePath' => [ 'type' => 'string', 'locationName' => 'storagePath', ],
                 'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
                 'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
                 'host' => [ 'type' => 'string', 'locationName' => 'host', ],
                 'readonly' => [ 'type' => 'boolean', 'locationName' => 'readonly', ],
             ],
@@ -3675,6 +4410,7 @@ return [
                 'runningTime' => [ 'type' => 'string', 'locationName' => 'runningTime', ],
                 'imageInfo' =>  [ 'shape' => 'EsImage', ],
                 'workloadInfo' =>  [ 'shape' => 'EsWorkloadSpec', ],
+                'product' =>  [ 'shape' => 'ProductBindingForSimulation', ],
             ],
         ],
         'EsImage' => [
@@ -3715,6 +4451,7 @@ return [
                 'datasets' => [ 'type' => 'list', 'member' => [ 'shape' => 'EsDatasetSpec', ], ],
                 'lbSpec' =>  [ 'shape' => 'EsLbSpec', ],
                 'nodeAffinities' => [ 'type' => 'list', 'member' => [ 'shape' => 'EsNodeAffinity', ], ],
+                'product' =>  [ 'shape' => 'ProductBindingForSimulation', ],
             ],
         ],
         'EsImageSpec' => [
@@ -3872,6 +4609,7 @@ return [
                 'deployType' => [ 'type' => 'string', 'locationName' => 'deployType', ],
                 'serviceType' => [ 'type' => 'string', 'locationName' => 'serviceType', ],
                 'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'svcDescription' => [ 'type' => 'string', 'locationName' => 'svcDescription', ],
                 'running' => [ 'type' => 'integer', 'locationName' => 'running', ],
                 'serviceId' => [ 'type' => 'string', 'locationName' => 'serviceId', ],
                 'address' => [ 'type' => 'string', 'locationName' => 'address', ],
@@ -3886,6 +4624,7 @@ return [
                 'productId' => [ 'type' => 'string', 'locationName' => 'productId', ],
                 'productName' => [ 'type' => 'string', 'locationName' => 'productName', ],
                 'bgbu' => [ 'type' => 'string', 'locationName' => 'bgbu', ],
+                'resource' =>  [ 'shape' => 'ServiceResource', ],
                 'total' => [ 'type' => 'integer', 'locationName' => 'total', ],
             ],
         ],
@@ -3936,10 +4675,13 @@ return [
                 'source' => [ 'type' => 'string', 'locationName' => 'source', ],
                 'storageType' => [ 'type' => 'string', 'locationName' => 'storageType', ],
                 'modelPath' => [ 'type' => 'string', 'locationName' => 'modelPath', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
                 'modelVersion' => [ 'type' => 'string', 'locationName' => 'modelVersion', ],
                 'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
                 'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
                 'readOnly' => [ 'type' => 'boolean', 'locationName' => 'readOnly', ],
+                'modelMemoryAccel' => [ 'type' => 'boolean', 'locationName' => 'modelMemoryAccel', ],
+                'modelMemoryAccelCacheGi' => [ 'type' => 'integer', 'locationName' => 'modelMemoryAccelCacheGi', ],
             ],
         ],
         'InternetEgress' => [
@@ -3998,10 +4740,18 @@ return [
                 'value' => [ 'type' => 'string', 'locationName' => 'value', ],
             ],
         ],
+        'ScaleSmsStatus' => [
+            'type' => 'structure',
+            'members' => [
+                'scaleUpSmsDisabled' => [ 'type' => 'boolean', 'locationName' => 'scaleUpSmsDisabled', ],
+                'scaleDownSmsDisabled' => [ 'type' => 'boolean', 'locationName' => 'scaleDownSmsDisabled', ],
+            ],
+        ],
         'RoleDeploy' => [
             'type' => 'structure',
             'members' => [
                 'roleName' => [ 'type' => 'string', 'locationName' => 'roleName', ],
+                'privilege' => [ 'type' => 'boolean', 'locationName' => 'privilege', ],
                 'replica' => [ 'type' => 'integer', 'locationName' => 'replica', ],
                 'podsState' =>  [ 'shape' => 'PodsState', ],
                 'resource' =>  [ 'shape' => 'Resource', ],
@@ -4022,6 +4772,13 @@ return [
                 'routerPrefillPolicy' => [ 'type' => 'string', 'locationName' => 'routerPrefillPolicy', ],
                 'routerDecodePolicy' => [ 'type' => 'string', 'locationName' => 'routerDecodePolicy', ],
                 'kvTransferProtocol' => [ 'type' => 'string', 'locationName' => 'kvTransferProtocol', ],
+            ],
+        ],
+        'ScaleSms' => [
+            'type' => 'structure',
+            'members' => [
+                'scaleUpSmsDisabled' => [ 'type' => 'boolean', 'locationName' => 'scaleUpSmsDisabled', ],
+                'scaleDownSmsDisabled' => [ 'type' => 'boolean', 'locationName' => 'scaleDownSmsDisabled', ],
             ],
         ],
         'ServiceVersionResource' => [
@@ -4050,6 +4807,7 @@ return [
             'members' => [
                 'replicas' => [ 'type' => 'integer', 'locationName' => 'replicas', ],
                 'roleSet' =>  [ 'shape' => 'RoleSetScale', ],
+                'preferredPodNames' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
         'ServiceVersion' => [
@@ -4059,19 +4817,34 @@ return [
                 'serviceId' => [ 'type' => 'string', 'locationName' => 'serviceId', ],
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
                 'deployType' => [ 'type' => 'string', 'locationName' => 'deployType', ],
+                'serviceType' => [ 'type' => 'string', 'locationName' => 'serviceType', ],
+                'smartRouterConfig' =>  [ 'shape' => 'SmartRouterConfig', ],
                 'ownerUser' => [ 'type' => 'string', 'locationName' => 'ownerUser', ],
                 'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
+                'svcDescription' => [ 'type' => 'string', 'locationName' => 'svcDescription', ],
                 'version' => [ 'type' => 'integer', 'locationName' => 'version', ],
                 'inferenceId' => [ 'type' => 'string', 'locationName' => 'inferenceId', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'qps' => [ 'type' => 'integer', 'locationName' => 'qps', ],
                 'status' => [ 'type' => 'string', 'locationName' => 'status', ],
                 'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
                 'runningPods' => [ 'type' => 'integer', 'locationName' => 'runningPods', ],
                 'totalPods' => [ 'type' => 'integer', 'locationName' => 'totalPods', ],
                 'failedPods' => [ 'type' => 'integer', 'locationName' => 'failedPods', ],
+                'resourceState' => [ 'type' => 'string', 'locationName' => 'resourceState', ],
+                'resourceAmount' => [ 'type' => 'integer', 'locationName' => 'resourceAmount', ],
                 'replicas' => [ 'type' => 'integer', 'locationName' => 'replicas', ],
                 'trafficPercent' => [ 'type' => 'integer', 'locationName' => 'trafficPercent', ],
-                'resource' =>  [ 'shape' => 'ServiceVersionResource', ],
+                'service' =>  [ 'shape' => 'ServiceInfo', ],
+                'metadata' =>  [ 'shape' => 'Metadata', ],
+                'models' => [ 'type' => 'list', 'member' => [ 'shape' => 'Model', ], ],
+                'codes' => [ 'type' => 'list', 'member' => [ 'shape' => 'Code', ], ],
+                'resource' =>  [ 'shape' => 'Resource', ],
+                'runtime' =>  [ 'shape' => 'Runtime', ],
+                'charge' =>  [ 'shape' => 'Charge', ],
                 'roleSet' =>  [ 'shape' => 'RoleSet', ],
+                'currentRolloutId' => [ 'type' => 'string', 'locationName' => 'currentRolloutId', ],
                 'createUser' => [ 'type' => 'string', 'locationName' => 'createUser', ],
                 'createUserPin' => [ 'type' => 'string', 'locationName' => 'createUserPin', ],
                 'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
@@ -4086,6 +4859,12 @@ return [
                 'repoId' => [ 'type' => 'string', 'locationName' => 'repoId', ],
                 'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
                 'repoName' => [ 'type' => 'string', 'locationName' => 'repoName', ],
+            ],
+        ],
+        'ServiceResource' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
             ],
         ],
         'Vpc' => [
@@ -4158,6 +4937,12 @@ return [
                 'type' => [ 'type' => 'string', 'locationName' => 'type', ],
             ],
         ],
+        'WarmupSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'enabled' => [ 'type' => 'boolean', 'locationName' => 'enabled', ],
+            ],
+        ],
         'ServiceInfo' => [
             'type' => 'structure',
             'members' => [
@@ -4193,6 +4978,7 @@ return [
                 'resourceState' => [ 'type' => 'string', 'locationName' => 'resourceState', ],
                 'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'UserTag', ], ],
                 'resourceGroupInfo' =>  [ 'shape' => 'ResourceGroupInfo', ],
+                'scaleSms' =>  [ 'shape' => 'ScaleSmsStatus', ],
             ],
         ],
         'EPPSpec' => [
@@ -4312,6 +5098,9 @@ return [
                 'workspaceName' => [ 'type' => 'string', 'locationName' => 'workspaceName', ],
                 'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'UserTag', ], ],
                 'resourceGroupInfo' =>  [ 'shape' => 'ResourceGroupInfo', ],
+                'ownerUser' => [ 'type' => 'string', 'locationName' => 'ownerUser', ],
+                'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
+                'product' =>  [ 'shape' => 'ProductBindingForInference', ],
             ],
         ],
         'InferenceNodeLabels' => [
@@ -4325,6 +5114,7 @@ return [
             'type' => 'structure',
             'members' => [
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'svcDescription' => [ 'type' => 'string', 'locationName' => 'svcDescription', ],
                 'name' => [ 'type' => 'string', 'locationName' => 'name', ],
                 'nodes' => [ 'type' => 'integer', 'locationName' => 'nodes', ],
                 'replicas' => [ 'type' => 'integer', 'locationName' => 'replicas', ],
@@ -4393,6 +5183,8 @@ return [
         'Runtime' => [
             'type' => 'structure',
             'members' => [
+                'idleResourceEnabled' => [ 'type' => 'boolean', 'locationName' => 'idleResourceEnabled', ],
+                'tidalResourceEnabled' => [ 'type' => 'boolean', 'locationName' => 'tidalResourceEnabled', ],
                 'command' => [ 'type' => 'string', 'locationName' => 'command', ],
                 'env' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
                 'imageUrl' => [ 'type' => 'string', 'locationName' => 'imageUrl', ],
@@ -4414,12 +5206,32 @@ return [
                 'enableEngineMetrics' => [ 'type' => 'boolean', 'locationName' => 'enableEngineMetrics', ],
                 'internetEgress' =>  [ 'shape' => 'InternetEgress', ],
                 'gracefulShutdown' =>  [ 'shape' => 'GracefulShutdown', ],
+                'warmup' =>  [ 'shape' => 'WarmupSpec', ],
                 'customServices' => [ 'type' => 'list', 'member' => [ 'shape' => 'CustomService', ], ],
+            ],
+        ],
+        'ProductBindingForInference' => [
+            'type' => 'structure',
+            'members' => [
+                'productId' => [ 'type' => 'string', 'locationName' => 'productId', ],
+                'productName' => [ 'type' => 'string', 'locationName' => 'productName', ],
+                'bgbu' => [ 'type' => 'string', 'locationName' => 'bgbu', ],
+            ],
+        ],
+        'PrivateLinkNetwork' => [
+            'type' => 'structure',
+            'members' => [
+                'vpc' => [ 'type' => 'string', 'locationName' => 'vpc', ],
+                'subnet' => [ 'type' => 'string', 'locationName' => 'subnet', ],
+                'securityGroupIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'eipId' => [ 'type' => 'string', 'locationName' => 'eipId', ],
             ],
         ],
         'InferenceDedicatedGatewaySpec' => [
             'type' => 'structure',
             'members' => [
+                'purchaseId' => [ 'type' => 'string', 'locationName' => 'purchaseId', ],
+                'privateLink' =>  [ 'shape' => 'PrivateLinkNetwork', ],
                 'replicas' => [ 'type' => 'integer', 'locationName' => 'replicas', ],
                 'cpu' => [ 'type' => 'integer', 'locationName' => 'cpu', ],
                 'memory' => [ 'type' => 'integer', 'locationName' => 'memory', ],
@@ -4441,6 +5253,13 @@ return [
                 'scaleDown' => [ 'type' => 'double', 'locationName' => 'scaleDown', ],
             ],
         ],
+        'ResourceReservation' => [
+            'type' => 'structure',
+            'members' => [
+                'enabled' => [ 'type' => 'boolean', 'locationName' => 'enabled', ],
+                'expirationHours' => [ 'type' => 'integer', 'locationName' => 'expirationHours', ],
+            ],
+        ],
         'CronScale' => [
             'type' => 'structure',
             'members' => [
@@ -4454,6 +5273,7 @@ return [
                 'scaleType' => [ 'type' => 'string', 'locationName' => 'scaleType', ],
                 'autoScale' =>  [ 'shape' => 'AutoScale', ],
                 'cronScale' => [ 'type' => 'list', 'member' => [ 'shape' => 'CronScale', ], ],
+                'resourceReservation' =>  [ 'shape' => 'ResourceReservation', ],
             ],
         ],
         'AutoScale' => [
@@ -4477,6 +5297,7 @@ return [
                 'timeToFirstTokenP99Threshold' => [ 'type' => 'integer', 'locationName' => 'timeToFirstTokenP99Threshold', ],
                 'tokenUsageThreshold' => [ 'type' => 'integer', 'locationName' => 'tokenUsageThreshold', ],
                 'decodeTransferQueueThreshold' => [ 'type' => 'integer', 'locationName' => 'decodeTransferQueueThreshold', ],
+                'qpsThreshold' => [ 'type' => 'integer', 'locationName' => 'qpsThreshold', ],
             ],
         ],
         'UpdateInferenceServiceSpec' => [
@@ -4484,6 +5305,7 @@ return [
             'members' => [
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
                 'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
+                'svcDescription' => [ 'type' => 'string', 'locationName' => 'svcDescription', ],
             ],
         ],
         'UpdateServiceQpsSpec' => [
@@ -5071,6 +5893,7 @@ return [
         'JobDefinitionForCreateJobDefinition' => [
             'type' => 'structure',
             'members' => [
+                'product' =>  [ 'shape' => 'ProductBindingForCreateJobDefinition', ],
                 'name' => [ 'type' => 'string', 'locationName' => 'name', ],
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
@@ -5132,11 +5955,14 @@ return [
             'type' => 'structure',
             'members' => [
                 'id' => [ 'type' => 'string', 'locationName' => 'id', ],
+                'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
             ],
         ],
         'JobDefinitionForDescribeJobDefinition' => [
             'type' => 'structure',
             'members' => [
+                'product' =>  [ 'shape' => 'ProductBindingInfo', ],
                 'jobDefinitionId' => [ 'type' => 'string', 'locationName' => 'jobDefinitionId', ],
                 'name' => [ 'type' => 'string', 'locationName' => 'name', ],
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
@@ -5224,6 +6050,26 @@ return [
                 'vcudaCore' => [ 'type' => 'double', 'locationName' => 'vcudaCore', ],
                 'cpuMilli' => [ 'type' => 'integer', 'locationName' => 'cpuMilli', ],
                 'memoryMiB' => [ 'type' => 'integer', 'locationName' => 'memoryMiB', ],
+            ],
+        ],
+        'ProductBindingForCreateJobDefinition' => [
+            'type' => 'structure',
+            'members' => [
+                'productId' => [ 'type' => 'string', 'locationName' => 'productId', ],
+            ],
+        ],
+        'ProductBindingForUpdateJobDefinition' => [
+            'type' => 'structure',
+            'members' => [
+                'productId' => [ 'type' => 'string', 'locationName' => 'productId', ],
+            ],
+        ],
+        'ProductBindingInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'productId' => [ 'type' => 'string', 'locationName' => 'productId', ],
+                'productName' => [ 'type' => 'string', 'locationName' => 'productName', ],
+                'bgbu' => [ 'type' => 'string', 'locationName' => 'bgbu', ],
             ],
         ],
         'ResultItemForBatchDeleteJobDefinitions' => [
@@ -5358,6 +6204,7 @@ return [
         'JobDefinitionForDescribeJobDefinitions' => [
             'type' => 'structure',
             'members' => [
+                'product' =>  [ 'shape' => 'ProductBindingInfo', ],
                 'jobDefinitionId' => [ 'type' => 'string', 'locationName' => 'jobDefinitionId', ],
                 'name' => [ 'type' => 'string', 'locationName' => 'name', ],
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
@@ -5405,6 +6252,7 @@ return [
         'JobDefinitionForUpdateJobDefinition' => [
             'type' => 'structure',
             'members' => [
+                'product' =>  [ 'shape' => 'ProductBindingForUpdateJobDefinition', ],
                 'name' => [ 'type' => 'string', 'locationName' => 'name', ],
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
@@ -5433,6 +6281,8 @@ return [
             'type' => 'structure',
             'members' => [
                 'id' => [ 'type' => 'string', 'locationName' => 'id', ],
+                'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
             ],
         ],
         'ModelForDescribeJobDefinition' => [
@@ -5462,6 +6312,8 @@ return [
             'type' => 'structure',
             'members' => [
                 'id' => [ 'type' => 'string', 'locationName' => 'id', ],
+                'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
             ],
         ],
         'CodeForUpdateJobDefinition' => [
@@ -5486,6 +6338,8 @@ return [
             'type' => 'structure',
             'members' => [
                 'id' => [ 'type' => 'string', 'locationName' => 'id', ],
+                'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
             ],
         ],
         'CodeForDescribeJobDefinition' => [
@@ -5810,6 +6664,7 @@ return [
         'Cluster' => [
             'type' => 'structure',
             'members' => [
+                'cluster_version' => [ 'type' => 'string', 'locationName' => 'cluster_version', ],
                 'id' => [ 'type' => 'string', 'locationName' => 'id', ],
                 'name' => [ 'type' => 'string', 'locationName' => 'name', ],
                 'status' => [ 'type' => 'string', 'locationName' => 'status', ],
@@ -5892,6 +6747,7 @@ return [
                 'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'Tag', ], ],
                 'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
                 'resourceGroupName' => [ 'type' => 'string', 'locationName' => 'resourceGroupName', ],
+                'hasSystemComponent' => [ 'type' => 'boolean', 'locationName' => 'hasSystemComponent', ],
             ],
         ],
         'NodePoolOverview' => [
@@ -6392,6 +7248,228 @@ return [
                 'virtualized' => [ 'type' => 'boolean', 'locationName' => 'virtualized', ],
             ],
         ],
+        'ResourceAffiliationQueue' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'queueName' => [ 'type' => 'string', 'locationName' => 'queueName', ],
+                'statusCode' => [ 'type' => 'integer', 'locationName' => 'statusCode', ],
+                'dataStatus' => [ 'type' => 'integer', 'locationName' => 'dataStatus', ],
+                'enabled' => [ 'type' => 'boolean', 'locationName' => 'enabled', ],
+                'usable' => [ 'type' => 'boolean', 'locationName' => 'usable', ],
+            ],
+        ],
+        'PodRuntimeInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'phase' => [ 'type' => 'string', 'locationName' => 'phase', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'creationTimestamp' => [ 'type' => 'long', 'locationName' => 'creationTimestamp', ],
+                'scheduledTime' => [ 'type' => 'long', 'locationName' => 'scheduledTime', ],
+                'hostIp' => [ 'type' => 'string', 'locationName' => 'hostIp', ],
+                'startTime' => [ 'type' => 'long', 'locationName' => 'startTime', ],
+                'finishTime' => [ 'type' => 'long', 'locationName' => 'finishTime', ],
+                'deletionTimestamp' => [ 'type' => 'long', 'locationName' => 'deletionTimestamp', ],
+                'deleted' => [ 'type' => 'boolean', 'locationName' => 'deleted', ],
+                'updatedAt' => [ 'type' => 'long', 'locationName' => 'updatedAt', ],
+                'verdictKind' => [ 'type' => 'string', 'locationName' => 'verdictKind', ],
+                'verdictComponent' => [ 'type' => 'string', 'locationName' => 'verdictComponent', ],
+                'verdictPriority' => [ 'type' => 'string', 'locationName' => 'verdictPriority', ],
+                'verdictHitRuleId' => [ 'type' => 'string', 'locationName' => 'verdictHitRuleId', ],
+                'verdictEventReason' => [ 'type' => 'string', 'locationName' => 'verdictEventReason', ],
+                'verdictEventMessage' => [ 'type' => 'string', 'locationName' => 'verdictEventMessage', ],
+                'verdictTimestamp' => [ 'type' => 'long', 'locationName' => 'verdictTimestamp', ],
+            ],
+        ],
+        'PodDiagnosisEvent' => [
+            'type' => 'structure',
+            'members' => [
+                'eventUid' => [ 'type' => 'string', 'locationName' => 'eventUid', ],
+                'reason' => [ 'type' => 'string', 'locationName' => 'reason', ],
+                'type' => [ 'type' => 'string', 'locationName' => 'type', ],
+                'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+                'sourceComponent' => [ 'type' => 'string', 'locationName' => 'sourceComponent', ],
+                'containerName' => [ 'type' => 'string', 'locationName' => 'containerName', ],
+                'containerKind' => [ 'type' => 'string', 'locationName' => 'containerKind', ],
+                'count' => [ 'type' => 'integer', 'locationName' => 'count', ],
+                'firstTimestamp' => [ 'type' => 'long', 'locationName' => 'firstTimestamp', ],
+                'lastTimestamp' => [ 'type' => 'long', 'locationName' => 'lastTimestamp', ],
+                'eventTime' => [ 'type' => 'long', 'locationName' => 'eventTime', ],
+            ],
+        ],
+        'ResourceAffiliationPod' => [
+            'type' => 'structure',
+            'members' => [
+                'podId' => [ 'type' => 'string', 'locationName' => 'podId', ],
+                'podName' => [ 'type' => 'string', 'locationName' => 'podName', ],
+                'taskId' => [ 'type' => 'string', 'locationName' => 'taskId', ],
+                'taskName' => [ 'type' => 'string', 'locationName' => 'taskName', ],
+                'taskType' => [ 'type' => 'string', 'locationName' => 'taskType', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'workspaceName' => [ 'type' => 'string', 'locationName' => 'workspaceName', ],
+                'gpuUUIDs' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'deviceModel' => [ 'type' => 'string', 'locationName' => 'deviceModel', ],
+                'phase' => [ 'type' => 'string', 'locationName' => 'phase', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'deletionTimestamp' => [ 'type' => 'long', 'locationName' => 'deletionTimestamp', ],
+            ],
+        ],
+        'NodePoolCreationDiagnosis' => [
+            'type' => 'structure',
+            'members' => [
+                'diagnosisId' => [ 'type' => 'string', 'locationName' => 'diagnosisId', ],
+                'scene' => [ 'type' => 'string', 'locationName' => 'scene', ],
+                'target' =>  [ 'shape' => 'DiagnosisTarget', ],
+                'providerResult' =>  [ 'shape' => 'DiagnosisResult', ],
+                'fromCache' => [ 'type' => 'boolean', 'locationName' => 'fromCache', ],
+                'dataSources' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisDataSource', ], ],
+            ],
+        ],
+        'DiagnosisTarget' => [
+            'type' => 'structure',
+            'members' => [
+                'resourceType' => [ 'type' => 'string', 'locationName' => 'resourceType', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+                'resourceName' => [ 'type' => 'string', 'locationName' => 'resourceName', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+            ],
+        ],
+        'PodRuntimeDiagnosis' => [
+            'type' => 'structure',
+            'members' => [
+                'diagnosisId' => [ 'type' => 'string', 'locationName' => 'diagnosisId', ],
+                'scene' => [ 'type' => 'string', 'locationName' => 'scene', ],
+                'target' =>  [ 'shape' => 'DiagnosisTarget', ],
+                'podInfo' =>  [ 'shape' => 'PodRuntimeInfo', ],
+                'dataSources' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisDataSource', ], ],
+                'events' => [ 'type' => 'list', 'member' => [ 'shape' => 'PodDiagnosisEvent', ], ],
+                'eventsTotal' => [ 'type' => 'integer', 'locationName' => 'eventsTotal', ],
+                'eventsTruncated' => [ 'type' => 'boolean', 'locationName' => 'eventsTruncated', ],
+                'fromCache' => [ 'type' => 'boolean', 'locationName' => 'fromCache', ],
+            ],
+        ],
+        'ResourceAffiliationNode' => [
+            'type' => 'structure',
+            'members' => [
+                'nodeId' => [ 'type' => 'string', 'locationName' => 'nodeId', ],
+                'nodeName' => [ 'type' => 'string', 'locationName' => 'nodeName', ],
+                'nodeIp' => [ 'type' => 'string', 'locationName' => 'nodeIp', ],
+                'deviceModel' => [ 'type' => 'string', 'locationName' => 'deviceModel', ],
+            ],
+        ],
+        'ResourceAffiliationNodePool' => [
+            'type' => 'structure',
+            'members' => [
+                'nodePoolId' => [ 'type' => 'string', 'locationName' => 'nodePoolId', ],
+                'nodePoolName' => [ 'type' => 'string', 'locationName' => 'nodePoolName', ],
+                'statusCode' => [ 'type' => 'integer', 'locationName' => 'statusCode', ],
+                'enabled' => [ 'type' => 'boolean', 'locationName' => 'enabled', ],
+            ],
+        ],
+        'ResourceAffiliationCluster' => [
+            'type' => 'structure',
+            'members' => [
+                'clusterId' => [ 'type' => 'string', 'locationName' => 'clusterId', ],
+                'clusterName' => [ 'type' => 'string', 'locationName' => 'clusterName', ],
+            ],
+        ],
+        'DiagnosisDataSource' => [
+            'type' => 'structure',
+            'members' => [
+                'source' => [ 'type' => 'string', 'locationName' => 'source', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'updatedAt' => [ 'type' => 'long', 'locationName' => 'updatedAt', ],
+                'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+                'missingFields' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'PodSchedulingDiagnosis' => [
+            'type' => 'structure',
+            'members' => [
+                'diagnosisId' => [ 'type' => 'string', 'locationName' => 'diagnosisId', ],
+                'scene' => [ 'type' => 'string', 'locationName' => 'scene', ],
+                'target' =>  [ 'shape' => 'DiagnosisTarget', ],
+                'providerResult' =>  [ 'shape' => 'DiagnosisResult', ],
+                'dataSources' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisDataSource', ], ],
+                'fromCache' => [ 'type' => 'boolean', 'locationName' => 'fromCache', ],
+            ],
+        ],
+        'NodeCreationDiagnosis' => [
+            'type' => 'structure',
+            'members' => [
+                'diagnosisId' => [ 'type' => 'string', 'locationName' => 'diagnosisId', ],
+                'scene' => [ 'type' => 'string', 'locationName' => 'scene', ],
+                'target' =>  [ 'shape' => 'DiagnosisTarget', ],
+                'providerResult' =>  [ 'shape' => 'DiagnosisResult', ],
+                'fromCache' => [ 'type' => 'boolean', 'locationName' => 'fromCache', ],
+                'dataSources' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisDataSource', ], ],
+            ],
+        ],
+        'ResourceAffiliation' => [
+            'type' => 'structure',
+            'members' => [
+                'queryIndex' => [ 'type' => 'integer', 'locationName' => 'queryIndex', ],
+                'matchKind' => [ 'type' => 'string', 'locationName' => 'matchKind', ],
+                'relationType' => [ 'type' => 'string', 'locationName' => 'relationType', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+                'resourceType' => [ 'type' => 'string', 'locationName' => 'resourceType', ],
+                'resource' => [ 'type' => 'string', 'locationName' => 'resource', ],
+                'exist' => [ 'type' => 'boolean', 'locationName' => 'exist', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'cluster' =>  [ 'shape' => 'ResourceAffiliationCluster', ],
+                'nodePool' =>  [ 'shape' => 'ResourceAffiliationNodePool', ],
+                'node' =>  [ 'shape' => 'ResourceAffiliationNode', ],
+                'queue' =>  [ 'shape' => 'ResourceAffiliationQueue', ],
+                'pod' =>  [ 'shape' => 'ResourceAffiliationPod', ],
+                'accessScope' => [ 'type' => 'string', 'locationName' => 'accessScope', ],
+                'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+            ],
+        ],
+        'DiagnosisFault' => [
+            'type' => 'structure',
+            'members' => [
+                'faultId' => [ 'type' => 'string', 'locationName' => 'faultId', ],
+                'faultCode' => [ 'type' => 'string', 'locationName' => 'faultCode', ],
+                'faultName' => [ 'type' => 'string', 'locationName' => 'faultName', ],
+                'level' => [ 'type' => 'string', 'locationName' => 'level', ],
+                'objectId' => [ 'type' => 'string', 'locationName' => 'objectId', ],
+                'objCode' => [ 'type' => 'string', 'locationName' => 'objCode', ],
+                'deviceModel' => [ 'type' => 'string', 'locationName' => 'deviceModel', ],
+                'nodeId' => [ 'type' => 'string', 'locationName' => 'nodeId', ],
+                'nodeName' => [ 'type' => 'string', 'locationName' => 'nodeName', ],
+                'nodeIp' => [ 'type' => 'string', 'locationName' => 'nodeIp', ],
+                'nodePoolId' => [ 'type' => 'string', 'locationName' => 'nodePoolId', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+                'firstOccurTime' => [ 'type' => 'long', 'locationName' => 'firstOccurTime', ],
+                'lastOccurTime' => [ 'type' => 'long', 'locationName' => 'lastOccurTime', ],
+                'updatedAt' => [ 'type' => 'long', 'locationName' => 'updatedAt', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'customerImpact' => [ 'type' => 'string', 'locationName' => 'customerImpact', ],
+                'appSuggestion' => [ 'type' => 'string', 'locationName' => 'appSuggestion', ],
+                'resourceSuggestion' => [ 'type' => 'string', 'locationName' => 'resourceSuggestion', ],
+            ],
+        ],
+        'NodeRuntimeDiagnosis' => [
+            'type' => 'structure',
+            'members' => [
+                'diagnosisId' => [ 'type' => 'string', 'locationName' => 'diagnosisId', ],
+                'scene' => [ 'type' => 'string', 'locationName' => 'scene', ],
+                'target' =>  [ 'shape' => 'DiagnosisTarget', ],
+                'readyStatus' => [ 'type' => 'string', 'locationName' => 'readyStatus', ],
+                'schedulable' => [ 'type' => 'boolean', 'locationName' => 'schedulable', ],
+                'schedulingStatus' => [ 'type' => 'string', 'locationName' => 'schedulingStatus', ],
+                'faultStatus' => [ 'type' => 'integer', 'locationName' => 'faultStatus', ],
+                'unhealthReason' => [ 'type' => 'string', 'locationName' => 'unhealthReason', ],
+                'updatedAt' => [ 'type' => 'long', 'locationName' => 'updatedAt', ],
+                'runningPodCount' => [ 'type' => 'integer', 'locationName' => 'runningPodCount', ],
+                'fromCache' => [ 'type' => 'boolean', 'locationName' => 'fromCache', ],
+                'dataSources' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisDataSource', ], ],
+                'faults' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisFault', ], ],
+            ],
+        ],
         'ExternalNodePool' => [
             'type' => 'structure',
             'members' => [
@@ -6435,6 +7513,9 @@ return [
                 'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
                 'enable' => [ 'type' => 'boolean', 'locationName' => 'enable', ],
                 'priority' => [ 'type' => 'boolean', 'locationName' => 'priority', ],
+                'dequeueStrategy' => [ 'type' => 'string', 'locationName' => 'dequeueStrategy', ],
+                'idleResourceSharingMode' => [ 'type' => 'string', 'locationName' => 'idleResourceSharingMode', ],
+                'dynamicDeserved' => [ 'type' => 'boolean', 'locationName' => 'dynamicDeserved', ],
                 'taskPriority' => [ 'type' => 'boolean', 'locationName' => 'taskPriority', ],
                 'taskPreempt' => [ 'type' => 'boolean', 'locationName' => 'taskPreempt', ],
                 'createTime' => [ 'type' => 'long', 'locationName' => 'createTime', ],
@@ -6476,6 +7557,510 @@ return [
                 'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
                 'unhealthReasons' => [ 'type' => 'list', 'member' => [ 'shape' => 'UnHealthReason', ], ],
                 'realTimeResourceStatistics' => [ 'type' => 'list', 'member' => [ 'shape' => 'RealTimeResourceStatisticsItem', ], ],
+                'hasSystemComponent' => [ 'type' => 'boolean', 'locationName' => 'hasSystemComponent', ],
+            ],
+        ],
+        'FaultCatalogItem' => [
+            'type' => 'structure',
+            'members' => [
+                'id' => [ 'type' => 'long', 'locationName' => 'id', ],
+                'faultCode' => [ 'type' => 'string', 'locationName' => 'faultCode', ],
+                'faultName' => [ 'type' => 'string', 'locationName' => 'faultName', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'level' => [ 'type' => 'string', 'locationName' => 'level', ],
+                'objCode' => [ 'type' => 'string', 'locationName' => 'objCode', ],
+                'orgCode' => [ 'type' => 'string', 'locationName' => 'orgCode', ],
+                'appSuggestion' => [ 'type' => 'string', 'locationName' => 'appSuggestion', ],
+                'resourceSuggestion' => [ 'type' => 'string', 'locationName' => 'resourceSuggestion', ],
+                'repairCondition' => [ 'type' => 'string', 'locationName' => 'repairCondition', ],
+                'customerImpact' => [ 'type' => 'string', 'locationName' => 'customerImpact', ],
+                'applicableHandling' => [ 'type' => 'string', 'locationName' => 'applicableHandling', ],
+                'reproCommand' => [ 'type' => 'string', 'locationName' => 'reproCommand', ],
+                'autoDisableScheduling' => [ 'type' => 'integer', 'locationName' => 'autoDisableScheduling', ],
+                'enabled' => [ 'type' => 'integer', 'locationName' => 'enabled', ],
+                'tenantEnable' => [ 'type' => 'integer', 'locationName' => 'tenantEnable', ],
+                'remark' => [ 'type' => 'string', 'locationName' => 'remark', ],
+                'createdTime' => [ 'type' => 'string', 'locationName' => 'createdTime', ],
+                'updatedTime' => [ 'type' => 'string', 'locationName' => 'updatedTime', ],
+            ],
+        ],
+        'FaultCloseParams' => [
+            'type' => 'structure',
+            'members' => [
+                'faultIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'FaultNode' => [
+            'type' => 'structure',
+            'members' => [
+                'nodeId' => [ 'type' => 'string', 'locationName' => 'nodeId', ],
+                'nodeName' => [ 'type' => 'string', 'locationName' => 'nodeName', ],
+                'nodeIp' => [ 'type' => 'string', 'locationName' => 'nodeIp', ],
+                'clusterId' => [ 'type' => 'string', 'locationName' => 'clusterId', ],
+                'nodePoolId' => [ 'type' => 'string', 'locationName' => 'nodePoolId', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'enable' => [ 'type' => 'boolean', 'locationName' => 'enable', ],
+                'ticketId' => [ 'type' => 'string', 'locationName' => 'ticketId', ],
+                'ticketStatus' => [ 'type' => 'string', 'locationName' => 'ticketStatus', ],
+                'p0Count' => [ 'type' => 'integer', 'locationName' => 'p0Count', ],
+                'p1Count' => [ 'type' => 'integer', 'locationName' => 'p1Count', ],
+                'p2Count' => [ 'type' => 'integer', 'locationName' => 'p2Count', ],
+                'p3Count' => [ 'type' => 'integer', 'locationName' => 'p3Count', ],
+                'faultEvents' => [ 'type' => 'list', 'member' => [ 'shape' => 'FaultInstance', ], ],
+            ],
+        ],
+        'FaultStatistics' => [
+            'type' => 'structure',
+            'members' => [
+                'total' => [ 'type' => 'integer', 'locationName' => 'total', ],
+                'waitingCount' => [ 'type' => 'integer', 'locationName' => 'waitingCount', ],
+                'processingCount' => [ 'type' => 'integer', 'locationName' => 'processingCount', ],
+                'ticketingCount' => [ 'type' => 'integer', 'locationName' => 'ticketingCount', ],
+                'ticketedCount' => [ 'type' => 'integer', 'locationName' => 'ticketedCount', ],
+                'recoveredCount' => [ 'type' => 'integer', 'locationName' => 'recoveredCount', ],
+                'closedCount' => [ 'type' => 'integer', 'locationName' => 'closedCount', ],
+                'p0Count' => [ 'type' => 'integer', 'locationName' => 'p0Count', ],
+                'p1Count' => [ 'type' => 'integer', 'locationName' => 'p1Count', ],
+                'p2Count' => [ 'type' => 'integer', 'locationName' => 'p2Count', ],
+                'p3Count' => [ 'type' => 'integer', 'locationName' => 'p3Count', ],
+            ],
+        ],
+        'FaultDetail' => [
+            'type' => 'structure',
+            'members' => [
+                'instance' =>  [ 'shape' => 'FaultInstance', ],
+                'catalog' =>  [ 'shape' => 'FaultCatalogInfo', ],
+            ],
+        ],
+        'FaultCatalogInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'faultCode' => [ 'type' => 'string', 'locationName' => 'faultCode', ],
+                'faultName' => [ 'type' => 'string', 'locationName' => 'faultName', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'level' => [ 'type' => 'string', 'locationName' => 'level', ],
+                'objCode' => [ 'type' => 'string', 'locationName' => 'objCode', ],
+                'orgCode' => [ 'type' => 'string', 'locationName' => 'orgCode', ],
+                'appSuggestion' => [ 'type' => 'string', 'locationName' => 'appSuggestion', ],
+                'resourceSuggestion' => [ 'type' => 'string', 'locationName' => 'resourceSuggestion', ],
+                'repairCondition' => [ 'type' => 'string', 'locationName' => 'repairCondition', ],
+                'customerImpact' => [ 'type' => 'string', 'locationName' => 'customerImpact', ],
+                'applicableHandling' => [ 'type' => 'string', 'locationName' => 'applicableHandling', ],
+                'reproCommand' => [ 'type' => 'string', 'locationName' => 'reproCommand', ],
+                'autoDisableScheduling' => [ 'type' => 'integer', 'locationName' => 'autoDisableScheduling', ],
+            ],
+        ],
+        'FaultInstance' => [
+            'type' => 'structure',
+            'members' => [
+                'faultId' => [ 'type' => 'string', 'locationName' => 'faultId', ],
+                'faultCode' => [ 'type' => 'string', 'locationName' => 'faultCode', ],
+                'faultName' => [ 'type' => 'string', 'locationName' => 'faultName', ],
+                'level' => [ 'type' => 'string', 'locationName' => 'level', ],
+                'objCode' => [ 'type' => 'string', 'locationName' => 'objCode', ],
+                'objectId' => [ 'type' => 'string', 'locationName' => 'objectId', ],
+                'deviceModel' => [ 'type' => 'string', 'locationName' => 'deviceModel', ],
+                'nodeId' => [ 'type' => 'string', 'locationName' => 'nodeId', ],
+                'nodeName' => [ 'type' => 'string', 'locationName' => 'nodeName', ],
+                'nodeIp' => [ 'type' => 'string', 'locationName' => 'nodeIp', ],
+                'poolId' => [ 'type' => 'string', 'locationName' => 'poolId', ],
+                'clusterId' => [ 'type' => 'string', 'locationName' => 'clusterId', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'ticketId' => [ 'type' => 'string', 'locationName' => 'ticketId', ],
+                'disposeResult' => [ 'type' => 'string', 'locationName' => 'disposeResult', ],
+                'disposeNote' => [ 'type' => 'string', 'locationName' => 'disposeNote', ],
+                'disposeOperator' => [ 'type' => 'string', 'locationName' => 'disposeOperator', ],
+                'firstOccurTime' => [ 'type' => 'string', 'locationName' => 'firstOccurTime', ],
+                'lastOccurTime' => [ 'type' => 'string', 'locationName' => 'lastOccurTime', ],
+                'recoveredTime' => [ 'type' => 'string', 'locationName' => 'recoveredTime', ],
+                'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+                'remark' => [ 'type' => 'string', 'locationName' => 'remark', ],
+                'createdTime' => [ 'type' => 'string', 'locationName' => 'createdTime', ],
+                'updatedTime' => [ 'type' => 'string', 'locationName' => 'updatedTime', ],
+            ],
+        ],
+        'FaultTicketItem' => [
+            'type' => 'structure',
+            'members' => [
+                'ticketId' => [ 'type' => 'string', 'locationName' => 'ticketId', ],
+                'eventState' => [ 'type' => 'string', 'locationName' => 'eventState', ],
+                'eventType' => [ 'type' => 'string', 'locationName' => 'eventType', ],
+                'maintenancePolicyType' => [ 'type' => 'string', 'locationName' => 'maintenancePolicyType', ],
+                'maintenancePolicyOperate' => [ 'type' => 'string', 'locationName' => 'maintenancePolicyOperate', ],
+                'nodeId' => [ 'type' => 'string', 'locationName' => 'nodeId', ],
+                'discardLocalDataDisk' => [ 'type' => 'boolean', 'locationName' => 'discardLocalDataDisk', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'reproductionCommand' => [ 'type' => 'string', 'locationName' => 'reproductionCommand', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'eventTime' => [ 'type' => 'string', 'locationName' => 'eventTime', ],
+                'deadlineTime' => [ 'type' => 'string', 'locationName' => 'deadlineTime', ],
+                'finishTime' => [ 'type' => 'string', 'locationName' => 'finishTime', ],
+            ],
+        ],
+        'FaultTicketParams' => [
+            'type' => 'structure',
+            'members' => [
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+            ],
+        ],
+        'ListFragmentationDiagnosesOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'diagnoses' => [ 'type' => 'list', 'member' => [ 'shape' => 'FragmentationDiagnosisSummary', ], ],
+                'total' => [ 'type' => 'long', 'locationName' => 'total', ],
+            ],
+        ],
+        'StartFragmentationGovernanceParams' => [
+            'type' => 'structure',
+            'members' => [
+                'clusterId' => [ 'type' => 'string', 'locationName' => 'clusterId', ],
+                'nodePoolId' => [ 'type' => 'string', 'locationName' => 'nodePoolId', ],
+                'selectedNodes' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'FragmentationBatchNodeSummary' => [
+            'type' => 'structure',
+            'members' => [
+                'batchId' => [ 'type' => 'string', 'locationName' => 'batchId', ],
+                'nodeName' => [ 'type' => 'string', 'locationName' => 'nodeName', ],
+                'brand' => [ 'type' => 'string', 'locationName' => 'brand', ],
+                'deviceModel' => [ 'type' => 'string', 'locationName' => 'deviceModel', ],
+                'before' =>  [ 'shape' => 'FragmentationNodeCounts', ],
+                'after' =>  [ 'shape' => 'FragmentationNodeCounts', ],
+                'beforeSampledAt' => [ 'type' => 'string', 'locationName' => 'beforeSampledAt', ],
+                'afterSampledAt' => [ 'type' => 'string', 'locationName' => 'afterSampledAt', ],
+                'planReasonCode' => [ 'type' => 'string', 'locationName' => 'planReasonCode', ],
+                'planReason' => [ 'type' => 'string', 'locationName' => 'planReason', ],
+                'plannedCount' => [ 'type' => 'integer', 'locationName' => 'plannedCount', ],
+                'successCount' => [ 'type' => 'integer', 'locationName' => 'successCount', ],
+                'failedCount' => [ 'type' => 'integer', 'locationName' => 'failedCount', ],
+                'skippedCount' => [ 'type' => 'integer', 'locationName' => 'skippedCount', ],
+            ],
+        ],
+        'ListFragmentationItemsOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'items' => [ 'type' => 'list', 'member' => [ 'shape' => 'FragmentationItem', ], ],
+                'total' => [ 'type' => 'long', 'locationName' => 'total', ],
+            ],
+        ],
+        'GetFragmentationItemOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'item' =>  [ 'shape' => 'FragmentationItem', ],
+            ],
+        ],
+        'FragmentationCandidatePod' => [
+            'type' => 'structure',
+            'members' => [
+                'podUid' => [ 'type' => 'string', 'locationName' => 'podUid', ],
+                'namespace' => [ 'type' => 'string', 'locationName' => 'namespace', ],
+                'podName' => [ 'type' => 'string', 'locationName' => 'podName', ],
+                'taskType' => [ 'type' => 'string', 'locationName' => 'taskType', ],
+                'gpuCount' => [ 'type' => 'integer', 'locationName' => 'gpuCount', ],
+                'gpuRatio' => [ 'type' => 'integer', 'locationName' => 'gpuRatio', ],
+                'gpuMemory' => [ 'type' => 'integer', 'locationName' => 'gpuMemory', ],
+                'instanceName' => [ 'type' => 'string', 'locationName' => 'instanceName', ],
+            ],
+        ],
+        'FragmentationFreeGpuBucket' => [
+            'type' => 'structure',
+            'members' => [
+                'freeGpuCount' => [ 'type' => 'integer', 'locationName' => 'freeGpuCount', ],
+                'nodeCount' => [ 'type' => 'integer', 'locationName' => 'nodeCount', ],
+            ],
+        ],
+        'FragmentationDiagnosisSummary' => [
+            'type' => 'structure',
+            'members' => [
+                'batchId' => [ 'type' => 'string', 'locationName' => 'batchId', ],
+                'createdAt' => [ 'type' => 'string', 'locationName' => 'createdAt', ],
+            ],
+        ],
+        'FragmentationNodePoolOverviewOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'freeGpuDistribution' => [ 'type' => 'list', 'member' => [ 'shape' => 'FragmentationFreeGpuBucket', ], ],
+                'fragmentedNodes' => [ 'type' => 'integer', 'locationName' => 'fragmentedNodes', ],
+                'fullFreeNodes' => [ 'type' => 'integer', 'locationName' => 'fullFreeNodes', ],
+                'totalFreeGpu' => [ 'type' => 'integer', 'locationName' => 'totalFreeGpu', ],
+                'nodeCount' => [ 'type' => 'integer', 'locationName' => 'nodeCount', ],
+                'fragmentedFreeGpu' => [ 'type' => 'integer', 'locationName' => 'fragmentedFreeGpu', ],
+                'sampledAt' => [ 'type' => 'string', 'locationName' => 'sampledAt', ],
+            ],
+        ],
+        'ListFragmentationEventsOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'events' => [ 'type' => 'list', 'member' => [ 'shape' => 'FragmentationEvent', ], ],
+                'total' => [ 'type' => 'long', 'locationName' => 'total', ],
+            ],
+        ],
+        'GetFragmentationBatchNodeOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'node' =>  [ 'shape' => 'FragmentationBatchNode', ],
+            ],
+        ],
+        'GetFragmentationDiagnosisOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'diagnosis' =>  [ 'shape' => 'FragmentationDiagnosis', ],
+            ],
+        ],
+        'FragmentationReasonSummary' => [
+            'type' => 'structure',
+            'members' => [
+                'counts' => [ 'type' => 'map', 'key' => [ 'type' => 'string', ], 'value' => [ 'type' => 'integer', ], ],
+            ],
+        ],
+        'FragmentationBatchNode' => [
+            'type' => 'structure',
+            'members' => [
+                'summary' =>  [ 'shape' => 'FragmentationBatchNodeSummary', ],
+                'beforeJson' => [ 'type' => 'string', 'locationName' => 'beforeJson', ],
+                'afterJson' => [ 'type' => 'string', 'locationName' => 'afterJson', ],
+            ],
+        ],
+        'FragmentationCandidateNodesOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'nodes' => [ 'type' => 'list', 'member' => [ 'shape' => 'FragmentationCandidateNode', ], ],
+            ],
+        ],
+        'CancelFragmentationBatchParams' => [
+            'type' => 'structure',
+            'members' => [
+                'batchId' => [ 'type' => 'string', 'locationName' => 'batchId', ],
+            ],
+        ],
+        'CancelFragmentationBatchOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'batchId' => [ 'type' => 'string', 'locationName' => 'batchId', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+            ],
+        ],
+        'GetFragmentationEventOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'event' =>  [ 'shape' => 'FragmentationEvent', ],
+            ],
+        ],
+        'ListFragmentationBatchNodesOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'nodes' => [ 'type' => 'list', 'member' => [ 'shape' => 'FragmentationBatchNodeSummary', ], ],
+                'total' => [ 'type' => 'long', 'locationName' => 'total', ],
+            ],
+        ],
+        'ListFragmentationBatchNodePodsOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'pods' => [ 'type' => 'list', 'member' => [ 'shape' => 'FragmentationBatchNodePod', ], ],
+                'total' => [ 'type' => 'long', 'locationName' => 'total', ],
+            ],
+        ],
+        'FragmentationBatchNodePod' => [
+            'type' => 'structure',
+            'members' => [
+                'podUid' => [ 'type' => 'string', 'locationName' => 'podUid', ],
+                'podName' => [ 'type' => 'string', 'locationName' => 'podName', ],
+                'taskId' => [ 'type' => 'string', 'locationName' => 'taskId', ],
+                'taskName' => [ 'type' => 'string', 'locationName' => 'taskName', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'taskType' => [ 'type' => 'string', 'locationName' => 'taskType', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'extendedField' => [ 'type' => 'map', 'key' => [ 'type' => 'string', ], 'value' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'FragmentationCandidateNode' => [
+            'type' => 'structure',
+            'members' => [
+                'nodeName' => [ 'type' => 'string', 'locationName' => 'nodeName', ],
+                'nodeIp' => [ 'type' => 'string', 'locationName' => 'nodeIp', ],
+                'brand' => [ 'type' => 'string', 'locationName' => 'brand', ],
+                'deviceModel' => [ 'type' => 'string', 'locationName' => 'deviceModel', ],
+                'physicalGpuCount' => [ 'type' => 'integer', 'locationName' => 'physicalGpuCount', ],
+                'freeGpuCount' => [ 'type' => 'integer', 'locationName' => 'freeGpuCount', ],
+                'pods' => [ 'type' => 'list', 'member' => [ 'shape' => 'FragmentationCandidatePod', ], ],
+                'occupiedGpuCount' => [ 'type' => 'integer', 'locationName' => 'occupiedGpuCount', ],
+                'movablePodCount' => [ 'type' => 'integer', 'locationName' => 'movablePodCount', ],
+            ],
+        ],
+        'FragmentationEvent' => [
+            'type' => 'structure',
+            'members' => [
+                'id' => [ 'type' => 'long', 'locationName' => 'id', ],
+                'batchId' => [ 'type' => 'string', 'locationName' => 'batchId', ],
+                'itemId' => [ 'type' => 'string', 'locationName' => 'itemId', ],
+                'eventType' => [ 'type' => 'string', 'locationName' => 'eventType', ],
+                'liveMigrateId' => [ 'type' => 'string', 'locationName' => 'liveMigrateId', ],
+                'reasonCode' => [ 'type' => 'string', 'locationName' => 'reasonCode', ],
+                'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+                'detailJson' => [ 'type' => 'string', 'locationName' => 'detailJson', ],
+                'operator' => [ 'type' => 'string', 'locationName' => 'operator', ],
+                'createdAt' => [ 'type' => 'string', 'locationName' => 'createdAt', ],
+            ],
+        ],
+        'FragmentationDiagnosis' => [
+            'type' => 'structure',
+            'members' => [
+                'batchId' => [ 'type' => 'string', 'locationName' => 'batchId', ],
+                'createdAt' => [ 'type' => 'string', 'locationName' => 'createdAt', ],
+                'snapshotJson' => [ 'type' => 'string', 'locationName' => 'snapshotJson', ],
+                'traceJson' => [ 'type' => 'string', 'locationName' => 'traceJson', ],
+            ],
+        ],
+        'FragmentationEffectSummary' => [
+            'type' => 'structure',
+            'members' => [
+                'before' =>  [ 'shape' => 'FragmentationEffectMetric', ],
+                'expected' =>  [ 'shape' => 'FragmentationEffectMetric', ],
+                'after' =>  [ 'shape' => 'FragmentationEffectMetric', ],
+            ],
+        ],
+        'GetFragmentationBatchOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'batch' =>  [ 'shape' => 'FragmentationBatch', ],
+            ],
+        ],
+        'FragmentationItem' => [
+            'type' => 'structure',
+            'members' => [
+                'batchId' => [ 'type' => 'string', 'locationName' => 'batchId', ],
+                'itemId' => [ 'type' => 'string', 'locationName' => 'itemId', ],
+                'taskType' => [ 'type' => 'string', 'locationName' => 'taskType', ],
+                'taskId' => [ 'type' => 'string', 'locationName' => 'taskId', ],
+                'taskName' => [ 'type' => 'string', 'locationName' => 'taskName', ],
+                'namespace' => [ 'type' => 'string', 'locationName' => 'namespace', ],
+                'podName' => [ 'type' => 'string', 'locationName' => 'podName', ],
+                'podUid' => [ 'type' => 'string', 'locationName' => 'podUid', ],
+                'sourceNodeName' => [ 'type' => 'string', 'locationName' => 'sourceNodeName', ],
+                'sourceNodeIp' => [ 'type' => 'string', 'locationName' => 'sourceNodeIp', ],
+                'targetNodeName' => [ 'type' => 'string', 'locationName' => 'targetNodeName', ],
+                'targetNodeIp' => [ 'type' => 'string', 'locationName' => 'targetNodeIp', ],
+                'targetDevicesJson' => [ 'type' => 'string', 'locationName' => 'targetDevicesJson', ],
+                'migrationMethod' => [ 'type' => 'string', 'locationName' => 'migrationMethod', ],
+                'gpuCount' => [ 'type' => 'integer', 'locationName' => 'gpuCount', ],
+                'gpuRatio' => [ 'type' => 'integer', 'locationName' => 'gpuRatio', ],
+                'gpuMemory' => [ 'type' => 'integer', 'locationName' => 'gpuMemory', ],
+                'normalCpuMillicore' => [ 'type' => 'long', 'locationName' => 'normalCpuMillicore', ],
+                'normalMemoryBytes' => [ 'type' => 'long', 'locationName' => 'normalMemoryBytes', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'reasonCode' => [ 'type' => 'string', 'locationName' => 'reasonCode', ],
+                'reasonMessage' => [ 'type' => 'string', 'locationName' => 'reasonMessage', ],
+                'liveMigrateId' => [ 'type' => 'string', 'locationName' => 'liveMigrateId', ],
+                'startedAt' => [ 'type' => 'string', 'locationName' => 'startedAt', ],
+                'finishedAt' => [ 'type' => 'string', 'locationName' => 'finishedAt', ],
+                'createdAt' => [ 'type' => 'string', 'locationName' => 'createdAt', ],
+                'updatedAt' => [ 'type' => 'string', 'locationName' => 'updatedAt', ],
+            ],
+        ],
+        'ListFragmentationBatchesOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'batches' => [ 'type' => 'list', 'member' => [ 'shape' => 'FragmentationBatch', ], ],
+                'total' => [ 'type' => 'long', 'locationName' => 'total', ],
+            ],
+        ],
+        'StartFragmentationGovernanceOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'code' => [ 'type' => 'integer', 'locationName' => 'code', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'batchId' => [ 'type' => 'string', 'locationName' => 'batchId', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+            ],
+        ],
+        'FragmentationEffectMetric' => [
+            'type' => 'structure',
+            'members' => [
+                'nodeCount' => [ 'type' => 'integer', 'locationName' => 'nodeCount', ],
+                'fullFreeNodes' => [ 'type' => 'integer', 'locationName' => 'fullFreeNodes', ],
+                'fragmentedNodes' => [ 'type' => 'integer', 'locationName' => 'fragmentedNodes', ],
+                'totalFreeGpu' => [ 'type' => 'integer', 'locationName' => 'totalFreeGpu', ],
+                'gfi' => [ 'type' => 'double', 'locationName' => 'gfi', ],
+                'sampledAt' => [ 'type' => 'string', 'locationName' => 'sampledAt', ],
+            ],
+        ],
+        'FragmentationNodeCounts' => [
+            'type' => 'structure',
+            'members' => [
+                'physicalGpuCount' => [ 'type' => 'integer', 'locationName' => 'physicalGpuCount', ],
+                'occupiedGpuCount' => [ 'type' => 'integer', 'locationName' => 'occupiedGpuCount', ],
+                'freeGpuCount' => [ 'type' => 'integer', 'locationName' => 'freeGpuCount', ],
+                'gpuPodCount' => [ 'type' => 'integer', 'locationName' => 'gpuPodCount', ],
+            ],
+        ],
+        'FragmentationBatch' => [
+            'type' => 'structure',
+            'members' => [
+                'batchId' => [ 'type' => 'string', 'locationName' => 'batchId', ],
+                'clusterId' => [ 'type' => 'string', 'locationName' => 'clusterId', ],
+                'nodePoolId' => [ 'type' => 'string', 'locationName' => 'nodePoolId', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'statusReason' => [ 'type' => 'string', 'locationName' => 'statusReason', ],
+                'statusReasonCode' => [ 'type' => 'string', 'locationName' => 'statusReasonCode', ],
+                'brand' => [ 'type' => 'string', 'locationName' => 'brand', ],
+                'deviceModel' => [ 'type' => 'string', 'locationName' => 'deviceModel', ],
+                'algorithmVersion' => [ 'type' => 'string', 'locationName' => 'algorithmVersion', ],
+                'effect' =>  [ 'shape' => 'FragmentationEffectSummary', ],
+                'reasonSummary' =>  [ 'shape' => 'FragmentationReasonSummary', ],
+                'plannedPodCount' => [ 'type' => 'integer', 'locationName' => 'plannedPodCount', ],
+                'processedPodCount' => [ 'type' => 'integer', 'locationName' => 'processedPodCount', ],
+                'createdBy' => [ 'type' => 'string', 'locationName' => 'createdBy', ],
+                'selectedPodUidsJson' => [ 'type' => 'string', 'locationName' => 'selectedPodUidsJson', ],
+                'startedAt' => [ 'type' => 'string', 'locationName' => 'startedAt', ],
+                'finishedAt' => [ 'type' => 'string', 'locationName' => 'finishedAt', ],
+                'createdAt' => [ 'type' => 'string', 'locationName' => 'createdAt', ],
+                'updatedAt' => [ 'type' => 'string', 'locationName' => 'updatedAt', ],
             ],
         ],
         'JpfsSpec' => [
@@ -6501,6 +8086,15 @@ return [
             'members' => [
                 'az' => [ 'type' => 'string', 'locationName' => 'az', ],
                 'inStock' => [ 'type' => 'string', 'locationName' => 'inStock', ],
+            ],
+        ],
+        'JpfsBillingSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'autoChange' => [ 'type' => 'string', 'locationName' => 'autoChange', ],
+                'timeUnit' => [ 'type' => 'string', 'locationName' => 'timeUnit', ],
+                'timeSpan' => [ 'type' => 'integer', 'locationName' => 'timeSpan', ],
+                'autoChangeDate' => [ 'type' => 'date', 'locationName' => 'autoChangeDate', ],
             ],
         ],
         'JpfsFileSystemType' => [
@@ -6569,6 +8163,7 @@ return [
                 'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
                 'createTime' => [ 'type' => 'long', 'locationName' => 'createTime', ],
                 'updateTime' => [ 'type' => 'long', 'locationName' => 'updateTime', ],
+                'resizeInfo' =>  [ 'shape' => 'JpfsResizeInfo', ],
             ],
         ],
         'JpfsHpcClusterInfoDetail' => [
@@ -6611,6 +8206,19 @@ return [
                 'azMapList' => [ 'type' => 'list', 'member' => [ 'shape' => 'JpfsAzMap', ], ],
                 'serialNumber' => [ 'type' => 'integer', 'locationName' => 'serialNumber', ],
                 'cooperateType' => [ 'type' => 'integer', 'locationName' => 'cooperateType', ],
+            ],
+        ],
+        'JpfsResizeInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'resizeId' => [ 'type' => 'string', 'locationName' => 'resizeId', ],
+                'buyId' => [ 'type' => 'string', 'locationName' => 'buyId', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'fromCapacity' => [ 'type' => 'integer', 'locationName' => 'fromCapacity', ],
+                'targetCapacity' => [ 'type' => 'integer', 'locationName' => 'targetCapacity', ],
+                'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+                'createTime' => [ 'type' => 'long', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'long', 'locationName' => 'updateTime', ],
             ],
         ],
         'JpfsTag' => [
@@ -7198,12 +8806,48 @@ return [
                 'data' => [ 'type' => 'list', 'member' => [ 'shape' => 'NodePoolTagDetail', ], ],
             ],
         ],
+        'AvailableDeviceResource' => [
+            'type' => 'structure',
+            'members' => [
+                'hpcCluster' => [ 'type' => 'string', 'locationName' => 'hpcCluster', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'deviceModel' => [ 'type' => 'string', 'locationName' => 'deviceModel', ],
+                'deviceBrand' => [ 'type' => 'string', 'locationName' => 'deviceBrand', ],
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'gpu' => [ 'type' => 'double', 'locationName' => 'gpu', ],
+                'cpu' => [ 'type' => 'double', 'locationName' => 'cpu', ],
+                'memory' => [ 'type' => 'double', 'locationName' => 'memory', ],
+                'availableGpu' => [ 'type' => 'long', 'locationName' => 'availableGpu', ],
+                'availableCount' => [ 'type' => 'long', 'locationName' => 'availableCount', ],
+            ],
+        ],
         'StatsDetail' => [
             'type' => 'structure',
             'members' => [
                 'num' => [ 'type' => 'double', 'locationName' => 'num', ],
                 'dimensions' => [ 'type' => 'string', 'locationName' => 'dimensions', ],
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+            ],
+        ],
+        'NodePoolPodFlavor' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'gpu' => [ 'type' => 'double', 'locationName' => 'gpu', ],
+                'cpu' => [ 'type' => 'double', 'locationName' => 'cpu', ],
+                'memory' => [ 'type' => 'double', 'locationName' => 'memory', ],
+            ],
+        ],
+        'NodePoolAvailableResource' => [
+            'type' => 'structure',
+            'members' => [
+                'nodePoolId' => [ 'type' => 'string', 'locationName' => 'nodePoolId', ],
+                'nodePoolName' => [ 'type' => 'string', 'locationName' => 'nodePoolName', ],
+                'nodePoolType' => [ 'type' => 'string', 'locationName' => 'nodePoolType', ],
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'availableCpu' => [ 'type' => 'double', 'locationName' => 'availableCpu', ],
+                'availableMemory' => [ 'type' => 'double', 'locationName' => 'availableMemory', ],
+                'resources' => [ 'type' => 'list', 'member' => [ 'shape' => 'AvailableDeviceResource', ], ],
             ],
         ],
         'NodePoolAllocationStatsItem' => [
@@ -7284,6 +8928,19 @@ return [
         'Queue' => [
             'type' => 'structure',
             'members' => [
+                'specType' => [ 'type' => 'string', 'locationName' => 'specType', ],
+                'az' => [ 'type' => 'string', 'locationName' => 'az', ],
+                'hpcCluster' => [ 'type' => 'string', 'locationName' => 'hpcCluster', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'parentQueueId' => [ 'type' => 'string', 'locationName' => 'parentQueueId', ],
+                'rootQueueId' => [ 'type' => 'string', 'locationName' => 'rootQueueId', ],
+                'level' => [ 'type' => 'integer', 'locationName' => 'level', ],
+                'isRoot' => [ 'type' => 'boolean', 'locationName' => 'isRoot', ],
+                'isLeaf' => [ 'type' => 'boolean', 'locationName' => 'isLeaf', ],
+                'hasChildren' => [ 'type' => 'boolean', 'locationName' => 'hasChildren', ],
+                'hasWorkspaceBinding' => [ 'type' => 'boolean', 'locationName' => 'hasWorkspaceBinding', ],
+                'hasActiveTasks' => [ 'type' => 'boolean', 'locationName' => 'hasActiveTasks', ],
+                'children' => [ 'type' => 'list', 'member' => [ 'shape' => 'QueueChild', ], ],
                 'accessRelation' => [ 'type' => 'string', 'locationName' => 'accessRelation', ],
                 'id' => [ 'type' => 'string', 'locationName' => 'id', ],
                 'name' => [ 'type' => 'string', 'locationName' => 'name', ],
@@ -7291,11 +8948,58 @@ return [
                 'nodePoolInfo' =>  [ 'shape' => 'NodePoolInfo', ],
                 'namespace' => [ 'type' => 'string', 'locationName' => 'namespace', ],
                 'gpuQuotas' => [ 'type' => 'list', 'member' => [ 'shape' => 'GpuQuota', ], ],
+                'disableNormal' => [ 'type' => 'boolean', 'locationName' => 'disableNormal', ],
                 'cpuQuota' =>  [ 'shape' => 'CpuQuota', ],
                 'status' => [ 'type' => 'integer', 'locationName' => 'status', ],
                 'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
                 'enable' => [ 'type' => 'boolean', 'locationName' => 'enable', ],
                 'priority' => [ 'type' => 'boolean', 'locationName' => 'priority', ],
+                'dequeueStrategy' => [ 'type' => 'string', 'locationName' => 'dequeueStrategy', ],
+                'idleResourceSharingMode' => [ 'type' => 'string', 'locationName' => 'idleResourceSharingMode', ],
+                'dynamicDeserved' => [ 'type' => 'boolean', 'locationName' => 'dynamicDeserved', ],
+                'taskPriority' => [ 'type' => 'boolean', 'locationName' => 'taskPriority', ],
+                'taskPreempt' => [ 'type' => 'boolean', 'locationName' => 'taskPreempt', ],
+                'createTime' => [ 'type' => 'long', 'locationName' => 'createTime', ],
+                'desc' => [ 'type' => 'string', 'locationName' => 'desc', ],
+                'queueType' => [ 'type' => 'string', 'locationName' => 'queueType', ],
+                'billingMode' => [ 'type' => 'integer', 'locationName' => 'billingMode', ],
+                'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'Tag', ], ],
+                'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
+                'resourceGroupName' => [ 'type' => 'string', 'locationName' => 'resourceGroupName', ],
+            ],
+        ],
+        'QueueChild' => [
+            'type' => 'structure',
+            'members' => [
+                'specType' => [ 'type' => 'string', 'locationName' => 'specType', ],
+                'az' => [ 'type' => 'string', 'locationName' => 'az', ],
+                'hpcCluster' => [ 'type' => 'string', 'locationName' => 'hpcCluster', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'parentQueueId' => [ 'type' => 'string', 'locationName' => 'parentQueueId', ],
+                'rootQueueId' => [ 'type' => 'string', 'locationName' => 'rootQueueId', ],
+                'level' => [ 'type' => 'integer', 'locationName' => 'level', ],
+                'isRoot' => [ 'type' => 'boolean', 'locationName' => 'isRoot', ],
+                'isLeaf' => [ 'type' => 'boolean', 'locationName' => 'isLeaf', ],
+                'hasChildren' => [ 'type' => 'boolean', 'locationName' => 'hasChildren', ],
+                'hasWorkspaceBinding' => [ 'type' => 'boolean', 'locationName' => 'hasWorkspaceBinding', ],
+                'hasActiveTasks' => [ 'type' => 'boolean', 'locationName' => 'hasActiveTasks', ],
+                'children' => [ 'type' => 'list', 'member' => [ 'shape' => 'QueueChild', ], ],
+                'accessRelation' => [ 'type' => 'string', 'locationName' => 'accessRelation', ],
+                'id' => [ 'type' => 'string', 'locationName' => 'id', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'nodePoolId' => [ 'type' => 'string', 'locationName' => 'nodePoolId', ],
+                'nodePoolInfo' =>  [ 'shape' => 'NodePoolInfo', ],
+                'namespace' => [ 'type' => 'string', 'locationName' => 'namespace', ],
+                'gpuQuotas' => [ 'type' => 'list', 'member' => [ 'shape' => 'GpuQuota', ], ],
+                'disableNormal' => [ 'type' => 'boolean', 'locationName' => 'disableNormal', ],
+                'cpuQuota' =>  [ 'shape' => 'CpuQuota', ],
+                'status' => [ 'type' => 'integer', 'locationName' => 'status', ],
+                'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
+                'enable' => [ 'type' => 'boolean', 'locationName' => 'enable', ],
+                'priority' => [ 'type' => 'boolean', 'locationName' => 'priority', ],
+                'dequeueStrategy' => [ 'type' => 'string', 'locationName' => 'dequeueStrategy', ],
+                'idleResourceSharingMode' => [ 'type' => 'string', 'locationName' => 'idleResourceSharingMode', ],
+                'dynamicDeserved' => [ 'type' => 'boolean', 'locationName' => 'dynamicDeserved', ],
                 'taskPriority' => [ 'type' => 'boolean', 'locationName' => 'taskPriority', ],
                 'taskPreempt' => [ 'type' => 'boolean', 'locationName' => 'taskPreempt', ],
                 'createTime' => [ 'type' => 'long', 'locationName' => 'createTime', ],
@@ -7427,10 +9131,14 @@ return [
                 'creator' => [ 'type' => 'string', 'locationName' => 'creator', ],
                 'priority' => [ 'type' => 'string', 'locationName' => 'priority', ],
                 'taskStatus' => [ 'type' => 'string', 'locationName' => 'taskStatus', ],
+                'queuePosition' => [ 'type' => 'integer', 'locationName' => 'queuePosition', ],
                 'creationTime' => [ 'type' => 'string', 'locationName' => 'creationTime', ],
                 'deletionTime' => [ 'type' => 'string', 'locationName' => 'deletionTime', ],
                 'queueDurationSeconds' => [ 'type' => 'double', 'locationName' => 'queueDurationSeconds', ],
                 'runningDurationSeconds' => [ 'type' => 'double', 'locationName' => 'runningDurationSeconds', ],
+                'resourceGuaranteeSupported' => [ 'type' => 'boolean', 'locationName' => 'resourceGuaranteeSupported', ],
+                'resourceGuaranteeUnsupportedReason' => [ 'type' => 'string', 'locationName' => 'resourceGuaranteeUnsupportedReason', ],
+                'resourceGuaranteeEnabled' => [ 'type' => 'boolean', 'locationName' => 'resourceGuaranteeEnabled', ],
             ],
         ],
         'WorkloadItem' => [
@@ -7446,6 +9154,8 @@ return [
                 'nodeIp' => [ 'type' => 'string', 'locationName' => 'nodeIp', ],
                 'nodeId' => [ 'type' => 'string', 'locationName' => 'nodeId', ],
                 'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'tenant_pin' => [ 'type' => 'string', 'locationName' => 'tenant_pin', ],
+                'canMigrate' => [ 'type' => 'boolean', 'locationName' => 'canMigrate', ],
                 'creator' => [ 'type' => 'string', 'locationName' => 'creator', ],
                 'status' => [ 'type' => 'string', 'locationName' => 'status', ],
                 'taskId' => [ 'type' => 'string', 'locationName' => 'taskId', ],
@@ -7530,6 +9240,7 @@ return [
                 'ownerUser' => [ 'type' => 'string', 'locationName' => 'ownerUser', ],
                 'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
             ],
         ],
         'UpdateModelParm' => [
@@ -7610,6 +9321,7 @@ return [
                 'experimentRunId' => [ 'type' => 'string', 'locationName' => 'experimentRunId', ],
                 'sourceType' => [ 'type' => 'string', 'locationName' => 'sourceType', ],
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
             ],
         ],
         'ModelsPrivate' => [
@@ -7854,6 +9566,7 @@ return [
                 'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
                 'readonly' => [ 'type' => 'boolean', 'locationName' => 'readonly', ],
                 'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
                 'host' => [ 'type' => 'string', 'locationName' => 'host', ],
             ],
         ],
@@ -7880,6 +9593,13 @@ return [
                 'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
                 'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
                 'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+            ],
+        ],
+        'CreateNotebookUserNotifyConfig' => [
+            'type' => 'structure',
+            'members' => [
+                'event' => [ 'type' => 'string', 'locationName' => 'event', ],
+                'channels' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
         'NotebookEnv' => [
@@ -7946,6 +9666,8 @@ return [
                 'sshSpec' =>  [ 'shape' => 'SshSpec', ],
                 'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'Tag', ], ],
                 'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
+                'userNotifyConfig' => [ 'type' => 'list', 'member' => [ 'shape' => 'CreateNotebookUserNotifyConfig', ], ],
+                'product' =>  [ 'shape' => 'ProductBindingForNotebook', ],
             ],
         ],
         'NbCodeConfig' => [
@@ -7967,6 +9689,16 @@ return [
                 'logicAzCode' => [ 'type' => 'string', 'locationName' => 'logicAzCode', ],
                 'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
                 'queuingTimeoutMinutes' => [ 'type' => 'integer', 'locationName' => 'queuingTimeoutMinutes', ],
+            ],
+        ],
+        'AdminDssNotebookModelInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'modelId' => [ 'type' => 'string', 'locationName' => 'modelId', ],
+                'modelName' => [ 'type' => 'string', 'locationName' => 'modelName', ],
+                'modelVersion' => [ 'type' => 'string', 'locationName' => 'modelVersion', ],
+                'storageType' => [ 'type' => 'string', 'locationName' => 'storageType', ],
+                'source' => [ 'type' => 'string', 'locationName' => 'source', ],
             ],
         ],
         'NbIdlePolicy' => [
@@ -8046,6 +9778,7 @@ return [
                 'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'Tag', ], ],
                 'nodeAffinities' => [ 'type' => 'list', 'member' => [ 'shape' => 'NotebookNodeAffinity', ], ],
                 'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
+                'product' =>  [ 'shape' => 'ProductBindingForNotebook', ],
             ],
         ],
         'UpdateNotebookInfo' => [
@@ -8056,6 +9789,7 @@ return [
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
                 'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
                 'internetEgress' =>  [ 'shape' => 'InternetEgressInfo', ],
+                'userNotifyConfig' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateNotebookUserNotifyConfig', ], ],
             ],
         ],
         'StorageSpec' => [
@@ -8068,6 +9802,7 @@ return [
                 'readonly' => [ 'type' => 'boolean', 'locationName' => 'readonly', ],
                 'storageSource' => [ 'type' => 'string', 'locationName' => 'storageSource', ],
                 'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
                 'host' => [ 'type' => 'string', 'locationName' => 'host', ],
             ],
         ],
@@ -8120,6 +9855,8 @@ return [
                 'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
                 'nodeAffinities' => [ 'type' => 'list', 'member' => [ 'shape' => 'NotebookNodeAffinity', ], ],
                 'sshSpec' =>  [ 'shape' => 'SshConnectionInfo', ],
+                'userNotifyConfig' => [ 'type' => 'list', 'member' => [ 'shape' => 'DescribeNotebookUserNotifyConfig', ], ],
+                'product' =>  [ 'shape' => 'ProductBindingForNotebook', ],
             ],
         ],
         'NbModelDetail' => [
@@ -8134,7 +9871,22 @@ return [
                 'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
                 'readonly' => [ 'type' => 'boolean', 'locationName' => 'readonly', ],
                 'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
                 'host' => [ 'type' => 'string', 'locationName' => 'host', ],
+            ],
+        ],
+        'UpdateNotebookUserNotifyConfig' => [
+            'type' => 'structure',
+            'members' => [
+                'event' => [ 'type' => 'string', 'locationName' => 'event', ],
+                'channels' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'AdminDssNotebookDssDatasetInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'dssId' => [ 'type' => 'string', 'locationName' => 'dssId', ],
+                'dssVersion' => [ 'type' => 'string', 'locationName' => 'dssVersion', ],
             ],
         ],
         'NbTechDatasetDetail' => [
@@ -8153,6 +9905,14 @@ return [
             'type' => 'structure',
             'members' => [
                 'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
+            ],
+        ],
+        'ProductBindingForNotebook' => [
+            'type' => 'structure',
+            'members' => [
+                'productId' => [ 'type' => 'string', 'locationName' => 'productId', ],
+                'productName' => [ 'type' => 'string', 'locationName' => 'productName', ],
+                'bgbu' => [ 'type' => 'string', 'locationName' => 'bgbu', ],
             ],
         ],
         'NbWorkloadDetail' => [
@@ -8184,6 +9944,8 @@ return [
                 'restartCount' => [ 'type' => 'integer', 'locationName' => 'restartCount', ],
                 'reason' => [ 'type' => 'string', 'locationName' => 'reason', ],
                 'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+                'nodeIp' => [ 'type' => 'string', 'locationName' => 'nodeIp', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
                 'readyTime' => [ 'type' => 'string', 'locationName' => 'readyTime', ],
             ],
         ],
@@ -8208,6 +9970,31 @@ return [
                 'lbEnable' => [ 'type' => 'boolean', 'locationName' => 'lbEnable', ],
             ],
         ],
+        'AdminDssNotebookInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'createUser' => [ 'type' => 'string', 'locationName' => 'createUser', ],
+                'createUserPin' => [ 'type' => 'string', 'locationName' => 'createUserPin', ],
+                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'state' => [ 'type' => 'string', 'locationName' => 'state', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'ownerUser' => [ 'type' => 'string', 'locationName' => 'ownerUser', ],
+                'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
+                'dssDatasets' => [ 'type' => 'list', 'member' => [ 'shape' => 'AdminDssNotebookDssDatasetInfo', ], ],
+                'models' => [ 'type' => 'list', 'member' => [ 'shape' => 'AdminDssNotebookModelInfo', ], ],
+            ],
+        ],
+        'DescribeNotebookUserNotifyConfig' => [
+            'type' => 'structure',
+            'members' => [
+                'event' => [ 'type' => 'string', 'locationName' => 'event', ],
+                'channels' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
         'UpdateResourcePropertiesParam' => [
             'type' => 'structure',
             'members' => [
@@ -8225,6 +10012,7 @@ return [
                 'rdma' => [ 'type' => 'boolean', 'locationName' => 'rdma', ],
                 'sshSpec' =>  [ 'shape' => 'SshSpec', ],
                 'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
+                'product' =>  [ 'shape' => 'ProductBindingForNotebook', ],
             ],
         ],
         'NotebookStateCount' => [
@@ -8269,7 +10057,6 @@ return [
                 'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
                 'queue' => [ 'type' => 'string', 'locationName' => 'queue', ],
-                'publicQueue' => [ 'type' => 'string', 'locationName' => 'publicQueue', ],
                 'queueType' => [ 'type' => 'string', 'locationName' => 'queueType', ],
             ],
         ],
@@ -8278,6 +10065,459 @@ return [
             'members' => [
                 'key' => [ 'type' => 'string', 'locationName' => 'key', ],
                 'values' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'OfflineInferenceEnvVar' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'value' => [ 'type' => 'string', 'locationName' => 'value', ],
+            ],
+        ],
+        'OfflineInferenceImage' => [
+            'type' => 'structure',
+            'members' => [
+                'imageId' => [ 'type' => 'string', 'locationName' => 'imageId', ],
+                'imageSource' => [ 'type' => 'string', 'locationName' => 'imageSource', ],
+                'imageName' => [ 'type' => 'string', 'locationName' => 'imageName', ],
+                'imageUrl' => [ 'type' => 'string', 'locationName' => 'imageUrl', ],
+                'registryUser' => [ 'type' => 'string', 'locationName' => 'registryUser', ],
+            ],
+        ],
+        'CreateOfflineInferenceParam' => [
+            'type' => 'structure',
+            'members' => [
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+                'dryRun' => [ 'type' => 'boolean', 'locationName' => 'dryRun', ],
+                'offlineInferenceSpec' =>  [ 'shape' => 'OfflineInferenceSpec', ],
+            ],
+        ],
+        'OfflineInferenceInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'createUser' => [ 'type' => 'string', 'locationName' => 'createUser', ],
+                'createUserPin' => [ 'type' => 'string', 'locationName' => 'createUserPin', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'workspaceName' => [ 'type' => 'string', 'locationName' => 'workspaceName', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+                'taskId' => [ 'type' => 'string', 'locationName' => 'taskId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'state' => [ 'type' => 'string', 'locationName' => 'state', ],
+                'reason' => [ 'type' => 'string', 'locationName' => 'reason', ],
+                'failureType' => [ 'type' => 'string', 'locationName' => 'failureType', ],
+                'progress' => [ 'type' => 'integer', 'locationName' => 'progress', ],
+                'doneFiles' => [ 'type' => 'integer', 'locationName' => 'doneFiles', ],
+                'totalFiles' => [ 'type' => 'integer', 'locationName' => 'totalFiles', ],
+                'runningWorkerCount' => [ 'type' => 'integer', 'locationName' => 'runningWorkerCount', ],
+                'runningTime' => [ 'type' => 'string', 'locationName' => 'runningTime', ],
+                'completionTime' => [ 'type' => 'string', 'locationName' => 'completionTime', ],
+                'runningTimeInSec' => [ 'type' => 'integer', 'locationName' => 'runningTimeInSec', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
+                'updateUserPin' => [ 'type' => 'string', 'locationName' => 'updateUserPin', ],
+                'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
+                'ownerUser' => [ 'type' => 'string', 'locationName' => 'ownerUser', ],
+                'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
+                'engineType' => [ 'type' => 'string', 'locationName' => 'engineType', ],
+                'modelName' => [ 'type' => 'string', 'locationName' => 'modelName', ],
+                'image' =>  [ 'shape' => 'OfflineInferenceImage', ],
+                'resource' =>  [ 'shape' => 'OfflineInferenceResource', ],
+                'charge' =>  [ 'shape' => 'Charge', ],
+                'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
+                'resourceGroupName' => [ 'type' => 'string', 'locationName' => 'resourceGroupName', ],
+                'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceTag', ], ],
+                'product' =>  [ 'shape' => 'OfflineInferenceProductBinding', ],
+            ],
+        ],
+        'OfflineInferenceResourceSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'logicAzCode' => [ 'type' => 'string', 'locationName' => 'logicAzCode', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'queuingTimeoutMinutes' => [ 'type' => 'integer', 'locationName' => 'queuingTimeoutMinutes', ],
+                'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
+                'idleResourceEnable' => [ 'type' => 'boolean', 'locationName' => 'idleResourceEnable', ],
+                'tidalResourceEnable' => [ 'type' => 'boolean', 'locationName' => 'tidalResourceEnable', ],
+                'nodeAffinities' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceNodeAffinity', ], ],
+                'groups' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceGroupSpec', ], ],
+            ],
+        ],
+        'OfflineInferenceGroup' => [
+            'type' => 'structure',
+            'members' => [
+                'role' => [ 'type' => 'string', 'locationName' => 'role', ],
+                'groupName' => [ 'type' => 'string', 'locationName' => 'groupName', ],
+                'minReplicas' => [ 'type' => 'integer', 'locationName' => 'minReplicas', ],
+                'maxReplicas' => [ 'type' => 'integer', 'locationName' => 'maxReplicas', ],
+                'runningReplicas' => [ 'type' => 'integer', 'locationName' => 'runningReplicas', ],
+                'vcudaCore' => [ 'type' => 'string', 'locationName' => 'vcudaCore', ],
+                'cpuRequestMilli' => [ 'type' => 'integer', 'locationName' => 'cpuRequestMilli', ],
+                'cpuLimitMilli' => [ 'type' => 'integer', 'locationName' => 'cpuLimitMilli', ],
+                'memoryRequestMib' => [ 'type' => 'integer', 'locationName' => 'memoryRequestMib', ],
+                'memoryLimitMib' => [ 'type' => 'integer', 'locationName' => 'memoryLimitMib', ],
+                'gpuDeviceModel' => [ 'type' => 'string', 'locationName' => 'gpuDeviceModel', ],
+                'rdma' => [ 'type' => 'boolean', 'locationName' => 'rdma', ],
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+            ],
+        ],
+        'OfflineInferenceGroupSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'groupName' => [ 'type' => 'string', 'locationName' => 'groupName', ],
+                'minReplicas' => [ 'type' => 'integer', 'locationName' => 'minReplicas', ],
+                'maxReplicas' => [ 'type' => 'integer', 'locationName' => 'maxReplicas', ],
+                'cpuM' => [ 'type' => 'integer', 'locationName' => 'cpuM', ],
+                'memoryMiB' => [ 'type' => 'integer', 'locationName' => 'memoryMiB', ],
+                'gpuDeviceModel' => [ 'type' => 'string', 'locationName' => 'gpuDeviceModel', ],
+                'vcudaCore' => [ 'type' => 'string', 'locationName' => 'vcudaCore', ],
+                'rdma' => [ 'type' => 'boolean', 'locationName' => 'rdma', ],
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+            ],
+        ],
+        'OfflineInferenceOssSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'endpoint' => [ 'type' => 'string', 'locationName' => 'endpoint', ],
+                'bucket' => [ 'type' => 'string', 'locationName' => 'bucket', ],
+                'path' => [ 'type' => 'string', 'locationName' => 'path', ],
+            ],
+        ],
+        'OfflineInferenceStorageSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'storageType' => [ 'type' => 'string', 'locationName' => 'storageType', ],
+                'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
+                'cfs' =>  [ 'shape' => 'OfflineInferenceCfsSpec', ],
+                'oss' =>  [ 'shape' => 'OfflineInferenceOssSpec', ],
+                'jpfs' =>  [ 'shape' => 'OfflineInferenceJpfsSpec', ],
+            ],
+        ],
+        'OfflineInferenceUserNotifyConfig' => [
+            'type' => 'structure',
+            'members' => [
+                'event' => [ 'type' => 'string', 'locationName' => 'event', ],
+                'channels' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'UpdateOfflineInferenceSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
+                'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
+            ],
+        ],
+        'OfflineInferenceCfsSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'fileSystemId' => [ 'type' => 'string', 'locationName' => 'fileSystemId', ],
+                'ipAddress' => [ 'type' => 'string', 'locationName' => 'ipAddress', ],
+                'path' => [ 'type' => 'string', 'locationName' => 'path', ],
+            ],
+        ],
+        'OfflineInferenceOutput' => [
+            'type' => 'structure',
+            'members' => [
+                'path' => [ 'type' => 'string', 'locationName' => 'path', ],
+                'fs' => [ 'type' => 'string', 'locationName' => 'fs', ],
+                'ossEndpoint' => [ 'type' => 'string', 'locationName' => 'ossEndpoint', ],
+                'ossBucket' => [ 'type' => 'string', 'locationName' => 'ossBucket', ],
+            ],
+        ],
+        'OfflineInferenceEvent' => [
+            'type' => 'structure',
+            'members' => [
+                'eventType' => [ 'type' => 'string', 'locationName' => 'eventType', ],
+                'eventReason' => [ 'type' => 'string', 'locationName' => 'eventReason', ],
+                'eventMessage' => [ 'type' => 'string', 'locationName' => 'eventMessage', ],
+                'eventTime' => [ 'type' => 'string', 'locationName' => 'eventTime', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+            ],
+        ],
+        'OfflineInferenceResolvedRayParams' => [
+            'type' => 'structure',
+            'members' => [
+                'engineType' => [ 'type' => 'string', 'locationName' => 'engineType', ],
+                'batchSize' => [ 'type' => 'integer', 'locationName' => 'batchSize', ],
+                'maxConcurrentBatches' => [ 'type' => 'integer', 'locationName' => 'maxConcurrentBatches', ],
+                'concurrencyMin' => [ 'type' => 'integer', 'locationName' => 'concurrencyMin', ],
+                'concurrencyMax' => [ 'type' => 'integer', 'locationName' => 'concurrencyMax', ],
+                'tensorParallel' => [ 'type' => 'integer', 'locationName' => 'tensorParallel', ],
+            ],
+        ],
+        'OfflineInferencePod' => [
+            'type' => 'structure',
+            'members' => [
+                'namespace' => [ 'type' => 'string', 'locationName' => 'namespace', ],
+                'podName' => [ 'type' => 'string', 'locationName' => 'podName', ],
+                'podIp' => [ 'type' => 'string', 'locationName' => 'podIp', ],
+                'phase' => [ 'type' => 'string', 'locationName' => 'phase', ],
+                'containerCount' => [ 'type' => 'integer', 'locationName' => 'containerCount', ],
+                'readyContainerCount' => [ 'type' => 'integer', 'locationName' => 'readyContainerCount', ],
+                'restartCount' => [ 'type' => 'integer', 'locationName' => 'restartCount', ],
+                'reason' => [ 'type' => 'string', 'locationName' => 'reason', ],
+                'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+                'readyTime' => [ 'type' => 'string', 'locationName' => 'readyTime', ],
+                'startTime' => [ 'type' => 'string', 'locationName' => 'startTime', ],
+                'endTime' => [ 'type' => 'string', 'locationName' => 'endTime', ],
+                'groupName' => [ 'type' => 'string', 'locationName' => 'groupName', ],
+            ],
+        ],
+        'OfflineInferenceBdpSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'enable' => [ 'type' => 'boolean', 'locationName' => 'enable', ],
+                'marketCode' => [ 'type' => 'string', 'locationName' => 'marketCode', ],
+                'marketName' => [ 'type' => 'string', 'locationName' => 'marketName', ],
+                'accountCode' => [ 'type' => 'string', 'locationName' => 'accountCode', ],
+                'accountName' => [ 'type' => 'string', 'locationName' => 'accountName', ],
+                'queueCode' => [ 'type' => 'string', 'locationName' => 'queueCode', ],
+                'queueName' => [ 'type' => 'string', 'locationName' => 'queueName', ],
+                'clusterCode' => [ 'type' => 'string', 'locationName' => 'clusterCode', ],
+                'clusterName' => [ 'type' => 'string', 'locationName' => 'clusterName', ],
+            ],
+        ],
+        'OfflineInferenceSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'image' =>  [ 'shape' => 'OfflineInferenceImageSpec', ],
+                'model' =>  [ 'shape' => 'OfflineInferenceModelSpec', ],
+                'resource' =>  [ 'shape' => 'OfflineInferenceResourceSpec', ],
+                'storages' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceStorageSpec', ], ],
+                'ioConfig' =>  [ 'shape' => 'OfflineInferenceIoConfig', ],
+                'rayParams' =>  [ 'shape' => 'OfflineInferenceRayParams', ],
+                'inferParams' =>  [ 'shape' => 'OfflineInferenceInferParams', ],
+                'envs' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceEnvVar', ], ],
+                'debugMode' => [ 'type' => 'boolean', 'locationName' => 'debugMode', ],
+                'userNotifyConfig' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceUserNotifyConfig', ], ],
+                'logCollectConfig' =>  [ 'shape' => 'LogCollectConfig', ],
+                'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
+                'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceTag', ], ],
+                'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
+                'product' =>  [ 'shape' => 'OfflineInferenceProductBinding', ],
+                'bdpSpec' =>  [ 'shape' => 'OfflineInferenceBdpSpec', ],
+            ],
+        ],
+        'OfflineInferenceIoConfig' => [
+            'type' => 'structure',
+            'members' => [
+                'input' =>  [ 'shape' => 'OfflineInferenceInput', ],
+                'output' =>  [ 'shape' => 'OfflineInferenceOutput', ],
+                'checkpoint' =>  [ 'shape' => 'OfflineInferenceCheckpoint', ],
+            ],
+        ],
+        'OfflineInferenceModelSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'source' => [ 'type' => 'string', 'locationName' => 'source', ],
+                'modelId' => [ 'type' => 'string', 'locationName' => 'modelId', ],
+                'modelVersion' => [ 'type' => 'string', 'locationName' => 'modelVersion', ],
+                'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
+                'modelSource' => [ 'type' => 'string', 'locationName' => 'modelSource', ],
+                'systemPrompt' => [ 'type' => 'string', 'locationName' => 'systemPrompt', ],
+            ],
+        ],
+        'OfflineInferenceCheckpoint' => [
+            'type' => 'structure',
+            'members' => [
+                'path' => [ 'type' => 'string', 'locationName' => 'path', ],
+                'idColumn' => [ 'type' => 'string', 'locationName' => 'idColumn', ],
+                'deleteOnSuccess' => [ 'type' => 'boolean', 'locationName' => 'deleteOnSuccess', ],
+            ],
+        ],
+        'OfflineInferenceNodeAffinity' => [
+            'type' => 'structure',
+            'members' => [
+                'affinities' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceAffinity', ], ],
+            ],
+        ],
+        'OfflineInferenceStorage' => [
+            'type' => 'structure',
+            'members' => [
+                'storageType' => [ 'type' => 'string', 'locationName' => 'storageType', ],
+                'storageId' => [ 'type' => 'string', 'locationName' => 'storageId', ],
+                'storagePath' => [ 'type' => 'string', 'locationName' => 'storagePath', ],
+                'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
+                'pvc' => [ 'type' => 'string', 'locationName' => 'pvc', ],
+                'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
+                'host' => [ 'type' => 'string', 'locationName' => 'host', ],
+            ],
+        ],
+        'UpdateOfflineInferenceResourceSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'resource' =>  [ 'shape' => 'OfflineInferenceResourceSpec', ],
+                'systemPrompt' => [ 'type' => 'string', 'locationName' => 'systemPrompt', ],
+                'sortWindowSize' => [ 'type' => 'integer', 'locationName' => 'sortWindowSize', ],
+                'overrideNumBlocks' => [ 'type' => 'integer', 'locationName' => 'overrideNumBlocks', ],
+                'targetMaxBlockSize' => [ 'type' => 'integer', 'locationName' => 'targetMaxBlockSize', ],
+                'rayParams' =>  [ 'shape' => 'OfflineInferenceRayParams', ],
+                'inferParams' =>  [ 'shape' => 'OfflineInferenceInferParams', ],
+                'debugMode' => [ 'type' => 'boolean', 'locationName' => 'debugMode', ],
+                'envs' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceEnvVar', ], ],
+                'userNotifyConfig' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceUserNotifyConfig', ], ],
+            ],
+        ],
+        'OfflineInferenceJpfsSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'fileSystemId' => [ 'type' => 'string', 'locationName' => 'fileSystemId', ],
+                'mountTargetId' => [ 'type' => 'string', 'locationName' => 'mountTargetId', ],
+                'filesetId' => [ 'type' => 'string', 'locationName' => 'filesetId', ],
+                'path' => [ 'type' => 'string', 'locationName' => 'path', ],
+            ],
+        ],
+        'OfflineInferenceImageSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'imageId' => [ 'type' => 'string', 'locationName' => 'imageId', ],
+                'imageSource' => [ 'type' => 'string', 'locationName' => 'imageSource', ],
+                'imageUrl' => [ 'type' => 'string', 'locationName' => 'imageUrl', ],
+                'registryUser' => [ 'type' => 'string', 'locationName' => 'registryUser', ],
+                'registryPass' => [ 'type' => 'string', 'locationName' => 'registryPass', ],
+            ],
+        ],
+        'OfflineInferenceModel' => [
+            'type' => 'structure',
+            'members' => [
+                'source' => [ 'type' => 'string', 'locationName' => 'source', ],
+                'modelId' => [ 'type' => 'string', 'locationName' => 'modelId', ],
+                'modelVersion' => [ 'type' => 'string', 'locationName' => 'modelVersion', ],
+                'modelName' => [ 'type' => 'string', 'locationName' => 'modelName', ],
+                'mountPath' => [ 'type' => 'string', 'locationName' => 'mountPath', ],
+                'modelSource' => [ 'type' => 'string', 'locationName' => 'modelSource', ],
+                'systemPrompt' => [ 'type' => 'string', 'locationName' => 'systemPrompt', ],
+            ],
+        ],
+        'OfflineInferenceRayParams' => [
+            'type' => 'structure',
+            'members' => [
+                'engineType' => [ 'type' => 'string', 'locationName' => 'engineType', ],
+                'batchSize' => [ 'type' => 'integer', 'locationName' => 'batchSize', ],
+                'maxConcurrentBatches' => [ 'type' => 'integer', 'locationName' => 'maxConcurrentBatches', ],
+                'tensorParallel' => [ 'type' => 'integer', 'locationName' => 'tensorParallel', ],
+            ],
+        ],
+        'OfflineInferenceProductBinding' => [
+            'type' => 'structure',
+            'members' => [
+                'productId' => [ 'type' => 'string', 'locationName' => 'productId', ],
+                'productName' => [ 'type' => 'string', 'locationName' => 'productName', ],
+                'bgbu' => [ 'type' => 'string', 'locationName' => 'bgbu', ],
+            ],
+        ],
+        'OfflineInferenceInput' => [
+            'type' => 'structure',
+            'members' => [
+                'path' => [ 'type' => 'string', 'locationName' => 'path', ],
+                'processorScript' => [ 'type' => 'string', 'locationName' => 'processorScript', ],
+                'sortWindowSize' => [ 'type' => 'integer', 'locationName' => 'sortWindowSize', ],
+                'overrideNumBlocks' => [ 'type' => 'integer', 'locationName' => 'overrideNumBlocks', ],
+                'targetMaxBlockSize' => [ 'type' => 'integer', 'locationName' => 'targetMaxBlockSize', ],
+            ],
+        ],
+        'OfflineInferenceInferParams' => [
+            'type' => 'structure',
+            'members' => [
+                'engineKwargs' => [ 'type' => 'object', 'locationName' => 'engineKwargs', ],
+                'samplingParams' => [ 'type' => 'object', 'locationName' => 'samplingParams', ],
+                'chatTemplateKwargs' => [ 'type' => 'object', 'locationName' => 'chatTemplateKwargs', ],
+            ],
+        ],
+        'EvictOfflineInferenceSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'podNames' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'evictReason' => [ 'type' => 'string', 'locationName' => 'evictReason', ],
+                'force' => [ 'type' => 'boolean', 'locationName' => 'force', ],
+            ],
+        ],
+        'OfflineInferenceAffinity' => [
+            'type' => 'structure',
+            'members' => [
+                'key' => [ 'type' => 'string', 'locationName' => 'key', ],
+                'values' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'OfflineInferenceDetail' => [
+            'type' => 'structure',
+            'members' => [
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'createUser' => [ 'type' => 'string', 'locationName' => 'createUser', ],
+                'createUserPin' => [ 'type' => 'string', 'locationName' => 'createUserPin', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'workspaceName' => [ 'type' => 'string', 'locationName' => 'workspaceName', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+                'taskId' => [ 'type' => 'string', 'locationName' => 'taskId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'state' => [ 'type' => 'string', 'locationName' => 'state', ],
+                'reason' => [ 'type' => 'string', 'locationName' => 'reason', ],
+                'failureType' => [ 'type' => 'string', 'locationName' => 'failureType', ],
+                'progress' => [ 'type' => 'integer', 'locationName' => 'progress', ],
+                'doneFiles' => [ 'type' => 'integer', 'locationName' => 'doneFiles', ],
+                'totalFiles' => [ 'type' => 'integer', 'locationName' => 'totalFiles', ],
+                'runningWorkerCount' => [ 'type' => 'integer', 'locationName' => 'runningWorkerCount', ],
+                'runningTime' => [ 'type' => 'string', 'locationName' => 'runningTime', ],
+                'completionTime' => [ 'type' => 'string', 'locationName' => 'completionTime', ],
+                'runningTimeInSec' => [ 'type' => 'integer', 'locationName' => 'runningTimeInSec', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
+                'updateUserPin' => [ 'type' => 'string', 'locationName' => 'updateUserPin', ],
+                'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
+                'ownerUser' => [ 'type' => 'string', 'locationName' => 'ownerUser', ],
+                'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
+                'engineType' => [ 'type' => 'string', 'locationName' => 'engineType', ],
+                'modelName' => [ 'type' => 'string', 'locationName' => 'modelName', ],
+                'image' =>  [ 'shape' => 'OfflineInferenceImage', ],
+                'model' =>  [ 'shape' => 'OfflineInferenceModel', ],
+                'resource' =>  [ 'shape' => 'OfflineInferenceResource', ],
+                'charge' =>  [ 'shape' => 'Charge', ],
+                'storages' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceStorage', ], ],
+                'ioConfig' =>  [ 'shape' => 'OfflineInferenceIoConfig', ],
+                'rayParams' =>  [ 'shape' => 'OfflineInferenceResolvedRayParams', ],
+                'inferParams' =>  [ 'shape' => 'OfflineInferenceInferParams', ],
+                'envs' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceEnvVar', ], ],
+                'debugMode' => [ 'type' => 'boolean', 'locationName' => 'debugMode', ],
+                'userNotifyConfig' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceUserNotifyConfig', ], ],
+                'logCollectConfig' =>  [ 'shape' => 'LogCollectConfigDetail', ],
+                'resourceGroupId' => [ 'type' => 'string', 'locationName' => 'resourceGroupId', ],
+                'resourceGroupName' => [ 'type' => 'string', 'locationName' => 'resourceGroupName', ],
+                'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceTag', ], ],
+                'product' =>  [ 'shape' => 'OfflineInferenceProductBinding', ],
+                'bdpSpec' =>  [ 'shape' => 'OfflineInferenceBdpSpec', ],
+            ],
+        ],
+        'OfflineInferenceTag' => [
+            'type' => 'structure',
+            'members' => [
+                'key' => [ 'type' => 'string', 'locationName' => 'key', ],
+                'value' => [ 'type' => 'string', 'locationName' => 'value', ],
+            ],
+        ],
+        'OfflineInferenceResource' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'logicalQueueId' => [ 'type' => 'string', 'locationName' => 'logicalQueueId', ],
+                'queueType' => [ 'type' => 'string', 'locationName' => 'queueType', ],
+                'logicAzCode' => [ 'type' => 'string', 'locationName' => 'logicAzCode', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'queuingTimeoutMinutes' => [ 'type' => 'integer', 'locationName' => 'queuingTimeoutMinutes', ],
+                'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
+                'idleResourceEnable' => [ 'type' => 'boolean', 'locationName' => 'idleResourceEnable', ],
+                'tidalResourceEnable' => [ 'type' => 'boolean', 'locationName' => 'tidalResourceEnable', ],
+                'nodeAffinities' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceNodeAffinity', ], ],
+                'groups' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceGroup', ], ],
             ],
         ],
         'UpdateUserAndAppSpec' => [
@@ -8337,6 +10577,178 @@ return [
                 'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
             ],
         ],
+        'PromisePackage' => [
+            'type' => 'structure',
+            'members' => [
+                'uuid' => [ 'type' => 'string', 'locationName' => 'uuid', ],
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'specCategory' => [ 'type' => 'string', 'locationName' => 'specCategory', ],
+                'az' => [ 'type' => 'string', 'locationName' => 'az', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'cardModel' => [ 'type' => 'string', 'locationName' => 'cardModel', ],
+                'cardCount' => [ 'type' => 'integer', 'locationName' => 'cardCount', ],
+                'hourlyQuota' => [ 'type' => 'long', 'locationName' => 'hourlyQuota', ],
+                'effectiveStartAt' => [ 'type' => 'string', 'locationName' => 'effectiveStartAt', ],
+                'effectiveEndAt' => [ 'type' => 'string', 'locationName' => 'effectiveEndAt', ],
+                'daysUntilExpiry' => [ 'type' => 'integer', 'locationName' => 'daysUntilExpiry', ],
+                'packageStatus' => [ 'type' => 'string', 'locationName' => 'packageStatus', ],
+                'sourceType' => [ 'type' => 'string', 'locationName' => 'sourceType', ],
+                'sourcePackageId' => [ 'type' => 'string', 'locationName' => 'sourcePackageId', ],
+                'renewalPackageId' => [ 'type' => 'string', 'locationName' => 'renewalPackageId', ],
+                'failureReason' => [ 'type' => 'string', 'locationName' => 'failureReason', ],
+                'rpPackageId' => [ 'type' => 'string', 'locationName' => 'rpPackageId', ],
+                'rpOrderId' => [ 'type' => 'string', 'locationName' => 'rpOrderId', ],
+            ],
+        ],
+        'LimitedFlavorUsageQuota' => [
+            'type' => 'structure',
+            'members' => [
+                'allowed' => [ 'type' => 'boolean', 'locationName' => 'allowed', ],
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'cardModel' => [ 'type' => 'string', 'locationName' => 'cardModel', ],
+                'limitCardCount' => [ 'type' => 'long', 'locationName' => 'limitCardCount', ],
+                'usedCardCount' => [ 'type' => 'double', 'locationName' => 'usedCardCount', ],
+                'remainingCardCount' => [ 'type' => 'double', 'locationName' => 'remainingCardCount', ],
+            ],
+        ],
+        'RepurchasePromisePackageSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+                'cardCount' => [ 'type' => 'integer', 'locationName' => 'cardCount', ],
+                'pricingCycle' => [ 'type' => 'string', 'locationName' => 'pricingCycle', ],
+                'duration' => [ 'type' => 'integer', 'locationName' => 'duration', ],
+            ],
+        ],
+        'LimitedPackagePurchaseQuota' => [
+            'type' => 'structure',
+            'members' => [
+                'allowed' => [ 'type' => 'boolean', 'locationName' => 'allowed', ],
+                'cardModel' => [ 'type' => 'string', 'locationName' => 'cardModel', ],
+                'limitCardCount' => [ 'type' => 'long', 'locationName' => 'limitCardCount', ],
+                'purchasedCardCount' => [ 'type' => 'long', 'locationName' => 'purchasedCardCount', ],
+                'remainingCardCount' => [ 'type' => 'long', 'locationName' => 'remainingCardCount', ],
+            ],
+        ],
+        'PromisePackageSummary' => [
+            'type' => 'structure',
+            'members' => [
+                'uuid' => [ 'type' => 'string', 'locationName' => 'uuid', ],
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'specCategory' => [ 'type' => 'string', 'locationName' => 'specCategory', ],
+                'az' => [ 'type' => 'string', 'locationName' => 'az', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'cardModel' => [ 'type' => 'string', 'locationName' => 'cardModel', ],
+                'cardCount' => [ 'type' => 'integer', 'locationName' => 'cardCount', ],
+                'hourlyQuota' => [ 'type' => 'long', 'locationName' => 'hourlyQuota', ],
+                'effectiveStartAt' => [ 'type' => 'string', 'locationName' => 'effectiveStartAt', ],
+                'effectiveEndAt' => [ 'type' => 'string', 'locationName' => 'effectiveEndAt', ],
+                'daysUntilExpiry' => [ 'type' => 'integer', 'locationName' => 'daysUntilExpiry', ],
+                'packageStatus' => [ 'type' => 'string', 'locationName' => 'packageStatus', ],
+                'sourceType' => [ 'type' => 'string', 'locationName' => 'sourceType', ],
+                'sourcePackageId' => [ 'type' => 'string', 'locationName' => 'sourcePackageId', ],
+                'renewalPackageId' => [ 'type' => 'string', 'locationName' => 'renewalPackageId', ],
+                'failureReason' => [ 'type' => 'string', 'locationName' => 'failureReason', ],
+            ],
+        ],
+        'CreatePromisePackageSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+                'region' => [ 'type' => 'string', 'locationName' => 'region', ],
+                'az' => [ 'type' => 'string', 'locationName' => 'az', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'specCategory' => [ 'type' => 'string', 'locationName' => 'specCategory', ],
+                'cardModel' => [ 'type' => 'string', 'locationName' => 'cardModel', ],
+                'cardCount' => [ 'type' => 'integer', 'locationName' => 'cardCount', ],
+                'pricingCycle' => [ 'type' => 'string', 'locationName' => 'pricingCycle', ],
+                'duration' => [ 'type' => 'integer', 'locationName' => 'duration', ],
+                'specification' => [ 'type' => 'long', 'locationName' => 'specification', ],
+                'resourcePackSpec' => [ 'type' => 'string', 'locationName' => 'resourcePackSpec', ],
+            ],
+        ],
+        'RenewPromisePackageSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+                'pricingCycle' => [ 'type' => 'string', 'locationName' => 'pricingCycle', ],
+                'duration' => [ 'type' => 'integer', 'locationName' => 'duration', ],
+                'effectiveDate' => [ 'type' => 'string', 'locationName' => 'effectiveDate', ],
+            ],
+        ],
+        'PackageFlavorUsage' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'resourcePackFlavor' => [ 'type' => 'string', 'locationName' => 'resourcePackFlavor', ],
+                'flavors' => [ 'type' => 'list', 'member' => [ 'shape' => 'InstanceFlavorUsage', ], ],
+            ],
+        ],
+        'PromisePackageAcceptance' => [
+            'type' => 'structure',
+            'members' => [
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+                'uuid' => [ 'type' => 'string', 'locationName' => 'uuid', ],
+                'code' => [ 'type' => 'string', 'locationName' => 'code', ],
+                'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+            ],
+        ],
+        'InstanceFlavorUsage' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'usedCardCount' => [ 'type' => 'double', 'locationName' => 'usedCardCount', ],
+            ],
+        ],
+        'QueuePurchasedSpecs' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'specs' => [ 'type' => 'list', 'member' => [ 'shape' => 'PurchasedSpec', ], ],
+            ],
+        ],
+        'PurchasedSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'purchasedCardCount' => [ 'type' => 'long', 'locationName' => 'purchasedCardCount', ],
+                'cpuPerGpu' => [ 'type' => 'double', 'locationName' => 'cpuPerGpu', ],
+                'memoryMbPerGpu' => [ 'type' => 'double', 'locationName' => 'memoryMbPerGpu', ],
+            ],
+        ],
+        'UpdateBillingItemSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'resourcePackName' => [ 'type' => 'string', 'locationName' => 'resourcePackName', ],
+                'resourcePackFlavor' => [ 'type' => 'string', 'locationName' => 'resourcePackFlavor', ],
+                'normBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'deductBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'FlavorBillingDetail' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'deviceModel' => [ 'type' => 'string', 'locationName' => 'deviceModel', ],
+                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'billingName' => [ 'type' => 'string', 'locationName' => 'billingName', ],
+                'normBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'resourcePackFlavor' => [ 'type' => 'string', 'locationName' => 'resourcePackFlavor', ],
+                'resourcePackName' => [ 'type' => 'string', 'locationName' => 'resourcePackName', ],
+                'deductBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'ResourcePackFlavor' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'cpu' => [ 'type' => 'integer', 'locationName' => 'cpu', ],
+                'memoryMb' => [ 'type' => 'integer', 'locationName' => 'memoryMb', ],
+                'gpu' => [ 'type' => 'double', 'locationName' => 'gpu', ],
+                'gpuMemoryGb' => [ 'type' => 'double', 'locationName' => 'gpuMemoryGb', ],
+                'storageGb' => [ 'type' => 'double', 'locationName' => 'storageGb', ],
+            ],
+        ],
         'ZoneFlavor' => [
             'type' => 'structure',
             'members' => [
@@ -8346,11 +10758,250 @@ return [
                 'flavors' => [ 'type' => 'list', 'member' => [ 'shape' => 'VisibleFlavor', ], ],
             ],
         ],
+        'PoolNav' => [
+            'type' => 'structure',
+            'members' => [
+                'poolId' => [ 'type' => 'string', 'locationName' => 'poolId', ],
+                'poolName' => [ 'type' => 'string', 'locationName' => 'poolName', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+            ],
+        ],
         'FlavorSchedulerLabel' => [
             'type' => 'structure',
             'members' => [
                 'labelKey' => [ 'type' => 'string', 'locationName' => 'labelKey', ],
                 'labelValues' => [ 'type' => 'string', 'locationName' => 'labelValues', ],
+            ],
+        ],
+        'ZoneNav' => [
+            'type' => 'structure',
+            'members' => [
+                'zoneId' => [ 'type' => 'string', 'locationName' => 'zoneId', ],
+                'zoneType' => [ 'type' => 'string', 'locationName' => 'zoneType', ],
+                'poolNavs' => [ 'type' => 'list', 'member' => [ 'shape' => 'PoolNav', ], ],
+            ],
+        ],
+        'ResourcePackPool' => [
+            'type' => 'structure',
+            'members' => [
+                'poolId' => [ 'type' => 'string', 'locationName' => 'poolId', ],
+                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'zoneId' => [ 'type' => 'string', 'locationName' => 'zoneId', ],
+                'zoneType' => [ 'type' => 'string', 'locationName' => 'zoneType', ],
+                'resources' => [ 'type' => 'list', 'member' => [ 'shape' => 'Resource', ], ],
+            ],
+        ],
+        'NodePoolResourceClusters' => [
+            'type' => 'structure',
+            'members' => [
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'hpcClusterId' => [ 'type' => 'string', 'locationName' => 'hpcClusterId', ],
+                'poolId' => [ 'type' => 'string', 'locationName' => 'poolId', ],
+                'poolName' => [ 'type' => 'string', 'locationName' => 'poolName', ],
+                'gpuQuotas' => [ 'type' => 'list', 'member' => [ 'shape' => 'NodePoolGpuQuota', ], ],
+                'cpuQuota' =>  [ 'shape' => 'NodePoolCpuQuota', ],
+            ],
+        ],
+        'CategoryFlavor' => [
+            'type' => 'structure',
+            'members' => [
+                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'zoneFlavors' => [ 'type' => 'list', 'member' => [ 'shape' => 'ZoneFlavor', ], ],
+            ],
+        ],
+        'UpdateBillingItemByIdSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'billingName' => [ 'type' => 'string', 'locationName' => 'billingName', ],
+                'resourcePackName' => [ 'type' => 'string', 'locationName' => 'resourcePackName', ],
+                'resourcePackFlavor' => [ 'type' => 'string', 'locationName' => 'resourcePackFlavor', ],
+                'normBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'deductBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'NodePoolResourceZone' => [
+            'type' => 'structure',
+            'members' => [
+                'zoneId' => [ 'type' => 'string', 'locationName' => 'zoneId', ],
+                'zoneType' => [ 'type' => 'string', 'locationName' => 'zoneType', ],
+                'clusters' => [ 'type' => 'list', 'member' => [ 'shape' => 'NodePoolResourceClusters', ], ],
+            ],
+        ],
+        'FlavorDetail' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'cpu' => [ 'type' => 'integer', 'locationName' => 'cpu', ],
+                'memoryMb' => [ 'type' => 'integer', 'locationName' => 'memoryMb', ],
+                'gpu' => [ 'type' => 'double', 'locationName' => 'gpu', ],
+                'gpuMemoryGb' => [ 'type' => 'double', 'locationName' => 'gpuMemoryGb', ],
+                'storageGb' => [ 'type' => 'double', 'locationName' => 'storageGb', ],
+                'gpuDeviceName' => [ 'type' => 'string', 'locationName' => 'gpuDeviceName', ],
+                'rdma' => [ 'type' => 'boolean', 'locationName' => 'rdma', ],
+                'allowInternet' => [ 'type' => 'boolean', 'locationName' => 'allowInternet', ],
+            ],
+        ],
+        'NodePoolGpuQuota' => [
+            'type' => 'structure',
+            'members' => [
+                'deviceModel' => [ 'type' => 'string', 'locationName' => 'deviceModel', ],
+                'gpu' =>  [ 'shape' => 'Quota', ],
+                'vgpu' =>  [ 'shape' => 'Quota', ],
+            ],
+        ],
+        'NodePoolCpuQuota' => [
+            'type' => 'structure',
+            'members' => [
+                'cpu' =>  [ 'shape' => 'Quota', ],
+                'memory' =>  [ 'shape' => 'Quota', ],
+            ],
+        ],
+        'QueuePool' => [
+            'type' => 'structure',
+            'members' => [
+                'cluster' =>  [ 'shape' => 'PublicPoolCluster', ],
+                'poolId' => [ 'type' => 'string', 'locationName' => 'poolId', ],
+                'poolName' => [ 'type' => 'string', 'locationName' => 'poolName', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'poolType' => [ 'type' => 'string', 'locationName' => 'poolType', ],
+                'categories' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'poolAzs' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'zoneType' => [ 'type' => 'string', 'locationName' => 'zoneType', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+            ],
+        ],
+        'UpdateQueueSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'queueType' => [ 'type' => 'string', 'locationName' => 'queueType', ],
+                'poolId' => [ 'type' => 'string', 'locationName' => 'poolId', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'enable' => [ 'type' => 'boolean', 'locationName' => 'enable', ],
+                'preemptible' => [ 'type' => 'boolean', 'locationName' => 'preemptible', ],
+                'baseQuota' =>  [ 'shape' => 'QueueBaseQuota', ],
+                'gpuQuotas' => [ 'type' => 'list', 'member' => [ 'shape' => 'QueueGpuQuotaChange', ], ],
+                'queueUsers' => [ 'type' => 'list', 'member' => [ 'shape' => 'QueueUserChange', ], ],
+            ],
+        ],
+        'FlavorSoldInfoSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'poolType' => [ 'type' => 'string', 'locationName' => 'poolType', ],
+                'flavorConfigs' => [ 'type' => 'list', 'member' => [ 'shape' => 'FlavorConfig', ], ],
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+            ],
+        ],
+        'FlavorConfig' => [
+            'type' => 'structure',
+            'members' => [
+                'zone' => [ 'type' => 'string', 'locationName' => 'zone', ],
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'count' => [ 'type' => 'integer', 'locationName' => 'count', ],
+            ],
+        ],
+        'CreatePoolSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'clusterId' => [ 'type' => 'string', 'locationName' => 'clusterId', ],
+                'poolId' => [ 'type' => 'string', 'locationName' => 'poolId', ],
+                'poolName' => [ 'type' => 'string', 'locationName' => 'poolName', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'poolType' => [ 'type' => 'string', 'locationName' => 'poolType', ],
+                'categories' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'poolAzs' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'force' => [ 'type' => 'boolean', 'locationName' => 'force', ],
+            ],
+        ],
+        'QueueUserChange' => [
+            'type' => 'structure',
+            'members' => [
+                'action' => [ 'type' => 'string', 'locationName' => 'action', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+            ],
+        ],
+        'AdminFlavor' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'cpu' => [ 'type' => 'integer', 'locationName' => 'cpu', ],
+                'memoryMb' => [ 'type' => 'integer', 'locationName' => 'memoryMb', ],
+                'gpu' => [ 'type' => 'double', 'locationName' => 'gpu', ],
+                'gpuMemoryGb' => [ 'type' => 'double', 'locationName' => 'gpuMemoryGb', ],
+                'storageGb' => [ 'type' => 'double', 'locationName' => 'storageGb', ],
+                'gpuDeviceName' => [ 'type' => 'string', 'locationName' => 'gpuDeviceName', ],
+                'rdma' => [ 'type' => 'boolean', 'locationName' => 'rdma', ],
+                'gray' => [ 'type' => 'boolean', 'locationName' => 'gray', ],
+                'online' => [ 'type' => 'boolean', 'locationName' => 'online', ],
+                'allowInternet' => [ 'type' => 'boolean', 'locationName' => 'allowInternet', ],
+                'enablePrivileged' => [ 'type' => 'boolean', 'locationName' => 'enablePrivileged', ],
+                'schedulerLabels' => [ 'type' => 'list', 'member' => [ 'shape' => 'FlavorSchedulerLabel', ], ],
+                'grayPins' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'billingName' => [ 'type' => 'string', 'locationName' => 'billingName', ],
+                'resourcePackName' => [ 'type' => 'string', 'locationName' => 'resourcePackName', ],
+                'resourcePackFlavor' => [ 'type' => 'string', 'locationName' => 'resourcePackFlavor', ],
+                'normBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'deductBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'BatchBindFlavorBillingNameSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'billingName' => [ 'type' => 'string', 'locationName' => 'billingName', ],
+            ],
+        ],
+        'FlavorGrayChange' => [
+            'type' => 'structure',
+            'members' => [
+                'action' => [ 'type' => 'string', 'locationName' => 'action', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+            ],
+        ],
+        'BatchBindFailureItem' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'code' => [ 'type' => 'string', 'locationName' => 'code', ],
+                'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+            ],
+        ],
+        'FlavorSoldInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'zone' => [ 'type' => 'string', 'locationName' => 'zone', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+                'count' => [ 'type' => 'integer', 'locationName' => 'count', ],
+                'quotaPass' => [ 'type' => 'boolean', 'locationName' => 'quotaPass', ],
+                'schedulerPass' => [ 'type' => 'boolean', 'locationName' => 'schedulerPass', ],
+                'limitedQuotaPass' => [ 'type' => 'boolean', 'locationName' => 'limitedQuotaPass', ],
+            ],
+        ],
+        'QueueBaseQuota' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'cpuDeserved' => [ 'type' => 'integer', 'locationName' => 'cpuDeserved', ],
+                'cpuMax' => [ 'type' => 'integer', 'locationName' => 'cpuMax', ],
+                'memoryMbDeserved' => [ 'type' => 'integer', 'locationName' => 'memoryMbDeserved', ],
+                'memoryMbMax' => [ 'type' => 'integer', 'locationName' => 'memoryMbMax', ],
+            ],
+        ],
+        'CreateBillingItemSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'billingName' => [ 'type' => 'string', 'locationName' => 'billingName', ],
+                'normBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'resourcePackFlavor' => [ 'type' => 'string', 'locationName' => 'resourcePackFlavor', ],
+                'resourcePackName' => [ 'type' => 'string', 'locationName' => 'resourcePackName', ],
+                'deductBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
         'CreateQueueSpec' => [
@@ -8394,13 +11045,16 @@ return [
                 'memoryMb' => [ 'type' => 'integer', 'locationName' => 'memoryMb', ],
                 'gpu' => [ 'type' => 'double', 'locationName' => 'gpu', ],
                 'gpuMemoryGb' => [ 'type' => 'double', 'locationName' => 'gpuMemoryGb', ],
+                'storageGb' => [ 'type' => 'double', 'locationName' => 'storageGb', ],
                 'gpuDeviceName' => [ 'type' => 'string', 'locationName' => 'gpuDeviceName', ],
                 'rdma' => [ 'type' => 'boolean', 'locationName' => 'rdma', ],
                 'gray' => [ 'type' => 'boolean', 'locationName' => 'gray', ],
                 'online' => [ 'type' => 'boolean', 'locationName' => 'online', ],
                 'allowInternet' => [ 'type' => 'boolean', 'locationName' => 'allowInternet', ],
+                'enablePrivileged' => [ 'type' => 'boolean', 'locationName' => 'enablePrivileged', ],
                 'schedulerLabels' => [ 'type' => 'list', 'member' => [ 'shape' => 'FlavorSchedulerLabel', ], ],
                 'grayPins' => [ 'type' => 'list', 'member' => [ 'shape' => 'FlavorGrayChange', ], ],
+                'resourcePackFlavor' => [ 'type' => 'string', 'locationName' => 'resourcePackFlavor', ],
             ],
         ],
         'CreateFlavorSpec' => [
@@ -8412,12 +11066,15 @@ return [
                 'memoryMb' => [ 'type' => 'integer', 'locationName' => 'memoryMb', ],
                 'gpu' => [ 'type' => 'double', 'locationName' => 'gpu', ],
                 'gpuMemoryGb' => [ 'type' => 'double', 'locationName' => 'gpuMemoryGb', ],
+                'storageGb' => [ 'type' => 'double', 'locationName' => 'storageGb', ],
                 'gpuDeviceName' => [ 'type' => 'string', 'locationName' => 'gpuDeviceName', ],
                 'rdma' => [ 'type' => 'boolean', 'locationName' => 'rdma', ],
                 'gray' => [ 'type' => 'boolean', 'locationName' => 'gray', ],
                 'online' => [ 'type' => 'boolean', 'locationName' => 'online', ],
                 'allowInternet' => [ 'type' => 'boolean', 'locationName' => 'allowInternet', ],
+                'enablePrivileged' => [ 'type' => 'boolean', 'locationName' => 'enablePrivileged', ],
                 'schedulerLabels' => [ 'type' => 'list', 'member' => [ 'shape' => 'FlavorSchedulerLabel', ], ],
+                'resourcePackFlavor' => [ 'type' => 'string', 'locationName' => 'resourcePackFlavor', ],
             ],
         ],
         'AdminQueue' => [
@@ -8436,13 +11093,6 @@ return [
                 'queueUsers' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
-        'CategoryFlavor' => [
-            'type' => 'structure',
-            'members' => [
-                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
-                'zoneFlavors' => [ 'type' => 'list', 'member' => [ 'shape' => 'ZoneFlavor', ], ],
-            ],
-        ],
         'VisibleFlavor' => [
             'type' => 'structure',
             'members' => [
@@ -8451,6 +11101,7 @@ return [
                 'memoryMb' => [ 'type' => 'integer', 'locationName' => 'memoryMb', ],
                 'gpu' => [ 'type' => 'double', 'locationName' => 'gpu', ],
                 'gpuMemoryGb' => [ 'type' => 'double', 'locationName' => 'gpuMemoryGb', ],
+                'storageGb' => [ 'type' => 'double', 'locationName' => 'storageGb', ],
                 'gpuDeviceName' => [ 'type' => 'string', 'locationName' => 'gpuDeviceName', ],
                 'supportRdma' => [ 'type' => 'boolean', 'locationName' => 'supportRdma', ],
                 'allowInternet' => [ 'type' => 'boolean', 'locationName' => 'allowInternet', ],
@@ -8464,20 +11115,6 @@ return [
                 'deviceName' => [ 'type' => 'string', 'locationName' => 'deviceName', ],
                 'deserved' => [ 'type' => 'double', 'locationName' => 'deserved', ],
                 'max' => [ 'type' => 'double', 'locationName' => 'max', ],
-            ],
-        ],
-        'FlavorDetail' => [
-            'type' => 'structure',
-            'members' => [
-                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
-                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
-                'cpu' => [ 'type' => 'integer', 'locationName' => 'cpu', ],
-                'memoryMb' => [ 'type' => 'integer', 'locationName' => 'memoryMb', ],
-                'gpu' => [ 'type' => 'double', 'locationName' => 'gpu', ],
-                'gpuMemoryGb' => [ 'type' => 'double', 'locationName' => 'gpuMemoryGb', ],
-                'gpuDeviceName' => [ 'type' => 'string', 'locationName' => 'gpuDeviceName', ],
-                'rdma' => [ 'type' => 'boolean', 'locationName' => 'rdma', ],
-                'allowInternet' => [ 'type' => 'boolean', 'locationName' => 'allowInternet', ],
             ],
         ],
         'FlavorGraySpec' => [
@@ -8494,50 +11131,6 @@ return [
                 'type' => [ 'type' => 'string', 'locationName' => 'type', ],
             ],
         ],
-        'QueuePool' => [
-            'type' => 'structure',
-            'members' => [
-                'cluster' =>  [ 'shape' => 'PublicPoolCluster', ],
-                'poolId' => [ 'type' => 'string', 'locationName' => 'poolId', ],
-                'poolName' => [ 'type' => 'string', 'locationName' => 'poolName', ],
-                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
-                'poolType' => [ 'type' => 'string', 'locationName' => 'poolType', ],
-                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
-                'poolAzs' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
-                'zoneType' => [ 'type' => 'string', 'locationName' => 'zoneType', ],
-                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
-            ],
-        ],
-        'UpdateQueueSpec' => [
-            'type' => 'structure',
-            'members' => [
-                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
-                'queueType' => [ 'type' => 'string', 'locationName' => 'queueType', ],
-                'poolId' => [ 'type' => 'string', 'locationName' => 'poolId', ],
-                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
-                'enable' => [ 'type' => 'boolean', 'locationName' => 'enable', ],
-                'preemptible' => [ 'type' => 'boolean', 'locationName' => 'preemptible', ],
-                'baseQuota' =>  [ 'shape' => 'QueueBaseQuota', ],
-                'gpuQuotas' => [ 'type' => 'list', 'member' => [ 'shape' => 'QueueGpuQuotaChange', ], ],
-                'queueUsers' => [ 'type' => 'list', 'member' => [ 'shape' => 'QueueUserChange', ], ],
-            ],
-        ],
-        'FlavorSoldInfoSpec' => [
-            'type' => 'structure',
-            'members' => [
-                'poolType' => [ 'type' => 'string', 'locationName' => 'poolType', ],
-                'flavorConfigs' => [ 'type' => 'list', 'member' => [ 'shape' => 'FlavorConfig', ], ],
-            ],
-        ],
-        'FlavorConfig' => [
-            'type' => 'structure',
-            'members' => [
-                'zone' => [ 'type' => 'string', 'locationName' => 'zone', ],
-                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
-                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
-                'count' => [ 'type' => 'integer', 'locationName' => 'count', ],
-            ],
-        ],
         'CreateClusterSpec' => [
             'type' => 'structure',
             'members' => [
@@ -8545,45 +11138,6 @@ return [
                 'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
                 'scope' => [ 'type' => 'string', 'locationName' => 'scope', ],
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
-            ],
-        ],
-        'CreatePoolSpec' => [
-            'type' => 'structure',
-            'members' => [
-                'clusterId' => [ 'type' => 'string', 'locationName' => 'clusterId', ],
-                'poolId' => [ 'type' => 'string', 'locationName' => 'poolId', ],
-                'poolName' => [ 'type' => 'string', 'locationName' => 'poolName', ],
-                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
-                'poolType' => [ 'type' => 'string', 'locationName' => 'poolType', ],
-                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
-                'poolAzs' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
-                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
-                'force' => [ 'type' => 'boolean', 'locationName' => 'force', ],
-            ],
-        ],
-        'QueueUserChange' => [
-            'type' => 'structure',
-            'members' => [
-                'action' => [ 'type' => 'string', 'locationName' => 'action', ],
-                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
-            ],
-        ],
-        'AdminFlavor' => [
-            'type' => 'structure',
-            'members' => [
-                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
-                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
-                'cpu' => [ 'type' => 'integer', 'locationName' => 'cpu', ],
-                'memoryMb' => [ 'type' => 'integer', 'locationName' => 'memoryMb', ],
-                'gpu' => [ 'type' => 'double', 'locationName' => 'gpu', ],
-                'gpuMemoryGb' => [ 'type' => 'double', 'locationName' => 'gpuMemoryGb', ],
-                'gpuDeviceName' => [ 'type' => 'string', 'locationName' => 'gpuDeviceName', ],
-                'rdma' => [ 'type' => 'boolean', 'locationName' => 'rdma', ],
-                'gray' => [ 'type' => 'boolean', 'locationName' => 'gray', ],
-                'online' => [ 'type' => 'boolean', 'locationName' => 'online', ],
-                'allowInternet' => [ 'type' => 'boolean', 'locationName' => 'allowInternet', ],
-                'schedulerLabels' => [ 'type' => 'list', 'member' => [ 'shape' => 'FlavorSchedulerLabel', ], ],
-                'grayPins' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
         'VisibleQueue' => [
@@ -8596,22 +11150,21 @@ return [
                 'pool' =>  [ 'shape' => 'VisiblePool', ],
             ],
         ],
-        'FlavorGrayChange' => [
+        'AdminBillingItem' => [
             'type' => 'structure',
             'members' => [
-                'action' => [ 'type' => 'string', 'locationName' => 'action', ],
-                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'billingName' => [ 'type' => 'string', 'locationName' => 'billingName', ],
+                'normBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'resourcePackFlavor' => [ 'type' => 'string', 'locationName' => 'resourcePackFlavor', ],
+                'resourcePackName' => [ 'type' => 'string', 'locationName' => 'resourcePackName', ],
+                'deductBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
-        'FlavorSoldInfo' => [
+        'CategoryNav' => [
             'type' => 'structure',
             'members' => [
-                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
-                'zone' => [ 'type' => 'string', 'locationName' => 'zone', ],
-                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
-                'count' => [ 'type' => 'integer', 'locationName' => 'count', ],
-                'quotaPass' => [ 'type' => 'boolean', 'locationName' => 'quotaPass', ],
-                'schedulerPass' => [ 'type' => 'boolean', 'locationName' => 'schedulerPass', ],
+                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'zoneNavs' => [ 'type' => 'list', 'member' => [ 'shape' => 'ZoneNav', ], ],
             ],
         ],
         'UpdatePoolSpec' => [
@@ -8622,7 +11175,7 @@ return [
                 'poolName' => [ 'type' => 'string', 'locationName' => 'poolName', ],
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
                 'poolType' => [ 'type' => 'string', 'locationName' => 'poolType', ],
-                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'categories' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
                 'poolAzs' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
                 'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
             ],
@@ -8632,11 +11185,12 @@ return [
             'members' => [
                 'clusterId' => [ 'type' => 'string', 'locationName' => 'clusterId', ],
                 'clusterType' => [ 'type' => 'string', 'locationName' => 'clusterType', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
                 'poolId' => [ 'type' => 'string', 'locationName' => 'poolId', ],
                 'poolName' => [ 'type' => 'string', 'locationName' => 'poolName', ],
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
                 'poolType' => [ 'type' => 'string', 'locationName' => 'poolType', ],
-                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'categories' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
                 'poolAzs' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
                 'zoneType' => [ 'type' => 'string', 'locationName' => 'zoneType', ],
                 'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
@@ -8659,18 +11213,8 @@ return [
                 'poolName' => [ 'type' => 'string', 'locationName' => 'poolName', ],
                 'description' => [ 'type' => 'string', 'locationName' => 'description', ],
                 'poolType' => [ 'type' => 'string', 'locationName' => 'poolType', ],
-                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'categories' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
                 'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
-            ],
-        ],
-        'QueueBaseQuota' => [
-            'type' => 'structure',
-            'members' => [
-                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
-                'cpuDeserved' => [ 'type' => 'integer', 'locationName' => 'cpuDeserved', ],
-                'cpuMax' => [ 'type' => 'integer', 'locationName' => 'cpuMax', ],
-                'memoryMbDeserved' => [ 'type' => 'integer', 'locationName' => 'memoryMbDeserved', ],
-                'memoryMbMax' => [ 'type' => 'integer', 'locationName' => 'memoryMbMax', ],
             ],
         ],
         'CreateCodeRepoConfigParam' => [
@@ -8727,6 +11271,529 @@ return [
                 'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
             ],
         ],
+        'PublishBaselineSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'sourceStressId' => [ 'type' => 'string', 'locationName' => 'sourceStressId', ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+            ],
+        ],
+        'StressStorage' => [
+            'type' => 'structure',
+            'members' => [
+                'storageType' => [ 'type' => 'string', 'locationName' => 'storageType', ],
+                'storageId' => [ 'type' => 'string', 'locationName' => 'storageId', ],
+                'sourcePath' => [ 'type' => 'string', 'locationName' => 'sourcePath', ],
+            ],
+        ],
+        'GateRule' => [
+            'type' => 'structure',
+            'members' => [
+                'metricId' => [ 'type' => 'string', 'locationName' => 'metricId', ],
+                'metricName' => [ 'type' => 'string', 'locationName' => 'metricName', ],
+                'ruleType' => [ 'type' => 'string', 'locationName' => 'ruleType', ],
+                'direction' => [ 'type' => 'string', 'locationName' => 'direction', ],
+                'warnDeviation' => [ 'type' => 'double', 'locationName' => 'warnDeviation', ],
+                'failDeviation' => [ 'type' => 'double', 'locationName' => 'failDeviation', ],
+                'passMin' => [ 'type' => 'string', 'locationName' => 'passMin', ],
+                'passMax' => [ 'type' => 'string', 'locationName' => 'passMax', ],
+                'warnMin' => [ 'type' => 'string', 'locationName' => 'warnMin', ],
+                'warnMax' => [ 'type' => 'string', 'locationName' => 'warnMax', ],
+            ],
+        ],
+        'CreateStressUserSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'erp' => [ 'type' => 'string', 'locationName' => 'erp', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'role' => [ 'type' => 'string', 'locationName' => 'role', ],
+            ],
+        ],
+        'CreateStressSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'createMode' => [ 'type' => 'string', 'locationName' => 'createMode', ],
+                'caseId' => [ 'type' => 'string', 'locationName' => 'caseId', ],
+                'workDir' => [ 'type' => 'string', 'locationName' => 'workDir', ],
+                'resource' =>  [ 'shape' => 'StressResource', ],
+                'storage' =>  [ 'shape' => 'StressStorage', ],
+                'image' =>  [ 'shape' => 'StressImage', ],
+                'model' =>  [ 'shape' => 'StressModel', ],
+                'dataset' =>  [ 'shape' => 'StressDataset', ],
+                'script' =>  [ 'shape' => 'StressScript', ],
+                'quality' =>  [ 'shape' => 'StressQuality', ],
+            ],
+        ],
+        'NodeQualityTrend' => [
+            'type' => 'structure',
+            'members' => [
+                'stressId' => [ 'type' => 'string', 'locationName' => 'stressId', ],
+                'finishTime' => [ 'type' => 'string', 'locationName' => 'finishTime', ],
+                'gateSummary' => [ 'type' => 'string', 'locationName' => 'gateSummary', ],
+            ],
+        ],
+        'StressScript' => [
+            'type' => 'structure',
+            'members' => [
+                'scriptId' => [ 'type' => 'string', 'locationName' => 'scriptId', ],
+                'version' => [ 'type' => 'string', 'locationName' => 'version', ],
+                'scriptVariables' => [ 'type' => 'map', 'key' => [ 'type' => 'string', ], 'value' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'UpdateStressUserRoleSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'role' => [ 'type' => 'string', 'locationName' => 'role', ],
+            ],
+        ],
+        'StressQuality' => [
+            'type' => 'structure',
+            'members' => [
+                'baselineId' => [ 'type' => 'string', 'locationName' => 'baselineId', ],
+                'gateId' => [ 'type' => 'string', 'locationName' => 'gateId', ],
+            ],
+        ],
+        'BaselineInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'baselineId' => [ 'type' => 'string', 'locationName' => 'baselineId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'sourceStressId' => [ 'type' => 'string', 'locationName' => 'sourceStressId', ],
+                'metrics' => [ 'type' => 'list', 'member' => [ 'shape' => 'BaselineMetric', ], ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+            ],
+        ],
+        'StressModel' => [
+            'type' => 'structure',
+            'members' => [
+                'modelId' => [ 'type' => 'string', 'locationName' => 'modelId', ],
+                'modelVersion' => [ 'type' => 'string', 'locationName' => 'modelVersion', ],
+                'modelVisibility' => [ 'type' => 'string', 'locationName' => 'modelVisibility', ],
+                'readonly' => [ 'type' => 'boolean', 'locationName' => 'readonly', ],
+            ],
+        ],
+        'StressMetricDef' => [
+            'type' => 'structure',
+            'members' => [
+                'metricId' => [ 'type' => 'string', 'locationName' => 'metricId', ],
+                'metricName' => [ 'type' => 'string', 'locationName' => 'metricName', ],
+                'metricLevel' => [ 'type' => 'string', 'locationName' => 'metricLevel', ],
+                'unit' => [ 'type' => 'string', 'locationName' => 'unit', ],
+                'direction' => [ 'type' => 'string', 'locationName' => 'direction', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'enabled' => [ 'type' => 'integer', 'locationName' => 'enabled', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+            ],
+        ],
+        'ScriptVersionInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'version' => [ 'type' => 'string', 'locationName' => 'version', ],
+                'sourceType' => [ 'type' => 'string', 'locationName' => 'sourceType', ],
+                'command' => [ 'type' => 'string', 'locationName' => 'command', ],
+                'scriptVariables' => [ 'type' => 'map', 'key' => [ 'type' => 'string', ], 'value' => [ 'type' => 'string', ], ],
+                'storageType' => [ 'type' => 'string', 'locationName' => 'storageType', ],
+                'storageId' => [ 'type' => 'string', 'locationName' => 'storageId', ],
+                'sourcePath' => [ 'type' => 'string', 'locationName' => 'sourcePath', ],
+                'versionDesc' => [ 'type' => 'string', 'locationName' => 'versionDesc', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+            ],
+        ],
+        'GateInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'gateId' => [ 'type' => 'string', 'locationName' => 'gateId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'baselineId' => [ 'type' => 'string', 'locationName' => 'baselineId', ],
+                'rules' => [ 'type' => 'list', 'member' => [ 'shape' => 'GateRule', ], ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+            ],
+        ],
+        'UpdateGateSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'baselineId' => [ 'type' => 'string', 'locationName' => 'baselineId', ],
+                'rules' => [ 'type' => 'list', 'member' => [ 'shape' => 'GateRule', ], ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+            ],
+        ],
+        'StressJobInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'stressId' => [ 'type' => 'string', 'locationName' => 'stressId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'state' => [ 'type' => 'string', 'locationName' => 'state', ],
+                'jobId' => [ 'type' => 'string', 'locationName' => 'jobId', ],
+                'jobType' => [ 'type' => 'string', 'locationName' => 'jobType', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'createUser' => [ 'type' => 'string', 'locationName' => 'createUser', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'startTime' => [ 'type' => 'string', 'locationName' => 'startTime', ],
+                'endTime' => [ 'type' => 'string', 'locationName' => 'endTime', ],
+            ],
+        ],
+        'StressImage' => [
+            'type' => 'structure',
+            'members' => [
+                'imageId' => [ 'type' => 'string', 'locationName' => 'imageId', ],
+                'imageUrl' => [ 'type' => 'string', 'locationName' => 'imageUrl', ],
+                'imageVisibility' => [ 'type' => 'string', 'locationName' => 'imageVisibility', ],
+            ],
+        ],
+        'ScriptInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'scriptId' => [ 'type' => 'string', 'locationName' => 'scriptId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'latestVersion' =>  [ 'shape' => 'ScriptVersionInfo', ],
+                'versions' => [ 'type' => 'list', 'member' => [ 'shape' => 'ScriptVersionInfo', ], ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+            ],
+        ],
+        'NodeQualityState' => [
+            'type' => 'structure',
+            'members' => [
+                'qualityState' => [ 'type' => 'string', 'locationName' => 'qualityState', ],
+                'passCount' => [ 'type' => 'integer', 'locationName' => 'passCount', ],
+                'passRate' => [ 'type' => 'double', 'locationName' => 'passRate', ],
+                'lastGateSummary' => [ 'type' => 'string', 'locationName' => 'lastGateSummary', ],
+                'lastStressId' => [ 'type' => 'string', 'locationName' => 'lastStressId', ],
+                'lastFinishTime' => [ 'type' => 'string', 'locationName' => 'lastFinishTime', ],
+            ],
+        ],
+        'PublishCaseSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'caseId' => [ 'type' => 'string', 'locationName' => 'caseId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'sourceStressId' => [ 'type' => 'string', 'locationName' => 'sourceStressId', ],
+                'versionDesc' => [ 'type' => 'string', 'locationName' => 'versionDesc', ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+            ],
+        ],
+        'ScriptSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'sourceType' => [ 'type' => 'string', 'locationName' => 'sourceType', ],
+                'command' => [ 'type' => 'string', 'locationName' => 'command', ],
+                'scriptVariables' => [ 'type' => 'map', 'key' => [ 'type' => 'string', ], 'value' => [ 'type' => 'string', ], ],
+                'versionDesc' => [ 'type' => 'string', 'locationName' => 'versionDesc', ],
+                'storageType' => [ 'type' => 'string', 'locationName' => 'storageType', ],
+                'storageId' => [ 'type' => 'string', 'locationName' => 'storageId', ],
+                'sourcePath' => [ 'type' => 'string', 'locationName' => 'sourcePath', ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+            ],
+        ],
+        'StressNodeMetricSeries' => [
+            'type' => 'structure',
+            'members' => [
+                'stressId' => [ 'type' => 'string', 'locationName' => 'stressId', ],
+                'finishTime' => [ 'type' => 'string', 'locationName' => 'finishTime', ],
+                'measuredValue' => [ 'type' => 'string', 'locationName' => 'measuredValue', ],
+                'baselineValue' => [ 'type' => 'string', 'locationName' => 'baselineValue', ],
+                'gateResult' => [ 'type' => 'string', 'locationName' => 'gateResult', ],
+            ],
+        ],
+        'NodeCaseItem' => [
+            'type' => 'structure',
+            'members' => [
+                'caseId' => [ 'type' => 'string', 'locationName' => 'caseId', ],
+                'stressId' => [ 'type' => 'string', 'locationName' => 'stressId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'gateSummary' => [ 'type' => 'string', 'locationName' => 'gateSummary', ],
+                'baselineScore' => [ 'type' => 'double', 'locationName' => 'baselineScore', ],
+                'finishTime' => [ 'type' => 'string', 'locationName' => 'finishTime', ],
+                'runCount' => [ 'type' => 'integer', 'locationName' => 'runCount', ],
+            ],
+        ],
+        'GateSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'baselineId' => [ 'type' => 'string', 'locationName' => 'baselineId', ],
+                'rules' => [ 'type' => 'list', 'member' => [ 'shape' => 'GateRule', ], ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+            ],
+        ],
+        'NodeQualitySummary' => [
+            'type' => 'structure',
+            'members' => [
+                'baselineAvgScore' => [ 'type' => 'double', 'locationName' => 'baselineAvgScore', ],
+                'passCount' => [ 'type' => 'integer', 'locationName' => 'passCount', ],
+                'totalCount' => [ 'type' => 'integer', 'locationName' => 'totalCount', ],
+            ],
+        ],
+        'NodeQualityHistory' => [
+            'type' => 'structure',
+            'members' => [
+                'caseId' => [ 'type' => 'string', 'locationName' => 'caseId', ],
+                'stressId' => [ 'type' => 'string', 'locationName' => 'stressId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'jobType' => [ 'type' => 'string', 'locationName' => 'jobType', ],
+                'state' => [ 'type' => 'string', 'locationName' => 'state', ],
+                'baselineId' => [ 'type' => 'string', 'locationName' => 'baselineId', ],
+                'gateId' => [ 'type' => 'string', 'locationName' => 'gateId', ],
+                'gateSummary' => [ 'type' => 'string', 'locationName' => 'gateSummary', ],
+                'baselineScore' => [ 'type' => 'double', 'locationName' => 'baselineScore', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'finishTime' => [ 'type' => 'string', 'locationName' => 'finishTime', ],
+            ],
+        ],
+        'StressUserInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'erp' => [ 'type' => 'string', 'locationName' => 'erp', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'role' => [ 'type' => 'string', 'locationName' => 'role', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+            ],
+        ],
+        'CreateBaselineSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'metrics' => [ 'type' => 'list', 'member' => [ 'shape' => 'BaselineMetric', ], ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+            ],
+        ],
+        'BaselineMetric' => [
+            'type' => 'structure',
+            'members' => [
+                'metricId' => [ 'type' => 'string', 'locationName' => 'metricId', ],
+                'metricName' => [ 'type' => 'string', 'locationName' => 'metricName', ],
+                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'baselineValue' => [ 'type' => 'string', 'locationName' => 'baselineValue', ],
+            ],
+        ],
+        'CaseInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'caseId' => [ 'type' => 'string', 'locationName' => 'caseId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'latestVersion' => [ 'type' => 'string', 'locationName' => 'latestVersion', ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'versions' => [ 'type' => 'list', 'member' => [ 'shape' => 'CaseVersionInfo', ], ],
+            ],
+        ],
+        'JobInstanceInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'instanceName' => [ 'type' => 'string', 'locationName' => 'instanceName', ],
+                'instanceType' => [ 'type' => 'string', 'locationName' => 'instanceType', ],
+                'instanceIp' => [ 'type' => 'string', 'locationName' => 'instanceIp', ],
+                'nodeIp' => [ 'type' => 'string', 'locationName' => 'nodeIp', ],
+                'nodeName' => [ 'type' => 'string', 'locationName' => 'nodeName', ],
+                'state' => [ 'type' => 'string', 'locationName' => 'state', ],
+                'startTime' => [ 'type' => 'string', 'locationName' => 'startTime', ],
+                'endTime' => [ 'type' => 'string', 'locationName' => 'endTime', ],
+                'runningTime' => [ 'type' => 'integer', 'locationName' => 'runningTime', ],
+            ],
+        ],
+        'StressResource' => [
+            'type' => 'structure',
+            'members' => [
+                'nodePoolId' => [ 'type' => 'string', 'locationName' => 'nodePoolId', ],
+                'nodeIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'gpuDeviceModel' => [ 'type' => 'string', 'locationName' => 'gpuDeviceModel', ],
+                'logicAzCode' => [ 'type' => 'string', 'locationName' => 'logicAzCode', ],
+                'hpcClusterName' => [ 'type' => 'string', 'locationName' => 'hpcClusterName', ],
+            ],
+        ],
+        'ScriptVersionSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'sourceType' => [ 'type' => 'string', 'locationName' => 'sourceType', ],
+                'command' => [ 'type' => 'string', 'locationName' => 'command', ],
+                'scriptVariables' => [ 'type' => 'map', 'key' => [ 'type' => 'string', ], 'value' => [ 'type' => 'string', ], ],
+                'versionDesc' => [ 'type' => 'string', 'locationName' => 'versionDesc', ],
+                'storageType' => [ 'type' => 'string', 'locationName' => 'storageType', ],
+                'storageId' => [ 'type' => 'string', 'locationName' => 'storageId', ],
+                'sourcePath' => [ 'type' => 'string', 'locationName' => 'sourcePath', ],
+            ],
+        ],
+        'UpdateBaselineSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'metrics' => [ 'type' => 'list', 'member' => [ 'shape' => 'BaselineMetric', ], ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+            ],
+        ],
+        'NodeQualityCaseHistory' => [
+            'type' => 'structure',
+            'members' => [
+                'stressId' => [ 'type' => 'string', 'locationName' => 'stressId', ],
+                'gateSummary' => [ 'type' => 'string', 'locationName' => 'gateSummary', ],
+                'baselineScore' => [ 'type' => 'double', 'locationName' => 'baselineScore', ],
+                'finishTime' => [ 'type' => 'string', 'locationName' => 'finishTime', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+            ],
+        ],
+        'UpdateStressMetricSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'direction' => [ 'type' => 'string', 'locationName' => 'direction', ],
+                'metricLevel' => [ 'type' => 'string', 'locationName' => 'metricLevel', ],
+                'unit' => [ 'type' => 'string', 'locationName' => 'unit', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'enabled' => [ 'type' => 'integer', 'locationName' => 'enabled', ],
+            ],
+        ],
+        'StressCaseConfig' => [
+            'type' => 'structure',
+            'members' => [
+                'versionDesc' => [ 'type' => 'string', 'locationName' => 'versionDesc', ],
+                'image' =>  [ 'shape' => 'StressImage', ],
+                'model' =>  [ 'shape' => 'StressModel', ],
+                'dataset' =>  [ 'shape' => 'StressDataset', ],
+                'script' =>  [ 'shape' => 'StressScript', ],
+                'quality' =>  [ 'shape' => 'StressQuality', ],
+                'workDir' => [ 'type' => 'string', 'locationName' => 'workDir', ],
+                'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
+            ],
+        ],
+        'NodeStressJobItem' => [
+            'type' => 'structure',
+            'members' => [
+                'stressId' => [ 'type' => 'string', 'locationName' => 'stressId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'gateSummary' => [ 'type' => 'string', 'locationName' => 'gateSummary', ],
+                'baselineScore' => [ 'type' => 'double', 'locationName' => 'baselineScore', ],
+                'finishTime' => [ 'type' => 'string', 'locationName' => 'finishTime', ],
+            ],
+        ],
+        'StressDataset' => [
+            'type' => 'structure',
+            'members' => [
+                'datasetId' => [ 'type' => 'string', 'locationName' => 'datasetId', ],
+                'datasetVersion' => [ 'type' => 'string', 'locationName' => 'datasetVersion', ],
+                'datasetVisibility' => [ 'type' => 'string', 'locationName' => 'datasetVisibility', ],
+                'readonly' => [ 'type' => 'boolean', 'locationName' => 'readonly', ],
+            ],
+        ],
+        'CreateStressMetricSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'metricId' => [ 'type' => 'string', 'locationName' => 'metricId', ],
+                'metricName' => [ 'type' => 'string', 'locationName' => 'metricName', ],
+                'metricLevel' => [ 'type' => 'string', 'locationName' => 'metricLevel', ],
+                'unit' => [ 'type' => 'string', 'locationName' => 'unit', ],
+                'direction' => [ 'type' => 'string', 'locationName' => 'direction', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'enabled' => [ 'type' => 'integer', 'locationName' => 'enabled', ],
+            ],
+        ],
+        'CaseVersionInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'version' => [ 'type' => 'string', 'locationName' => 'version', ],
+                'versionDesc' => [ 'type' => 'string', 'locationName' => 'versionDesc', ],
+                'sourceStressId' => [ 'type' => 'string', 'locationName' => 'sourceStressId', ],
+                'config' =>  [ 'shape' => 'StressCaseConfig', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+            ],
+        ],
+        'StressJobDetail' => [
+            'type' => 'structure',
+            'members' => [
+                'stressId' => [ 'type' => 'string', 'locationName' => 'stressId', ],
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'createMode' => [ 'type' => 'string', 'locationName' => 'createMode', ],
+                'caseId' => [ 'type' => 'string', 'locationName' => 'caseId', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+                'statusMessage' => [ 'type' => 'string', 'locationName' => 'statusMessage', ],
+                'jobId' => [ 'type' => 'string', 'locationName' => 'jobId', ],
+                'jobStatus' => [ 'type' => 'string', 'locationName' => 'jobStatus', ],
+                'resource' =>  [ 'shape' => 'StressResource', ],
+                'storage' =>  [ 'shape' => 'StressStorage', ],
+                'image' =>  [ 'shape' => 'StressImage', ],
+                'model' =>  [ 'shape' => 'StressModel', ],
+                'dataset' =>  [ 'shape' => 'StressDataset', ],
+                'script' =>  [ 'shape' => 'StressScript', ],
+                'quality' =>  [ 'shape' => 'StressQuality', ],
+                'reportId' => [ 'type' => 'string', 'locationName' => 'reportId', ],
+                'reportConclusion' => [ 'type' => 'string', 'locationName' => 'reportConclusion', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'startTime' => [ 'type' => 'string', 'locationName' => 'startTime', ],
+                'endTime' => [ 'type' => 'string', 'locationName' => 'endTime', ],
+            ],
+        ],
+        'StressMetricInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'metricId' => [ 'type' => 'string', 'locationName' => 'metricId', ],
+                'metricName' => [ 'type' => 'string', 'locationName' => 'metricName', ],
+                'metricLevel' => [ 'type' => 'string', 'locationName' => 'metricLevel', ],
+                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'unit' => [ 'type' => 'string', 'locationName' => 'unit', ],
+                'measuredValue' => [ 'type' => 'string', 'locationName' => 'measuredValue', ],
+                'baselineValue' => [ 'type' => 'string', 'locationName' => 'baselineValue', ],
+                'gateResult' => [ 'type' => 'string', 'locationName' => 'gateResult', ],
+            ],
+        ],
+        'CaseSpec' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'accessLevel' => [ 'type' => 'string', 'locationName' => 'accessLevel', ],
+            ],
+        ],
+        'NodeQualityDetail' => [
+            'type' => 'structure',
+            'members' => [
+                'nodeId' => [ 'type' => 'string', 'locationName' => 'nodeId', ],
+                'nodeName' => [ 'type' => 'string', 'locationName' => 'nodeName', ],
+                'nodeIp' => [ 'type' => 'string', 'locationName' => 'nodeIp', ],
+                'gpuDeviceModel' => [ 'type' => 'string', 'locationName' => 'gpuDeviceModel', ],
+                'gpuTotal' => [ 'type' => 'integer', 'locationName' => 'gpuTotal', ],
+                'stressState' => [ 'type' => 'string', 'locationName' => 'stressState', ],
+                'resourceSpec' => [ 'type' => 'string', 'locationName' => 'resourceSpec', ],
+            ],
+        ],
+        'NodeQualityInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'nodeId' => [ 'type' => 'string', 'locationName' => 'nodeId', ],
+                'nodeName' => [ 'type' => 'string', 'locationName' => 'nodeName', ],
+                'nodeIp' => [ 'type' => 'string', 'locationName' => 'nodeIp', ],
+                'nodeType' => [ 'type' => 'string', 'locationName' => 'nodeType', ],
+                'gpuDeviceModel' => [ 'type' => 'string', 'locationName' => 'gpuDeviceModel', ],
+                'gpuTotal' => [ 'type' => 'integer', 'locationName' => 'gpuTotal', ],
+                'stressState' => [ 'type' => 'string', 'locationName' => 'stressState', ],
+                'deliveryState' =>  [ 'shape' => 'NodeQualityState', ],
+                'verifyState' =>  [ 'shape' => 'NodeQualityState', ],
+                'resourceSpec' => [ 'type' => 'string', 'locationName' => 'resourceSpec', ],
+            ],
+        ],
         'BindResourceInfo' => [
             'type' => 'structure',
             'members' => [
@@ -8742,34 +11809,6 @@ return [
                 'resourceIdVal' => [ 'type' => 'string', 'locationName' => 'resourceIdVal', ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
                 'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
-            ],
-        ],
-        'WorkspaceQueueModulePriorityConfig' => [
-            'type' => 'structure',
-            'members' => [
-                'notebook' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
-                'training' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
-                'inference' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
-                'finetune' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
-                'simulation' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
-                'offlineTask' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
-            ],
-        ],
-        'WorkspaceInfoWithRole' => [
-            'type' => 'structure',
-            'members' => [
-                'workspaceName' => [ 'type' => 'string', 'locationName' => 'workspaceName', ],
-                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
-                'workspaceDesc' => [ 'type' => 'string', 'locationName' => 'workspaceDesc', ],
-                'admins' => [ 'type' => 'string', 'locationName' => 'admins', ],
-                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
-                'resourceQueueId' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
-                'createUser' => [ 'type' => 'string', 'locationName' => 'createUser', ],
-                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
-                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
-                'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
-                'role' => [ 'type' => 'string', 'locationName' => 'role', ],
-                'memberRole' => [ 'type' => 'string', 'locationName' => 'memberRole', ],
             ],
         ],
         'UpdateLogConfigs' => [
@@ -8824,40 +11863,10 @@ return [
                 'version' => [ 'type' => 'string', 'locationName' => 'version', ],
             ],
         ],
-        'WorkspaceIdlePolicy' => [
-            'type' => 'structure',
-            'members' => [
-                'maxIdleTimeHour' => [ 'type' => 'integer', 'locationName' => 'maxIdleTimeHour', ],
-                'cpuPercentThreshold' => [ 'type' => 'double', 'locationName' => 'cpuPercentThreshold', ],
-                'gpuPercentThreshold' => [ 'type' => 'double', 'locationName' => 'gpuPercentThreshold', ],
-                'memoryPercentThreshold' => [ 'type' => 'double', 'locationName' => 'memoryPercentThreshold', ],
-                'queueIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
-            ],
-        ],
         'UpdateRuntimePolicy' => [
             'type' => 'structure',
             'members' => [
                 'runtimeHour' => [ 'type' => 'integer', 'locationName' => 'runtimeHour', ],
-                'queueIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
-            ],
-        ],
-        'UpdateQueueModulePriorityConfig' => [
-            'type' => 'structure',
-            'members' => [
-                'notebook' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
-                'training' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
-                'inference' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
-                'finetune' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
-                'simulation' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
-                'offlineTask' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
-            ],
-        ],
-        'WorkspaceMemberQueue' => [
-            'type' => 'structure',
-            'members' => [
-                'memberUser' => [ 'type' => 'string', 'locationName' => 'memberUser', ],
-                'memberRole' => [ 'type' => 'string', 'locationName' => 'memberRole', ],
-                'memberPin' => [ 'type' => 'string', 'locationName' => 'memberPin', ],
                 'queueIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
@@ -8887,13 +11896,6 @@ return [
                 'queueMemberPins' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
-        'CreateLogConfigs' => [
-            'type' => 'structure',
-            'members' => [
-                'updateMethod' => [ 'type' => 'string', 'locationName' => 'updateMethod', ],
-                'logConfigs' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateLogConfigs', ], ],
-            ],
-        ],
         'MemberWorkspace' => [
             'type' => 'structure',
             'members' => [
@@ -8910,6 +11912,87 @@ return [
                 'logtopicUID' => [ 'type' => 'string', 'locationName' => 'logtopicUID', ],
                 'logtopicName' => [ 'type' => 'string', 'locationName' => 'logtopicName', ],
                 'usages' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'QueueWorkspaceInfo' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'workspaceName' => [ 'type' => 'string', 'locationName' => 'workspaceName', ],
+            ],
+        ],
+        'UpdateQueueModulePriorityRule' => [
+            'type' => 'structure',
+            'members' => [
+                'scopeType' => [ 'type' => 'string', 'locationName' => 'scopeType', ],
+                'scopeValue' => [ 'type' => 'string', 'locationName' => 'scopeValue', ],
+                'priority' => [ 'type' => 'integer', 'locationName' => 'priority', ],
+            ],
+        ],
+        'WorkspaceQueueModulePriorityConfig' => [
+            'type' => 'structure',
+            'members' => [
+                'notebook' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
+                'training' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
+                'inference' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
+                'finetune' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
+                'simulation' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
+                'offlineTask' => [ 'type' => 'list', 'member' => [ 'shape' => 'WorkspaceQueueModulePriorityRule', ], ],
+            ],
+        ],
+        'WorkspaceInfoWithRole' => [
+            'type' => 'structure',
+            'members' => [
+                'workspaceName' => [ 'type' => 'string', 'locationName' => 'workspaceName', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'workspaceDesc' => [ 'type' => 'string', 'locationName' => 'workspaceDesc', ],
+                'admins' => [ 'type' => 'string', 'locationName' => 'admins', ],
+                'createTime' => [ 'type' => 'string', 'locationName' => 'createTime', ],
+                'resourceQueueId' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'createUser' => [ 'type' => 'string', 'locationName' => 'createUser', ],
+                'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'updateUser' => [ 'type' => 'string', 'locationName' => 'updateUser', ],
+                'role' => [ 'type' => 'string', 'locationName' => 'role', ],
+                'memberRole' => [ 'type' => 'string', 'locationName' => 'memberRole', ],
+            ],
+        ],
+        'WorkspaceIdlePolicy' => [
+            'type' => 'structure',
+            'members' => [
+                'maxIdleTimeHour' => [ 'type' => 'integer', 'locationName' => 'maxIdleTimeHour', ],
+                'cpuPercentThreshold' => [ 'type' => 'double', 'locationName' => 'cpuPercentThreshold', ],
+                'gpuPercentThreshold' => [ 'type' => 'double', 'locationName' => 'gpuPercentThreshold', ],
+                'memoryPercentThreshold' => [ 'type' => 'double', 'locationName' => 'memoryPercentThreshold', ],
+                'queueIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'UpdateQueueModulePriorityConfig' => [
+            'type' => 'structure',
+            'members' => [
+                'notebook' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
+                'training' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
+                'inference' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
+                'finetune' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
+                'simulation' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
+                'offlineTask' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateQueueModulePriorityRule', ], ],
+            ],
+        ],
+        'WorkspaceMemberQueue' => [
+            'type' => 'structure',
+            'members' => [
+                'memberUser' => [ 'type' => 'string', 'locationName' => 'memberUser', ],
+                'memberRole' => [ 'type' => 'string', 'locationName' => 'memberRole', ],
+                'memberPin' => [ 'type' => 'string', 'locationName' => 'memberPin', ],
+                'queueIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'CreateLogConfigs' => [
+            'type' => 'structure',
+            'members' => [
+                'updateMethod' => [ 'type' => 'string', 'locationName' => 'updateMethod', ],
+                'logConfigs' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateLogConfigs', ], ],
             ],
         ],
         'WorkspaceRuntimePolicy' => [
@@ -8935,6 +12018,10 @@ return [
                 'queueModules' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
                 'allMemberSupported' => [ 'type' => 'boolean', 'locationName' => 'allMemberSupported', ],
                 'queueMemberPins' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'queueType' => [ 'type' => 'string', 'locationName' => 'queueType', ],
+                'specCategory' => [ 'type' => 'string', 'locationName' => 'specCategory', ],
+                'logicAz' => [ 'type' => 'string', 'locationName' => 'logicAz', ],
+                'physicalCluster' => [ 'type' => 'string', 'locationName' => 'physicalCluster', ],
             ],
         ],
         'UpdateShutdownPolicy' => [
@@ -8964,12 +12051,88 @@ return [
                 'logConfigs' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateLogConfigs', ], ],
             ],
         ],
-        'UpdateQueueModulePriorityRule' => [
+        'GetQuickStartTemplateResponseShape' => [
             'type' => 'structure',
             'members' => [
-                'scopeType' => [ 'type' => 'string', 'locationName' => 'scopeType', ],
-                'scopeValue' => [ 'type' => 'string', 'locationName' => 'scopeValue', ],
-                'priority' => [ 'type' => 'integer', 'locationName' => 'priority', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'GetQuickStartTemplateResultShape', ],
+            ],
+        ],
+        'GetQuickStartCatalogRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+            ],
+        ],
+        'DescribeQuickStartTemplatesResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'totalCount' => [ 'type' => 'long', 'locationName' => 'totalCount', ],
+                'templates' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartTemplateBrief', ], ],
+            ],
+        ],
+        'DescribeQuickStartTemplatesResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'DescribeQuickStartTemplatesResultShape', ],
+            ],
+        ],
+        'GetQuickStartTemplateResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'summary' => [ 'type' => 'string', 'locationName' => 'summary', ],
+                'logoUrl' => [ 'type' => 'string', 'locationName' => 'logoUrl', ],
+                'updateTime' => [ 'type' => 'string', 'locationName' => 'updateTime', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'apiAction' => [ 'type' => 'string', 'locationName' => 'apiAction', ],
+                'fixedParams' => [ 'type' => 'string', 'locationName' => 'fixedParams', ],
+                'customParams' => [ 'type' => 'string', 'locationName' => 'customParams', ],
+                'templateId' => [ 'type' => 'string', 'locationName' => 'templateId', ],
+                'configVersion' => [ 'type' => 'long', 'locationName' => 'configVersion', ],
+                'taskType' =>  [ 'shape' => 'QuickStartOptionDisplay', ],
+                'framework' =>  [ 'shape' => 'QuickStartOptionDisplay', ],
+                'models' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+                'gpuTypes' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+                'recommendTagOptions' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+                'otherTagOptions' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOptionDisplay', ], ],
+            ],
+        ],
+        'DescribeQuickStartTemplatesRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'keyword' => [ 'type' => 'string', 'locationName' => 'keyword', ],
+                'taskTypeId' => [ 'type' => 'string', 'locationName' => 'taskTypeId', ],
+                'modelIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'frameworkId' => [ 'type' => 'string', 'locationName' => 'frameworkId', ],
+                'gpuTypeIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'shortcutOptionId' => [ 'type' => 'string', 'locationName' => 'shortcutOptionId', ],
+                'pageNumber' => [ 'type' => 'integer', 'locationName' => 'pageNumber', ],
+                'pageSize' => [ 'type' => 'integer', 'locationName' => 'pageSize', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+            ],
+        ],
+        'GetQuickStartCatalogResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'options' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartOption', ], ],
+                'shortcutTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'QuickStartShortcutTag', ], ],
+            ],
+        ],
+        'GetQuickStartTemplateRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'templateId' => [ 'type' => 'string', 'locationName' => 'templateId', ],
+            ],
+        ],
+        'GetQuickStartCatalogResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'GetQuickStartCatalogResultShape', ],
             ],
         ],
         'AdminDescribeAccountMembersResponseShape' => [
@@ -9354,6 +12517,7 @@ return [
         'DescribeProfilingTaskRequestShape' => [
             'type' => 'structure',
             'members' => [
+                'needPage' => [ 'type' => 'boolean', 'locationName' => 'needPage', ],
                 'pageNumber' => [ 'type' => 'integer', 'locationName' => 'pageNumber', ],
                 'pageSize' => [ 'type' => 'integer', 'locationName' => 'pageSize', ],
                 'filters' => [ 'type' => 'list', 'member' => [ 'shape' => 'Filter', ], ],
@@ -9447,6 +12611,12 @@ return [
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
                 'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
                 'jobId' => [ 'type' => 'string', 'locationName' => 'jobId', ],
+            ],
+        ],
+        'CreateAiAnalysisResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
             ],
         ],
         'DownloadProfilingTaskResponseShape' => [
@@ -9569,6 +12739,15 @@ return [
             'type' => 'structure',
             'members' => [
                 'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'CreateAiAnalysisRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'jobId' => [ 'type' => 'string', 'locationName' => 'jobId', ],
+                'profilingId' => [ 'type' => 'string', 'locationName' => 'profilingId', ],
             ],
         ],
         'GetJobEventsResponseShape' => [
@@ -9739,6 +12918,13 @@ return [
                 'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
                 'jobId' => [ 'type' => 'string', 'locationName' => 'jobId', ],
                 'profilingId' => [ 'type' => 'string', 'locationName' => 'profilingId', ],
+            ],
+        ],
+        'CreateAiAnalysisResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'CreateAiAnalysisResultShape', ],
             ],
         ],
         'CreateModelExportResultShape' => [
@@ -10476,6 +13662,16 @@ return [
                 'inferenceId' => [ 'type' => 'string', 'locationName' => 'inferenceId', ],
             ],
         ],
+        'ScaleInferenceRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'scaleSpec' =>  [ 'shape' => 'ScaleInfo', ],
+                'scaleSms' =>  [ 'shape' => 'ScaleSms', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'inferenceId' => [ 'type' => 'string', 'locationName' => 'inferenceId', ],
+            ],
+        ],
         'DescribeInferenceRequestShape' => [
             'type' => 'structure',
             'members' => [
@@ -10527,6 +13723,7 @@ return [
                 'scaleType' => [ 'type' => 'string', 'locationName' => 'scaleType', ],
                 'autoScale' =>  [ 'shape' => 'AutoScale', ],
                 'cronScale' => [ 'type' => 'list', 'member' => [ 'shape' => 'CronScale', ], ],
+                'resourceReservation' =>  [ 'shape' => 'ResourceReservation', ],
             ],
         ],
         'UpdateInferenceScaleResultShape' => [
@@ -10574,6 +13771,17 @@ return [
             'type' => 'structure',
             'members' => [
                 'inferenceId' => [ 'type' => 'string', 'locationName' => 'inferenceId', ],
+                'purchaseId' => [ 'type' => 'string', 'locationName' => 'purchaseId', ],
+                'gatewayResourceId' => [ 'type' => 'string', 'locationName' => 'gatewayResourceId', ],
+                'purchaseState' => [ 'type' => 'string', 'locationName' => 'purchaseState', ],
+                'buyId' => [ 'type' => 'string', 'locationName' => 'buyId', ],
+                'orderNo' => [ 'type' => 'string', 'locationName' => 'orderNo', ],
+            ],
+        ],
+        'ScaleInferenceResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'result' =>  [ 'shape' => 'ScaleInferenceResultShape', ],
             ],
         ],
         'DescribeInferencesRequestShape' => [
@@ -10685,6 +13893,7 @@ return [
                 'schedulePriority' =>  [ 'shape' => 'SchedulePriority', ],
                 'resourceGroupInfo' =>  [ 'shape' => 'ResourceGroupInfo', ],
                 'rolloutInfo' =>  [ 'shape' => 'RolloutInfo', ],
+                'scaleSms' =>  [ 'shape' => 'ScaleSmsStatus', ],
             ],
         ],
         'DescribeInferencePodsResponseShape' => [
@@ -10916,6 +14125,12 @@ return [
                 'totalCount' => [ 'type' => 'integer', 'locationName' => 'totalCount', ],
             ],
         ],
+        'ScaleInferenceResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
         'CreateInferenceScaleRequestShape' => [
             'type' => 'structure',
             'members' => [
@@ -11025,6 +14240,12 @@ return [
                 'chargeDuration' =>  [ 'shape' => 'ChargeDuration', ],
             ],
         ],
+        'ClusterVersionsResult' => [
+            'type' => 'structure',
+            'members' => [
+                'versions' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
         'PatchClusterNodeLabelsRequest' => [
             'type' => 'structure',
             'members' => [
@@ -11098,6 +14319,209 @@ return [
                 'orderType' => [ 'type' => 'string', 'locationName' => 'orderType', ],
             ],
         ],
+        'DescribeResourceAffiliationsRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'resourceType' => [ 'type' => 'string', 'locationName' => 'resourceType', ],
+                'resources' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'includeRelated' => [ 'type' => 'boolean', 'locationName' => 'includeRelated', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+            ],
+        ],
+        'DescribeNodeCreationDiagnosisResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'result' =>  [ 'shape' => 'DescribeNodeCreationDiagnosisResultShape', ],
+                'error' =>  [ 'shape' => 'DescribeNodeCreationDiagnosisResultShape', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'DescribePodSchedulingDiagnosisRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'refresh' => [ 'type' => 'boolean', 'locationName' => 'refresh', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'podId' => [ 'type' => 'string', 'locationName' => 'podId', ],
+            ],
+        ],
+        'DescribeNodeRuntimeDiagnosisResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'diagnosisId' => [ 'type' => 'string', 'locationName' => 'diagnosisId', ],
+                'scene' => [ 'type' => 'string', 'locationName' => 'scene', ],
+                'target' =>  [ 'shape' => 'DiagnosisTarget', ],
+                'readyStatus' => [ 'type' => 'string', 'locationName' => 'readyStatus', ],
+                'schedulable' => [ 'type' => 'boolean', 'locationName' => 'schedulable', ],
+                'schedulingStatus' => [ 'type' => 'string', 'locationName' => 'schedulingStatus', ],
+                'faultStatus' => [ 'type' => 'integer', 'locationName' => 'faultStatus', ],
+                'unhealthReason' => [ 'type' => 'string', 'locationName' => 'unhealthReason', ],
+                'updatedAt' => [ 'type' => 'long', 'locationName' => 'updatedAt', ],
+                'runningPodCount' => [ 'type' => 'integer', 'locationName' => 'runningPodCount', ],
+                'fromCache' => [ 'type' => 'boolean', 'locationName' => 'fromCache', ],
+                'dataSources' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisDataSource', ], ],
+                'faults' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisFault', ], ],
+            ],
+        ],
+        'DescribePodRuntimeDiagnosisResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'result' =>  [ 'shape' => 'DescribePodRuntimeDiagnosisResultShape', ],
+                'error' =>  [ 'shape' => 'DescribePodRuntimeDiagnosisResultShape', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'DescribeNodeRuntimeDiagnosisResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'result' =>  [ 'shape' => 'DescribeNodeRuntimeDiagnosisResultShape', ],
+                'error' =>  [ 'shape' => 'DescribeNodeRuntimeDiagnosisResultShape', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'DiagnosisResult' => [
+            'type' => 'structure',
+            'members' => [
+                'provider' => [ 'type' => 'string', 'locationName' => 'provider', ],
+                'content' => [ 'type' => 'object', 'locationName' => 'content', ],
+                'format' => [ 'type' => 'string', 'locationName' => 'format', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'timestamp' => [ 'type' => 'long', 'locationName' => 'timestamp', ],
+            ],
+        ],
+        'DescribePodRuntimeDiagnosisRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'eventLimit' => [ 'type' => 'integer', 'locationName' => 'eventLimit', ],
+                'refresh' => [ 'type' => 'boolean', 'locationName' => 'refresh', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'podId' => [ 'type' => 'string', 'locationName' => 'podId', ],
+            ],
+        ],
+        'DescribeNodePoolCreationDiagnosisResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'result' =>  [ 'shape' => 'DescribeNodePoolCreationDiagnosisResultShape', ],
+                'error' =>  [ 'shape' => 'DescribeNodePoolCreationDiagnosisResultShape', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'DescribeNodeRuntimeDiagnosisRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'refresh' => [ 'type' => 'boolean', 'locationName' => 'refresh', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'nodeId' => [ 'type' => 'string', 'locationName' => 'nodeId', ],
+            ],
+        ],
+        'DescribePodSchedulingDiagnosisResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'diagnosisId' => [ 'type' => 'string', 'locationName' => 'diagnosisId', ],
+                'scene' => [ 'type' => 'string', 'locationName' => 'scene', ],
+                'target' =>  [ 'shape' => 'DiagnosisTarget', ],
+                'providerResult' =>  [ 'shape' => 'DiagnosisResult', ],
+                'dataSources' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisDataSource', ], ],
+                'fromCache' => [ 'type' => 'boolean', 'locationName' => 'fromCache', ],
+            ],
+        ],
+        'DescribeNodePoolCreationDiagnosisResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'diagnosisId' => [ 'type' => 'string', 'locationName' => 'diagnosisId', ],
+                'scene' => [ 'type' => 'string', 'locationName' => 'scene', ],
+                'target' =>  [ 'shape' => 'DiagnosisTarget', ],
+                'providerResult' =>  [ 'shape' => 'DiagnosisResult', ],
+                'fromCache' => [ 'type' => 'boolean', 'locationName' => 'fromCache', ],
+                'dataSources' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisDataSource', ], ],
+            ],
+        ],
+        'DescribeNodeCreationDiagnosisResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'diagnosisId' => [ 'type' => 'string', 'locationName' => 'diagnosisId', ],
+                'scene' => [ 'type' => 'string', 'locationName' => 'scene', ],
+                'target' =>  [ 'shape' => 'DiagnosisTarget', ],
+                'providerResult' =>  [ 'shape' => 'DiagnosisResult', ],
+                'fromCache' => [ 'type' => 'boolean', 'locationName' => 'fromCache', ],
+                'dataSources' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisDataSource', ], ],
+            ],
+        ],
+        'DescribeNodePoolCreationDiagnosisRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'refresh' => [ 'type' => 'boolean', 'locationName' => 'refresh', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'nodePoolId' => [ 'type' => 'string', 'locationName' => 'nodePoolId', ],
+            ],
+        ],
+        'DescribePodSchedulingDiagnosisResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'result' =>  [ 'shape' => 'DescribePodSchedulingDiagnosisResultShape', ],
+                'error' =>  [ 'shape' => 'DescribePodSchedulingDiagnosisResultShape', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'DescribePodRuntimeDiagnosisResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'diagnosisId' => [ 'type' => 'string', 'locationName' => 'diagnosisId', ],
+                'scene' => [ 'type' => 'string', 'locationName' => 'scene', ],
+                'target' =>  [ 'shape' => 'DiagnosisTarget', ],
+                'podInfo' =>  [ 'shape' => 'PodRuntimeInfo', ],
+                'dataSources' => [ 'type' => 'list', 'member' => [ 'shape' => 'DiagnosisDataSource', ], ],
+                'events' => [ 'type' => 'list', 'member' => [ 'shape' => 'PodDiagnosisEvent', ], ],
+                'eventsTotal' => [ 'type' => 'integer', 'locationName' => 'eventsTotal', ],
+                'eventsTruncated' => [ 'type' => 'boolean', 'locationName' => 'eventsTruncated', ],
+                'fromCache' => [ 'type' => 'boolean', 'locationName' => 'fromCache', ],
+            ],
+        ],
+        'DescribeNodeCreationDiagnosisRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'refresh' => [ 'type' => 'boolean', 'locationName' => 'refresh', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'nodeId' => [ 'type' => 'string', 'locationName' => 'nodeId', ],
+            ],
+        ],
+        'DescribeResourceAffiliationsResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'result' =>  [ 'shape' => 'DescribeResourceAffiliationsResultShape', ],
+                'error' =>  [ 'shape' => 'DescribeResourceAffiliationsResultShape', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'DescribeResourceAffiliationsResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'data' => [ 'type' => 'list', 'member' => [ 'shape' => 'ResourceAffiliation', ], ],
+                'total' => [ 'type' => 'integer', 'locationName' => 'total', ],
+            ],
+        ],
+        'FaultCatalogListResult' => [
+            'type' => 'structure',
+            'members' => [
+                'data' => [ 'type' => 'list', 'member' => [ 'shape' => 'FaultCatalogItem', ], ],
+                'total' => [ 'type' => 'long', 'locationName' => 'total', ],
+                'totalCount' => [ 'type' => 'long', 'locationName' => 'totalCount', ],
+            ],
+        ],
+        'FaultCloseResult' => [
+            'type' => 'structure',
+            'members' => [
+                'affected' => [ 'type' => 'integer', 'locationName' => 'affected', ],
+            ],
+        ],
+        'FaultTicketResult' => [
+            'type' => 'structure',
+            'members' => [
+                'ticketId' => [ 'type' => 'string', 'locationName' => 'ticketId', ],
+                'affected' => [ 'type' => 'integer', 'locationName' => 'affected', ],
+            ],
+        ],
         'JpfsAzMappingResult' => [
             'type' => 'structure',
             'members' => [
@@ -11111,6 +14535,17 @@ return [
                 'totalCount' => [ 'type' => 'integer', 'locationName' => 'totalCount', ],
             ],
         ],
+        'ExtendJpfsResult' => [
+            'type' => 'structure',
+            'members' => [
+                'buyId' => [ 'type' => 'string', 'locationName' => 'buyId', ],
+                'resizeId' => [ 'type' => 'string', 'locationName' => 'resizeId', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+                'currentCapacity' => [ 'type' => 'integer', 'locationName' => 'currentCapacity', ],
+                'targetCapacity' => [ 'type' => 'integer', 'locationName' => 'targetCapacity', ],
+                'status' => [ 'type' => 'string', 'locationName' => 'status', ],
+            ],
+        ],
         'CreateJpfsBuyRequest' => [
             'type' => 'structure',
             'members' => [
@@ -11120,6 +14555,8 @@ return [
                 'az' => [ 'type' => 'string', 'locationName' => 'az', ],
                 'edge' => [ 'type' => 'boolean', 'locationName' => 'edge', ],
                 'spec' =>  [ 'shape' => 'JpfsSpec', ],
+                'chargeType' => [ 'type' => 'string', 'locationName' => 'chargeType', ],
+                'billingSpec' =>  [ 'shape' => 'JpfsBillingSpec', ],
                 'timeUnit' => [ 'type' => 'string', 'locationName' => 'timeUnit', ],
                 'timeCount' => [ 'type' => 'integer', 'locationName' => 'timeCount', ],
                 'autoRenew' => [ 'type' => 'boolean', 'locationName' => 'autoRenew', ],
@@ -11146,6 +14583,13 @@ return [
             'members' => [
                 'buyId' => [ 'type' => 'string', 'locationName' => 'buyId', ],
                 'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+            ],
+        ],
+        'ExtendJpfsRequest' => [
+            'type' => 'structure',
+            'members' => [
+                'targetCapacity' => [ 'type' => 'integer', 'locationName' => 'targetCapacity', ],
+                'returnUrl' => [ 'type' => 'string', 'locationName' => 'returnUrl', ],
             ],
         ],
         'RenewalTempOrderResult' => [
@@ -11247,6 +14691,7 @@ return [
                 'pin' => [ 'type' => 'string', 'locationName' => 'pin', ],
                 'unhealthReasons' => [ 'type' => 'list', 'member' => [ 'shape' => 'UnHealthReason', ], ],
                 'realTimeResourceStatistics' => [ 'type' => 'list', 'member' => [ 'shape' => 'RealTimeResourceStatisticsItem', ], ],
+                'hasSystemComponent' => [ 'type' => 'boolean', 'locationName' => 'hasSystemComponent', ],
             ],
         ],
         'StopNodeRequestShape' => [
@@ -11454,6 +14899,12 @@ return [
                 'returnUrl' => [ 'type' => 'string', 'locationName' => 'returnUrl', ],
             ],
         ],
+        'NodePoolAvailableResourceResult' => [
+            'type' => 'structure',
+            'members' => [
+                'nodePools' => [ 'type' => 'list', 'member' => [ 'shape' => 'NodePoolAvailableResource', ], ],
+            ],
+        ],
         'SchedulingPolicyResult' => [
             'type' => 'structure',
             'members' => [
@@ -11624,6 +15075,9 @@ return [
                 'desc' => [ 'type' => 'string', 'locationName' => 'desc', ],
                 'gpuQuotas' => [ 'type' => 'list', 'member' => [ 'shape' => 'GpuQuota', ], ],
                 'cpuQuota' =>  [ 'shape' => 'CpuQuota', ],
+                'dequeueStrategy' => [ 'type' => 'string', 'locationName' => 'dequeueStrategy', ],
+                'idleResourceSharingMode' => [ 'type' => 'string', 'locationName' => 'idleResourceSharingMode', ],
+                'dynamicDeserved' => [ 'type' => 'boolean', 'locationName' => 'dynamicDeserved', ],
                 'taskPriority' => [ 'type' => 'boolean', 'locationName' => 'taskPriority', ],
                 'taskPreempt' => [ 'type' => 'boolean', 'locationName' => 'taskPreempt', ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
@@ -11663,6 +15117,9 @@ return [
                 'desc' => [ 'type' => 'string', 'locationName' => 'desc', ],
                 'gpuQuotas' => [ 'type' => 'list', 'member' => [ 'shape' => 'GpuQuota', ], ],
                 'cpuQuota' =>  [ 'shape' => 'CpuQuota', ],
+                'dequeueStrategy' => [ 'type' => 'string', 'locationName' => 'dequeueStrategy', ],
+                'idleResourceSharingMode' => [ 'type' => 'string', 'locationName' => 'idleResourceSharingMode', ],
+                'dynamicDeserved' => [ 'type' => 'boolean', 'locationName' => 'dynamicDeserved', ],
                 'taskPriority' => [ 'type' => 'boolean', 'locationName' => 'taskPriority', ],
                 'taskPreempt' => [ 'type' => 'boolean', 'locationName' => 'taskPreempt', ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
@@ -11697,6 +15154,9 @@ return [
                 'msg' => [ 'type' => 'string', 'locationName' => 'msg', ],
                 'enable' => [ 'type' => 'boolean', 'locationName' => 'enable', ],
                 'priority' => [ 'type' => 'boolean', 'locationName' => 'priority', ],
+                'dequeueStrategy' => [ 'type' => 'string', 'locationName' => 'dequeueStrategy', ],
+                'idleResourceSharingMode' => [ 'type' => 'string', 'locationName' => 'idleResourceSharingMode', ],
+                'dynamicDeserved' => [ 'type' => 'boolean', 'locationName' => 'dynamicDeserved', ],
                 'taskPriority' => [ 'type' => 'boolean', 'locationName' => 'taskPriority', ],
                 'taskPreempt' => [ 'type' => 'boolean', 'locationName' => 'taskPreempt', ],
                 'createTime' => [ 'type' => 'long', 'locationName' => 'createTime', ],
@@ -12004,24 +15464,12 @@ return [
                 'result' =>  [ 'shape' => 'GetNotebookSshPublicKeysResultShape', ],
             ],
         ],
-        'DescribeNotebookResponseShape' => [
-            'type' => 'structure',
-            'members' => [
-                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
-                'result' =>  [ 'shape' => 'DescribeNotebookResultShape', ],
-            ],
-        ],
         'DeleteNotebookRequestShape' => [
             'type' => 'structure',
             'members' => [
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
                 'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
                 'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
-            ],
-        ],
-        'StopNotebookResultShape' => [
-            'type' => 'structure',
-            'members' => [
             ],
         ],
         'CreateNotebookLogCollectConfigResponseShape' => [
@@ -12036,40 +15484,19 @@ return [
                 'publicKeys' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
             ],
         ],
-        'StopNotebookResponseShape' => [
-            'type' => 'structure',
-            'members' => [
-                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
-            ],
-        ],
         'CreateNotebookRequestShape' => [
             'type' => 'structure',
             'members' => [
                 'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
                 'notebookSpec' =>  [ 'shape' => 'NotebookSpec', ],
-                'chargeSpec' =>  [ 'shape' => 'ChargeSpec', ],
                 'logCollectConfig' =>  [ 'shape' => 'LogCollectConfig', ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
                 'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
             ],
         ],
-        'DeleteNotebookResultShape' => [
-            'type' => 'structure',
-            'members' => [
-            ],
-        ],
         'StopNotebookRequestShape' => [
             'type' => 'structure',
             'members' => [
-                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
-                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
-                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
-            ],
-        ],
-        'UpdateNotebookTaskPriorityRequestShape' => [
-            'type' => 'structure',
-            'members' => [
-                'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
                 'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
                 'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
@@ -12084,16 +15511,171 @@ return [
                 'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
             ],
         ],
-        'ChargeSpec' => [
+        'UpdateResourcePropertiesResponseShape' => [
             'type' => 'structure',
             'members' => [
-                'chargeMode' => [ 'type' => 'string', 'locationName' => 'chargeMode', ],
-                'chargeUnit' => [ 'type' => 'string', 'locationName' => 'chargeUnit', ],
-                'chargeDuration' => [ 'type' => 'integer', 'locationName' => 'chargeDuration', ],
-                'autoRenew' => [ 'type' => 'boolean', 'locationName' => 'autoRenew', ],
-                'autoChangeChargeMode' => [ 'type' => 'boolean', 'locationName' => 'autoChangeChargeMode', ],
-                'autoChangeChargeModeDate' => [ 'type' => 'string', 'locationName' => 'autoChangeChargeModeDate', ],
-                'buyScenario' => [ 'type' => 'string', 'locationName' => 'buyScenario', ],
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'DescribeImageTasksResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'imageTasks' => [ 'type' => 'list', 'member' => [ 'shape' => 'ImageTask', ], ],
+                'totalCount' => [ 'type' => 'double', 'locationName' => 'totalCount', ],
+            ],
+        ],
+        'CreateNotebookResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
+            ],
+        ],
+        'DeleteNotebookLogCollectConfigResultShape' => [
+            'type' => 'structure',
+            'members' => [
+            ],
+        ],
+        'DeleteNotebookLogCollectConfigRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
+            ],
+        ],
+        'SaveImageResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'taskId' => [ 'type' => 'string', 'locationName' => 'taskId', ],
+            ],
+        ],
+        'StartNotebookRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'workloadSpec' =>  [ 'shape' => 'WorkloadSpec', ],
+                'lbSpec' =>  [ 'shape' => 'LbSpec', ],
+                'removeLb' => [ 'type' => 'boolean', 'locationName' => 'removeLb', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
+            ],
+        ],
+        'CreateNotebookResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'CreateNotebookResultShape', ],
+            ],
+        ],
+        'UpdateNotebookResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'DescribeNotebooksResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'DescribeNotebooksResultShape', ],
+            ],
+        ],
+        'GetNotebookSshPublicKeysRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
+            ],
+        ],
+        'DescribeImageTasksRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'pageNumber' => [ 'type' => 'integer', 'locationName' => 'pageNumber', ],
+                'pageSize' => [ 'type' => 'integer', 'locationName' => 'pageSize', ],
+                'filters' => [ 'type' => 'list', 'member' => [ 'shape' => 'Filter', ], ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
+            ],
+        ],
+        'DeleteNotebookResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'GetNotebookPodsRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
+            ],
+        ],
+        'SaveImageResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'SaveImageResultShape', ],
+            ],
+        ],
+        'DescribeNotebookCountResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'DescribeNotebookCountResultShape', ],
+            ],
+        ],
+        'DeleteImageTaskResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'GetNotebookPodsResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'pods' => [ 'type' => 'list', 'member' => [ 'shape' => 'NotebookPod', ], ],
+            ],
+        ],
+        'GetNotebookEventsResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'GetNotebookEventsResultShape', ],
+            ],
+        ],
+        'DescribeNotebookResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'DescribeNotebookResultShape', ],
+            ],
+        ],
+        'StopNotebookResultShape' => [
+            'type' => 'structure',
+            'members' => [
+            ],
+        ],
+        'StopNotebookResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'DeleteNotebookResultShape' => [
+            'type' => 'structure',
+            'members' => [
+            ],
+        ],
+        'UpdateNotebookTaskPriorityRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'taskPriority' => [ 'type' => 'integer', 'locationName' => 'taskPriority', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
             ],
         ],
         'SaveImageRequestShape' => [
@@ -12104,12 +15686,6 @@ return [
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
                 'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
                 'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
-            ],
-        ],
-        'UpdateResourcePropertiesResponseShape' => [
-            'type' => 'structure',
-            'members' => [
-                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
             ],
         ],
         'DescribeImageTasksResponseShape' => [
@@ -12144,44 +15720,12 @@ return [
                 'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
             ],
         ],
-        'DescribeImageTasksResultShape' => [
-            'type' => 'structure',
-            'members' => [
-                'imageTasks' => [ 'type' => 'list', 'member' => [ 'shape' => 'ImageTask', ], ],
-                'totalCount' => [ 'type' => 'double', 'locationName' => 'totalCount', ],
-            ],
-        ],
-        'CreateNotebookResultShape' => [
-            'type' => 'structure',
-            'members' => [
-                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
-            ],
-        ],
-        'DeleteNotebookLogCollectConfigResultShape' => [
-            'type' => 'structure',
-            'members' => [
-            ],
-        ],
-        'DeleteNotebookLogCollectConfigRequestShape' => [
-            'type' => 'structure',
-            'members' => [
-                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
-                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
-                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
-            ],
-        ],
         'DeleteImageTaskRequestShape' => [
             'type' => 'structure',
             'members' => [
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
                 'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
                 'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
-                'taskId' => [ 'type' => 'string', 'locationName' => 'taskId', ],
-            ],
-        ],
-        'SaveImageResultShape' => [
-            'type' => 'structure',
-            'members' => [
                 'taskId' => [ 'type' => 'string', 'locationName' => 'taskId', ],
             ],
         ],
@@ -12198,6 +15742,7 @@ return [
                 'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
                 'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
                 'internetEgress' =>  [ 'shape' => 'InternetEgressInfo', ],
+                'userNotifyConfig' => [ 'type' => 'list', 'member' => [ 'shape' => 'UpdateNotebookUserNotifyConfig', ], ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
                 'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
                 'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
@@ -12211,17 +15756,6 @@ return [
                 'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
             ],
         ],
-        'StartNotebookRequestShape' => [
-            'type' => 'structure',
-            'members' => [
-                'workloadSpec' =>  [ 'shape' => 'WorkloadSpec', ],
-                'lbSpec' =>  [ 'shape' => 'LbSpec', ],
-                'removeLb' => [ 'type' => 'boolean', 'locationName' => 'removeLb', ],
-                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
-                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
-                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
-            ],
-        ],
         'UpdateResourcePropertiesResultShape' => [
             'type' => 'structure',
             'members' => [
@@ -12230,13 +15764,6 @@ return [
         'UpdateNotebookTaskPriorityResultShape' => [
             'type' => 'structure',
             'members' => [
-            ],
-        ],
-        'CreateNotebookResponseShape' => [
-            'type' => 'structure',
-            'members' => [
-                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
-                'result' =>  [ 'shape' => 'CreateNotebookResultShape', ],
             ],
         ],
         'GetNotebookEventsRequestShape' => [
@@ -12260,12 +15787,6 @@ return [
                 'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
             ],
         ],
-        'UpdateNotebookResponseShape' => [
-            'type' => 'structure',
-            'members' => [
-                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
-            ],
-        ],
         'StartNotebookResponseShape' => [
             'type' => 'structure',
             'members' => [
@@ -12284,41 +15805,9 @@ return [
                 'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
             ],
         ],
-        'DescribeNotebooksResponseShape' => [
-            'type' => 'structure',
-            'members' => [
-                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
-                'result' =>  [ 'shape' => 'DescribeNotebooksResultShape', ],
-            ],
-        ],
-        'GetNotebookSshPublicKeysRequestShape' => [
-            'type' => 'structure',
-            'members' => [
-                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
-                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
-                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
-            ],
-        ],
         'StartNotebookResultShape' => [
             'type' => 'structure',
             'members' => [
-            ],
-        ],
-        'DescribeImageTasksRequestShape' => [
-            'type' => 'structure',
-            'members' => [
-                'pageNumber' => [ 'type' => 'integer', 'locationName' => 'pageNumber', ],
-                'pageSize' => [ 'type' => 'integer', 'locationName' => 'pageSize', ],
-                'filters' => [ 'type' => 'list', 'member' => [ 'shape' => 'Filter', ], ],
-                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
-                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
-                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
-            ],
-        ],
-        'DeleteNotebookResponseShape' => [
-            'type' => 'structure',
-            'members' => [
-                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
             ],
         ],
         'DescribeNotebooksRequestShape' => [
@@ -12353,50 +15842,9 @@ return [
                 'result' =>  [ 'shape' => 'GetNotebookPodsResultShape', ],
             ],
         ],
-        'GetNotebookPodsRequestShape' => [
-            'type' => 'structure',
-            'members' => [
-                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
-                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
-                'notebookId' => [ 'type' => 'string', 'locationName' => 'notebookId', ],
-            ],
-        ],
-        'SaveImageResponseShape' => [
-            'type' => 'structure',
-            'members' => [
-                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
-                'result' =>  [ 'shape' => 'SaveImageResultShape', ],
-            ],
-        ],
         'UpdateNotebookResultShape' => [
             'type' => 'structure',
             'members' => [
-            ],
-        ],
-        'DescribeNotebookCountResponseShape' => [
-            'type' => 'structure',
-            'members' => [
-                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
-                'result' =>  [ 'shape' => 'DescribeNotebookCountResultShape', ],
-            ],
-        ],
-        'DeleteImageTaskResponseShape' => [
-            'type' => 'structure',
-            'members' => [
-                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
-            ],
-        ],
-        'GetNotebookPodsResultShape' => [
-            'type' => 'structure',
-            'members' => [
-                'pods' => [ 'type' => 'list', 'member' => [ 'shape' => 'NotebookPod', ], ],
-            ],
-        ],
-        'GetNotebookEventsResponseShape' => [
-            'type' => 'structure',
-            'members' => [
-                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
-                'result' =>  [ 'shape' => 'GetNotebookEventsResultShape', ],
             ],
         ],
         'AdminDescribeNotebookCountRequestShape' => [
@@ -12446,15 +15894,310 @@ return [
                 'result' =>  [ 'shape' => 'AdminDescribeNotebookCountResultShape', ],
             ],
         ],
-        'DescribeFlavorDetailsRequestShape' => [
+        'CreateOfflineInferenceRequestShape' => [
             'type' => 'structure',
             'members' => [
-                'flavorIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
-                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
-                'gpuDeviceName' => [ 'type' => 'string', 'locationName' => 'gpuDeviceName', ],
-                'rdma' => [ 'type' => 'boolean', 'locationName' => 'rdma', ],
-                'allowInternet' => [ 'type' => 'boolean', 'locationName' => 'allowInternet', ],
+                'clientToken' => [ 'type' => 'string', 'locationName' => 'clientToken', ],
+                'dryRun' => [ 'type' => 'boolean', 'locationName' => 'dryRun', ],
+                'offlineInferenceSpec' =>  [ 'shape' => 'OfflineInferenceSpec', ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+            ],
+        ],
+        'UpdateOfflineInferenceResourceRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'resource' =>  [ 'shape' => 'OfflineInferenceResourceSpec', ],
+                'systemPrompt' => [ 'type' => 'string', 'locationName' => 'systemPrompt', ],
+                'sortWindowSize' => [ 'type' => 'integer', 'locationName' => 'sortWindowSize', ],
+                'overrideNumBlocks' => [ 'type' => 'integer', 'locationName' => 'overrideNumBlocks', ],
+                'targetMaxBlockSize' => [ 'type' => 'integer', 'locationName' => 'targetMaxBlockSize', ],
+                'rayParams' =>  [ 'shape' => 'OfflineInferenceRayParams', ],
+                'inferParams' =>  [ 'shape' => 'OfflineInferenceInferParams', ],
+                'debugMode' => [ 'type' => 'boolean', 'locationName' => 'debugMode', ],
+                'envs' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceEnvVar', ], ],
+                'userNotifyConfig' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceUserNotifyConfig', ], ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+            ],
+        ],
+        'StartOfflineInferenceResultShape' => [
+            'type' => 'structure',
+            'members' => [
+            ],
+        ],
+        'DescribeOfflineInferenceResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'offlineInference' =>  [ 'shape' => 'OfflineInferenceDetail', ],
+            ],
+        ],
+        'UpdateOfflineInferenceResourceResultShape' => [
+            'type' => 'structure',
+            'members' => [
+            ],
+        ],
+        'DescribeOfflineInferencesResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'totalCount' => [ 'type' => 'integer', 'locationName' => 'totalCount', ],
+                'offlineInferences' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceInfo', ], ],
+            ],
+        ],
+        'DeleteOfflineInferenceRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+            ],
+        ],
+        'DeleteOfflineInferenceResultShape' => [
+            'type' => 'structure',
+            'members' => [
+            ],
+        ],
+        'DescribeOfflineInferenceRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+            ],
+        ],
+        'GetOfflineInferenceLogsResultShape' => [
+            'type' => 'structure',
+            'members' => [
+            ],
+        ],
+        'DeleteOfflineInferenceResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'UpdateOfflineInferenceResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'StopOfflineInferenceRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+            ],
+        ],
+        'DescribeOfflineInferencesResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'DescribeOfflineInferencesResultShape', ],
+            ],
+        ],
+        'CreateOfflineInferenceResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'CreateOfflineInferenceResultShape', ],
+            ],
+        ],
+        'GetOfflineInferencePodsRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+            ],
+        ],
+        'DescribeOfflineInferencesRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'pageNumber' => [ 'type' => 'integer', 'locationName' => 'pageNumber', ],
+                'pageSize' => [ 'type' => 'integer', 'locationName' => 'pageSize', ],
+                'filters' => [ 'type' => 'list', 'member' => [ 'shape' => 'Filter', ], ],
+                'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'TagFilter', ], ],
+                'resourceGroupIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+            ],
+        ],
+        'StartOfflineInferenceResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'GetOfflineInferencePodsResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'pods' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferencePod', ], ],
+            ],
+        ],
+        'StartOfflineInferenceRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+            ],
+        ],
+        'DescribeOfflineInferenceResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'DescribeOfflineInferenceResultShape', ],
+            ],
+        ],
+        'GetOfflineInferenceEventsRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'pageNumber' => [ 'type' => 'integer', 'locationName' => 'pageNumber', ],
+                'pageSize' => [ 'type' => 'integer', 'locationName' => 'pageSize', ],
+                'startTime' => [ 'type' => 'string', 'locationName' => 'startTime', ],
+                'endTime' => [ 'type' => 'string', 'locationName' => 'endTime', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+            ],
+        ],
+        'GetOfflineInferenceEventsResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'events' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceEvent', ], ],
+                'totalCount' => [ 'type' => 'integer', 'locationName' => 'totalCount', ],
+            ],
+        ],
+        'UpdateOfflineInferenceResourceResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'GetOfflineInferenceEventsResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'GetOfflineInferenceEventsResultShape', ],
+            ],
+        ],
+        'GetOfflineInferenceLogsRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'tailLines' => [ 'type' => 'integer', 'locationName' => 'tailLines', ],
+                'containerName' => [ 'type' => 'string', 'locationName' => 'containerName', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+                'podName' => [ 'type' => 'string', 'locationName' => 'podName', ],
+            ],
+        ],
+        'GetOfflineInferencePodsResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'GetOfflineInferencePodsResultShape', ],
+            ],
+        ],
+        'UpdateOfflineInferenceResultShape' => [
+            'type' => 'structure',
+            'members' => [
+            ],
+        ],
+        'StopOfflineInferenceResultShape' => [
+            'type' => 'structure',
+            'members' => [
+            ],
+        ],
+        'StopOfflineInferenceResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+            ],
+        ],
+        'CreateOfflineInferenceResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+            ],
+        ],
+        'UpdateOfflineInferenceRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'name' => [ 'type' => 'string', 'locationName' => 'name', ],
+                'description' => [ 'type' => 'string', 'locationName' => 'description', ],
+                'permission' => [ 'type' => 'string', 'locationName' => 'permission', ],
+                'ownerUserPin' => [ 'type' => 'string', 'locationName' => 'ownerUserPin', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+                'resourceId' => [ 'type' => 'string', 'locationName' => 'resourceId', ],
+            ],
+        ],
+        'AdminDescribeOfflineInferencesResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'totalCount' => [ 'type' => 'integer', 'locationName' => 'totalCount', ],
+                'offlineInferences' => [ 'type' => 'list', 'member' => [ 'shape' => 'OfflineInferenceInfo', ], ],
+            ],
+        ],
+        'AdminDescribeOfflineInferencesResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'AdminDescribeOfflineInferencesResultShape', ],
+            ],
+        ],
+        'AdminDescribeOfflineInferencesRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'pageNumber' => [ 'type' => 'integer', 'locationName' => 'pageNumber', ],
+                'pageSize' => [ 'type' => 'integer', 'locationName' => 'pageSize', ],
+                'filters' => [ 'type' => 'list', 'member' => [ 'shape' => 'Filter', ], ],
+                'userTags' => [ 'type' => 'list', 'member' => [ 'shape' => 'TagFilter', ], ],
+                'resourceGroupIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'apiType' => [ 'type' => 'string', 'locationName' => 'apiType', ],
+            ],
+        ],
+        'DescribeResourcePackRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'zone' => [ 'type' => 'string', 'locationName' => 'zone', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+            ],
+        ],
+        'DescribePublicFlavorsByQueuePreResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'DescribePublicFlavorsByQueuePreResultShape', ],
+            ],
+        ],
+        'DescribeFlavorBillingItemsRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+            ],
+        ],
+        'DescribeFlavorBillingItemsResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorId' => [ 'type' => 'string', 'locationName' => 'flavorId', ],
+                'billingName' => [ 'type' => 'string', 'locationName' => 'billingName', ],
+                'normBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'resourcePackFlavor' => [ 'type' => 'string', 'locationName' => 'resourcePackFlavor', ],
+                'deductBilling' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+            ],
+        ],
+        'DescribeResourcePackResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'pools' => [ 'type' => 'list', 'member' => [ 'shape' => 'ResourcePackPool', ], ],
             ],
         ],
         'DescribeFlavorsRequestShape' => [
@@ -12475,13 +16218,6 @@ return [
                 'result' =>  [ 'shape' => 'DescribeFlavorsResultShape', ],
             ],
         ],
-        'DescribeFlavorDetailsResultShape' => [
-            'type' => 'structure',
-            'members' => [
-                'flavorDetails' => [ 'type' => 'list', 'member' => [ 'shape' => 'FlavorDetail', ], ],
-                'totalCount' => [ 'type' => 'integer', 'locationName' => 'totalCount', ],
-            ],
-        ],
         'DescribeFlavorDetailsResponseShape' => [
             'type' => 'structure',
             'members' => [
@@ -12489,10 +16225,75 @@ return [
                 'result' =>  [ 'shape' => 'DescribeFlavorDetailsResultShape', ],
             ],
         ],
+        'DescribePublicFlavorsByQueueResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'categoryFlavors' => [ 'type' => 'list', 'member' => [ 'shape' => 'CategoryFlavor', ], ],
+            ],
+        ],
         'DescribeFlavorsResultShape' => [
             'type' => 'structure',
             'members' => [
                 'categoryFlavors' => [ 'type' => 'list', 'member' => [ 'shape' => 'CategoryFlavor', ], ],
+            ],
+        ],
+        'DescribeFlavorDetailsRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorIds' => [ 'type' => 'list', 'member' => [ 'type' => 'string', ], ],
+                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'gpuDeviceName' => [ 'type' => 'string', 'locationName' => 'gpuDeviceName', ],
+                'rdma' => [ 'type' => 'boolean', 'locationName' => 'rdma', ],
+                'allowInternet' => [ 'type' => 'boolean', 'locationName' => 'allowInternet', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+            ],
+        ],
+        'DescribePublicFlavorsByQueuePreRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+            ],
+        ],
+        'DescribePublicFlavorsByQueuePreResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'categoryNavs' => [ 'type' => 'list', 'member' => [ 'shape' => 'CategoryNav', ], ],
+            ],
+        ],
+        'DescribePublicFlavorsByQueueRequestShape' => [
+            'type' => 'structure',
+            'members' => [
+                'queueId' => [ 'type' => 'string', 'locationName' => 'queueId', ],
+                'category' => [ 'type' => 'string', 'locationName' => 'category', ],
+                'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
+            ],
+        ],
+        'DescribeResourcePackResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'DescribeResourcePackResultShape', ],
+            ],
+        ],
+        'DescribeFlavorBillingItemsResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'DescribeFlavorBillingItemsResultShape', ],
+            ],
+        ],
+        'DescribeFlavorDetailsResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'flavorDetails' => [ 'type' => 'list', 'member' => [ 'shape' => 'FlavorDetail', ], ],
+                'totalCount' => [ 'type' => 'integer', 'locationName' => 'totalCount', ],
+            ],
+        ],
+        'DescribePublicFlavorsByQueueResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'DescribePublicFlavorsByQueueResultShape', ],
             ],
         ],
         'DeleteCodeRepoConfigResultShape' => [
@@ -12598,6 +16399,41 @@ return [
                 'createCodeRepoConfigParam' =>  [ 'shape' => 'CreateCodeRepoConfigParam', ],
                 'regionId' => [ 'type' => 'string', 'locationName' => 'regionId', ],
                 'workspaceId' => [ 'type' => 'string', 'locationName' => 'workspaceId', ],
+            ],
+        ],
+        'DescribeNodeFormalCasesResult' => [
+            'type' => 'structure',
+            'members' => [
+                'summary' =>  [ 'shape' => 'NodeQualitySummary', ],
+                'cases' => [ 'type' => 'list', 'member' => [ 'shape' => 'NodeCaseItem', ], ],
+                'totalCount' => [ 'type' => 'integer', 'locationName' => 'totalCount', ],
+            ],
+        ],
+        'DescribeNodeTestCasesResult' => [
+            'type' => 'structure',
+            'members' => [
+                'summary' =>  [ 'shape' => 'NodeQualitySummary', ],
+                'cases' => [ 'type' => 'list', 'member' => [ 'shape' => 'NodeCaseItem', ], ],
+                'totalCount' => [ 'type' => 'integer', 'locationName' => 'totalCount', ],
+            ],
+        ],
+        'DescribeStressInstancesResult' => [
+            'type' => 'structure',
+            'members' => [
+                'instances' => [ 'type' => 'list', 'member' => [ 'shape' => 'JobInstanceInfo', ], ],
+            ],
+        ],
+        'DescribeNodeQualityCaseHistoryResult' => [
+            'type' => 'structure',
+            'members' => [
+                'caseId' => [ 'type' => 'string', 'locationName' => 'caseId', ],
+                'history' => [ 'type' => 'list', 'member' => [ 'shape' => 'NodeQualityCaseHistory', ], ],
+            ],
+        ],
+        'DescribeStressNodesResult' => [
+            'type' => 'structure',
+            'members' => [
+                'nodes' => [ 'type' => 'list', 'member' => [ 'shape' => 'NodeInfo', ], ],
             ],
         ],
         'DescribeWorkspaceResultShape' => [
