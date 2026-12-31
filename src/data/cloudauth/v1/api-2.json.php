@@ -191,6 +191,15 @@ return [
             'input' => [ 'shape' => 'QueryBankListRequestShape', ],
             'output' => [ 'shape' => 'QueryBankListResponseShape', ],
         ],
+        'QueryBankListNew' => [
+            'name' => 'QueryBankListNew',
+            'http' => [
+                'method' => 'GET',
+                'requestUri' => '/v1/query:bankListNew',
+            ],
+            'input' => [ 'shape' => 'QueryBankListNewRequestShape', ],
+            'output' => [ 'shape' => 'QueryBankListNewResponseShape', ],
+        ],
         'QueryBankBranchList' => [
             'name' => 'QueryBankBranchList',
             'http' => [
@@ -1073,6 +1082,13 @@ return [
                 'result' =>  [ 'shape' => 'GetAliveResultNewResultShape', ],
             ],
         ],
+        'QueryBankListNewResponseShape' => [
+            'type' => 'structure',
+            'members' => [
+                'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
+                'result' =>  [ 'shape' => 'QueryBankListNewResultShape', ],
+            ],
+        ],
         'PersonalBankcard4DetailRequestShape' => [
             'type' => 'structure',
             'members' => [
@@ -1174,6 +1190,16 @@ return [
                 'imageData' => [ 'type' => 'string', 'locationName' => 'imageData', ],
             ],
         ],
+        'QueryBankListNewResultShape' => [
+            'type' => 'structure',
+            'members' => [
+                'success' => [ 'type' => 'boolean', 'locationName' => 'success', ],
+                'hasException' => [ 'type' => 'boolean', 'locationName' => 'hasException', ],
+                'code' => [ 'type' => 'string', 'locationName' => 'code', ],
+                'message' => [ 'type' => 'string', 'locationName' => 'message', ],
+                'detail' => [ 'type' => 'string', 'locationName' => 'detail', ],
+            ],
+        ],
         'CheckLegalPersonRequestShape' => [
             'type' => 'structure',
             'members' => [
@@ -1259,6 +1285,11 @@ return [
             'members' => [
                 'requestId' => [ 'type' => 'string', 'locationName' => 'requestId', ],
                 'result' =>  [ 'shape' => 'CheckCompanyInfoResultShape', ],
+            ],
+        ],
+        'QueryBankListNewRequestShape' => [
+            'type' => 'structure',
+            'members' => [
             ],
         ],
         'InvoiceResult' => [
