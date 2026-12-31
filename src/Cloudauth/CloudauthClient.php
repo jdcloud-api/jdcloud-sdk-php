@@ -60,6 +60,8 @@ use Jdcloud\PresignUrlMiddleware;
  * @method \GuzzleHttp\Promise\Promise queryProvinceListAsync(array $args = [])
  * @method \Jdcloud\Result queryBankList(array $args = [])
  * @method \GuzzleHttp\Promise\Promise queryBankListAsync(array $args = [])
+ * @method \Jdcloud\Result queryBankListNew(array $args = [])
+ * @method \GuzzleHttp\Promise\Promise queryBankListNewAsync(array $args = [])
  * @method \Jdcloud\Result queryBankBranchList(array $args = [])
  * @method \GuzzleHttp\Promise\Promise queryBankBranchListAsync(array $args = [])
  * @method \Jdcloud\Result iDCard(array $args = [])
